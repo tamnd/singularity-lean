@@ -116627,6 +116627,22 @@ status:
       kind: statement
       status: open
       note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Inv): a line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a valued curve setting of (K, v) with a restricted series lift that is not uniformly small, and whose arc is moved by less than 1 by every isometry fixing the image of K (LiftArcMovedLe), unless (K, v) has a separating flow. Statement F, item R3 (#1434, Handbook Section 19.3, subsection "The descent on levels"): proof-plan restatement. The axioms are propext, Classical.choice and Quot.sound. This is a definition of a proposition.'
+    - name: Singularity.Arc.approx_of_hasTensorNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36: the approximation clause of a curve setting (CurveSetting.approx) from the tensor norm condition for the Frobenius images of the image of K and of the field of coefficients, through exists_mem_sub_lt_of_hasTensorNorm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Arc.CurveSetting.exists_lift_notUniformlySmall_arcMovedLe
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36: a curve setting on whose points the isometries fixing the image of K act (HasLiftedAct), and whose lifts that are small on the base are small on the unit ball (SmallLiftsAreSmallOnBall), has a restricted series lift that is not uniformly small and whose arc is moved by less than 1 (LiftArcMovedLe), from existsRestrictedSeriesLift. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.ActingCurveOfInvisible
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434. Statement F, item F36, part of (Inv): a line flow that is not visible, with start data, a fibre system and a wound orthonormal flag frame, gives a curve setting of (K, v) with the action of isometries on its points (HasLiftedAct) whose lifts that are small on the base are small on the unit ball (SmallLiftsAreSmallOnBall), unless (K, v) has a separating flow. It implies CurveOfInvisible. This is a definition of a proposition.'
+    - name: Singularity.Model.curveOfInvisible_of_acting
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F36: CurveOfInvisible from ActingCurveOfInvisible, through CurveSetting.exists_lift_notUniformlySmall_arcMovedLe. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Model.woundDichotomy_of_split
       kind: theorem
       status: proved
