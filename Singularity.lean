@@ -862,6 +862,7 @@ import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof
 import Singularity.Valuation.ToricStepRegular
+import Singularity.Frames.ChartRegularityCriterion
 import Singularity.Valuation.InertiaField
 import Singularity.Valuation.DecompositionField
 import Singularity.Valuation.Extension
