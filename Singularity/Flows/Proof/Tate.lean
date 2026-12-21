@@ -9,6 +9,7 @@ import Singularity.Flows.Proof.Tate.TaylorNewton
 import Singularity.Flows.Proof.Tate.NewtonLimit
 import Singularity.Flows.Proof.Tate.NewtonApprox
 import Singularity.Flows.Proof.Tate.SmoothCommonZeros
+import Singularity.Flows.Proof.Tate.PolyDivision
 
 /-!
 # Restricted series in the proof of Statement F
@@ -30,6 +31,8 @@ Restricted series under an isometric change of field, and families whose coeffic
 those of a family with Newton bounds share those bounds (`Tate/NewtonApprox.lean`).
 Under a lower bound on the Jacobian determinant, the common zeros in the closed unit polydisc are
 finitely many and have separable coordinates (`Tate/SmoothCommonZeros.lean`).
+Division by a monic polynomial whose coefficients have norm at most `1` keeps coefficient bounds,
+and gives `f = ∑_{i < D} c_i(g) X^i` with bounded `c_i` (`Tate/PolyDivision.lean`).
 
 ## Source
 
