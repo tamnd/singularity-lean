@@ -136104,6 +136104,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): the normalization of that closure is regular off the inverse image of the boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsIntegralFlow.coeff_mem_awayOfField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6f): an integral flow maps the local ring with the generator of the boundary inverted into power series over that ring, at a point of its domain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.stalkMap_closedPoint_mem_closedWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6f): a germ at the generic point of an integral closed subscheme with weight in the function field has its residue in the weight of the closure. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.stalkMap_mem_normalizationWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6f): a germ at the image of a point of the normalization with a given weight goes to the carried weight in the function field of the normalization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.toFunctionField_mem_normalizationWeight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6f): the constants have weight zero in the function field of the normalization. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.closureFlow_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6f): condition (C1) for the induced flow on the normalization, with the character of the flow of the frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeff_closureFlow_awayOfField
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6f): the induced flow on the normalization maps the image of an element of the local ring with the boundary generator inverted to the image of its flow. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.TransportBase.transportCoeffs
       kind: theorem
       status: proved
