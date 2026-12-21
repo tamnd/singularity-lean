@@ -50648,6 +50648,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). An algebraically closed extension. A field K with a valuation v in ℝ≥0 embeds into an algebraically closed field Ω with a valuation w in ℝ≥0 that extends v: the algebraic closure of K, with the extension of Singularity.Charts.exists_comap_eq_of_isAlgebraic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.isSequentiallyComplete_of_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a valuation in ℝ≥0 whose nonzero values are all 1 is sequentially complete: a Cauchy sequence is constant from some index on. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hensel.exists_isSequentiallyComplete_isAlgClosed_extension
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a field K with a valuation w in ℝ≥0 embeds, keeping the values, into an algebraically closed field with a sequentially complete valuation in ℝ≥0, in the universe of K: the completion of an algebraically closed extension when its valuation is nontrivial, and the extension itself when it is trivial. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hensel.valuation_multiset_sum_le
       kind: theorem
       status: proved
