@@ -137264,6 +137264,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). A ball point moves a monomial in its coordinates by less than the absolute value of the monomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.chartHenselSubring_nil_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a2: ball points of the Hensel closure along a toric refinement, Singularity/Charts/Proof/DescentRefineBall.lean). H(C, empty tuple) is the Hensel closure of the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hensClosure_ring_le_refine
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a2: ball points of the Hensel closure along a toric refinement, Singularity/Charts/Proof/DescentRefineBall.lean). The Hensel closure of the ring of C lies in that of the ring of any refinement of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.restrict_refine
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a2: ball points of the Hensel closure along a toric refinement, Singularity/Charts/Proof/DescentRefineBall.lean). A ball point of the Hensel closure of a toric refinement C'' of C, with the coordinates of C'', restricts to a ball point of the Hensel closure of C with the coordinates of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.exists_extend_refine
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a2: ball points of the Hensel closure along a toric refinement, Singularity/Charts/Proof/DescentRefineBall.lean). For a toric refinement C'' of a monomial chart C, every ball point of the Hensel closure of C is the restriction of a ball point of the Hensel closure of C'' with the same bound; the proof extends through R[1/zeta] for zeta the product of the coordinates. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
