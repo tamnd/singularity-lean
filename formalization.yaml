@@ -124560,6 +124560,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S12-2c-1: the division step for the tail of a Hensel generator, Singularity/Charts/Proof/TightAxisHensel.lean). If Phi is an axis family of beta on R at v a_{i0}, H is a subring holding v, a_{i0} and k, and theta in L is a root of P in k[T_1, ..., T_D][Y] at t in L and R, where the coefficients of beta at the t_i lie in H and vanish above some n and those at theta lie in H, then P at Phi(t) takes the value v^E w, w in H, at the partial sum sum_{e < E} coeff_e beta(theta) (v a_{i0})^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsAxisFamily.tail_div_mem_of_isPolynomialModel
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-2c-2: the tails of a Hensel generator, Singularity/Charts/Proof/TightAxisHenselTail.lean). If Phi is an isometric axis family of beta on R at v a_{i0} with 0 < |v| < 1 and |a_{i0}| <= 1, (t, theta, P) is a polynomial model of beta with theta and the t_i in R, and H is a Hensel closed subring holding v, a_{i0} and the local ring of k[t, theta], then every tail (Phi(theta) - sum_{e < E} coeff_e beta(theta) (v a_{i0})^e) / v^E lies in H. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.AxisData.tail_div_mem_of_isPolynomialModel
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-2c-2: the tails of a Hensel generator, Singularity/Charts/Proof/TightAxisHenselTail.lean). The same for axis data: for a polynomial model (t, theta, P) of beta_l inside R_l, a chart C whose ring holds the local ring of k[t, theta] and T_{var l}, and an isometric axis family Phi of beta_l at T_{var l} a_{par} with 0 < |T_{var l}| < 1 and |a_{par}| <= 1, the tails of theta lie in H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel.cast
       kind: theorem
       status: proved
