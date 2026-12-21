@@ -7,6 +7,7 @@ import Singularity.Charts.Letter.Equivariant.CharacterSystem
 import Singularity.Charts.Letter.Equivariant.Compose
 import Singularity.Charts.Letter.Equivariant.Constants
 import Singularity.Charts.Letter.Equivariant.Family
+import Singularity.Charts.Letter.Equivariant.FlowClauses
 import Singularity.Charts.Letter.Equivariant.IntegralLift
 import Singularity.Charts.Letter.Equivariant.NearLipschitz
 import Singularity.Charts.Letter.Equivariant.Points
@@ -32,6 +33,8 @@ families over a subfield of `Ω` finitely generated over `k`.
   over `k` are units.
 * `Singularity.Charts.Letter.Equivariant.Family`: the Gauss family of an isometric family, whose
   transformed embeddings are the moves of the family.
+* `Singularity.Charts.Letter.Equivariant.FlowClauses`: a point action whose classes move by a
+  flow of value words satisfies the pushed-action clauses on points.
 * `Singularity.Charts.Letter.Equivariant.IntegralLift`: the residues of a Gauss tuple are legal at
   the class of the inclusion, and a normalized character system lifts to a bounded coefficient
   family over `K(a)`.

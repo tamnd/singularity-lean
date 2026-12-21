@@ -137492,6 +137492,38 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, integral lift of a normalized character system, Singularity/Charts/Letter/Equivariant/IntegralLift.lean). At a point P over k, the coefficient of index 0 of the value at omega of a rational function is its integer constant at the class of P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Words.IsFlowOfWords.apply_mv_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, flow clauses on points, Singularity/Charts/Letter/Equivariant/FlowClauses.lean). If the move (i, true) keeps the graded data, a flow of words commutes with the legal move (i, b) in both directions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.mkPointClassOver_act_of_fold
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, flow clauses on points, Singularity/Charts/Letter/Equivariant/FlowClauses.lean). The class of a fold of one-parameter letters whose classes move by value words is the flow of the value words at the residues of the parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isNearAdditive_of_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, flow clauses on points, Singularity/Charts/Letter/Equivariant/FlowClauses.lean). If the class of the action is an additive flow at the residues, the action is additive up to nearness. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_not_isNear_act_of_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, flow clauses on points, Singularity/Charts/Letter/Equivariant/FlowClauses.lean). If the class of the action is a flow at the residues that moves every class, some parameter of the closed unit polydisc moves each point to a point not near it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAttachedSystem.isLegal_of_isTransformedEmbedding
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, flow clauses on points, Singularity/Charts/Letter/Equivariant/FlowClauses.lean). In an attached move system, the residues of the tuple of a transformed embedding are legal at the class of its source. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsAttachedSystem.mv_mkPointClassOver_of_moves
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, flow clauses on points, Singularity/Charts/Letter/Equivariant/FlowClauses.lean). In a large model with K finitely generated, a move of a point by a is the move of its class by the residues of a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.commutesWithMovesUpToNear_of_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, flow clauses on points, Singularity/Charts/Letter/Equivariant/FlowClauses.lean). If the class of the action is a flow of words at the residues, the action commutes up to nearness with the moves of every graded-trivial isometric family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.conjugatesMovesOnZeroLocus_of_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, flow clauses on points, Singularity/Charts/Letter/Equivariant/FlowClauses.lean). If the class of the action is a flow at the residues conjugated by the legal moves along characters, then for every large D there is a bounded coefficient family over K(a), normalized at the top degree D, on whose small zero locus the action conjugates the moves of FF t. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
