@@ -62,7 +62,7 @@ private theorem eval₂_subtype_mem (hv : v ∈ H) (q : Polynomial H) : q.eval�
 
 /-- The value at `v` of a polynomial over `H` is its partial sum below `E` up to `v^E` times an
 element of `H`. -/
-private theorem eval₂_eq_sum_add (hv : v ∈ H) (p : Polynomial H) (E : ℕ) :
+theorem eval₂_eq_sum_add (hv : v ∈ H) (p : Polynomial H) (E : ℕ) :
     ∃ t ∈ H, p.eval₂ H.subtype v = ∑ e ∈ Finset.range E, v ^ e * (p.coeff e : Ω) + v ^ E * t := by
   obtain ⟨q, hq⟩ : Polynomial.X ^ E ∣ p - PowerSeries.trunc E (p : PowerSeries H) :=
     Polynomial.X_pow_dvd_iff.2 fun d hd => by
@@ -81,7 +81,7 @@ private theorem eval₂_eq_sum_add (hv : v ∈ H) (p : Polynomial H) (E : ℕ) :
 
 /-- The partial sums of a sequence with terms `v^e c_e` are the values at `v` of the
 truncations. -/
-private theorem sum_eq_eval₂_trunc {c : PowerSeries H}
+theorem sum_eq_eval₂_trunc {c : PowerSeries H}
     (hc : ∀ e, x e = v ^ e * ((PowerSeries.coeff e c : H) : Ω)) (E : ℕ) :
     ∑ e ∈ Finset.range E, x e = (PowerSeries.trunc E c).eval₂ H.subtype v := by
   rw [PowerSeries.eval₂_trunc_eq_sum_range]
