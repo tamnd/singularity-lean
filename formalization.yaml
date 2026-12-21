@@ -136556,6 +136556,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement P (node SG0V10110G), issue #1432 (step L7 of the codimension clause for closure frames, Singularity/Frames/ClosureFrameTorusMap.lean). If a generates the boundary at y, the torus expansion of the closure frame at the image of s in O_{X,y}[1/a] is the torus expansion of s, which has coefficients in O_{X,y}[1/a], mapped by the extension of the map of local rings, with the variables renamed along the equality of ranks. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.subWitnessMap
+      kind: def
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7 of the codimension clause for closure frames, Singularity/Frames/ClosureFrameCodim.lean). For a closure frame with the constraints C1-C5 of step L6, a point z over y and a generator a of the boundary at y, the witness map from the frame at y to the closure frame at z on the subring O_{X,y}[1/a]: the map of local rings, its extension to O_{X,y}[1/a], the equality of ranks and the order isomorphism of the chains. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.map_mem_boundary_support
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7 of the codimension clause for closure frames, Singularity/Frames/ClosureFrameCodim.lean). Under the constraint C4, the image of a point of the boundary of the closure frame is on the boundary of the frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.ClosureFrame.codimLE
+      kind: theorem
+      status: proved
+      note: 'Statement P (node SG0V10110G), issue #1432 (step L7 of the codimension clause for closure frames, Singularity/Frames/ClosureFrameCodim.lean). If the closure frame satisfies the constraints C1-C5 of step L6 and the codimension of the frame is at most m on its link, the codimension of the closure frame is at most m on its link. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_gΘ
       kind: theorem
       status: proved

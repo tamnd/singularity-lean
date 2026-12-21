@@ -727,6 +727,7 @@ import Singularity.Frames.BoundaryMonomialIntegral
 import Singularity.Frames.AwayOfFieldTorus
 import Singularity.Frames.AwayOfFieldTorusCoeff
 import Singularity.Frames.ClosureFrameTorusMap
+import Singularity.Frames.ClosureFrameCodim
 import Singularity.Frames.ClosureLogResolutionWall
 import Singularity.Frames.ClosureKernelLocal
 import Singularity.Frames.ClosureUniformLift
