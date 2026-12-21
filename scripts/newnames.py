@@ -13,11 +13,15 @@ import sys
 
 import yaml
 
+# The C parser of libyaml reads formalization.yaml about ten times faster than the pure Python one and
+# builds the same document. The safe pure Python loader is the fallback when PyYAML has no libyaml.
+LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def names(path):
-    doc = yaml.safe_load(pathlib.Path(path).read_text(encoding="utf-8")) or {}
+    doc = yaml.load(pathlib.Path(path).read_text(encoding="utf-8"), Loader=LOADER) or {}
     results = (doc.get("status") or {}).get("main_results") or []
     out = {}
     for entry in results:
