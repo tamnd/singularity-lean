@@ -137392,3 +137392,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): for H distinguished of degree D with tail bound θ > 0 and a restricted f with coefficients of norm at most M, there are polynomials P_i with coefficients of norm at most M such that f minus the sum of P_i(H) X^i over i < D has coefficients of norm at most θ M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_rescale_componentIdeal_singleton_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c (Singularity/Frames/ClosureUniformStrict.lean): if the flows keep the maximal ideal at xi, a flow integral of level N, rescaled by g^N where pi = (g) at x, keeps the stalk at x of the ideal of the closure of xi plus pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isStable_componentIdeal_singleton_sup_boundary
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c (Singularity/Frames/ClosureUniformStrict.lean): if every flow is integral, the ideal of the closure of xi is invariant and the flows keep the maximal ideal at xi, then the ideal of the closure of xi plus pi is stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isIntegralFlow_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c (Singularity/Frames/ClosureUniformStrict.lean): a flow of A integral of level N stays integral of level N on the local frame A_V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.eq_of_localMap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c (Singularity/Frames/ClosureUniformStrict.lean): the map from V to X is injective over the complement of the boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.exists_localMap_eq_kernelPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c (Singularity/Frames/ClosureUniformStrict.lean): if e^-M < |b|_m, the kernel point of m is the image of a point of V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isStable_componentIdeal_sup_boundary_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c (Singularity/Frames/ClosureUniformStrict.lean): if m is maximal in its level fibre and y is a point of V over its kernel point, the ideal of the closure of y plus pi_V is stable on A_V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.idealNorm_componentIdeal_sup_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c (Singularity/Frames/ClosureUniformStrict.lean): if y is a point of V over the kernel point of m, then |I_{closure y} + pi_V|_u < 1 at every link point u of A_V over m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.exists_controlsAt_nhds_levelFibre_of_isMaximalInFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c (Singularity/Frames/ClosureUniformStrict.lean): if m is maximal in its level fibre, b is the bad ideal of the closure of its kernel point, e^-M < |b|_m, J is stable and sigma is a stable ideal of A_V good at every link point of A_V where |I_{closure y} + pi_V| < 1, then a stable ideal of X controls J on an open neighbourhood of the level fibre of m in the link. Axioms: propext, Classical.choice, Quot.sound.'
