@@ -137660,6 +137660,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). The elements of F(t) are the quotients p(t) / q(t) of polynomials over F with q non-zero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_separating_polynomial
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1b, separating trace, Singularity/Charts/Proof/SeparatingTrace.lean). For a Hensel root theta of a monic G over R and theta0 in R with |theta - theta0| < 1, there is a polynomial H over R with |H(theta) - 1| < 1 and |H(beta)| < 1 at every other root beta of G. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_finset_ringHom_trace_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1b, separating trace, Singularity/Charts/Proof/SeparatingTrace.lean). For a finite separable extension M of E and a ring map sigma from E into an algebraically closed field, sigma of the trace of x from M to E is the sum of tau(x) over the finite set of ring maps tau on M that extend sigma. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ringHom_eval_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1b, separating trace, Singularity/Charts/Proof/SeparatingTrace.lean). A ring map on a subring of the Hahn field that fixes the coefficients of a polynomial W sends W(theta) to W evaluated at the image of theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_trace_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1b, separating trace, Singularity/Charts/Proof/SeparatingTrace.lean). For E = K(z) with z = P(theta) / Q(theta), M = E(theta), H small at the other roots of G and x = H(theta) W(theta) with H, W, P, Q over R, every embedding sigma of E over K sends the trace of x from M to E to an element integral over R, at distance less than 1 from x if sigma is the inclusion and of absolute value less than 1 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.exists_integralLift
       kind: theorem
       status: proved
