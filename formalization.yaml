@@ -50580,6 +50580,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (henselization in an algebraically closed field). Conjugate isometry and henselization. A subfield of an algebraically closed Ω is conjugate isometric if and only if it is its own henselization. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hensel.exists_aeval_sub_lt_of_isLimit
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if each element of E is a limit of elements of F, a polynomial over E is within ε of a polynomial over F at each point of a finite family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Hensel.exists_small_polynomial_of_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a separating polynomial: for a finite family ρ with ρ j₀ separable over F, some polynomial over F is small at ρ j₀, and each ρ j where it is as small gives every polynomial over F the same value as ρ j₀; the proof passes to the henselization of F. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hensel.restrictTo
       kind: definition
       status: proved
