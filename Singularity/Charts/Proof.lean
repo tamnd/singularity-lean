@@ -369,6 +369,7 @@ import Singularity.Charts.Proof.PoleCoordIdeal
 import Singularity.Charts.Proof.PoleHenselPoint
 import Singularity.Charts.Proof.StableRetarget
 import Singularity.Charts.Proof.LetterAxisLift
+import Singularity.Charts.Proof.SeparatingTrace
 
 /-!
 # The proof of Statement C
@@ -721,4 +722,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PoleHenselPoint`: points of `H(C, a)` with given values on `a`. A point of the chart ring `R` within distance `< 1` of the identity with values in `M`, and a Gauss tuple `t` of radius `1` over `M`, give a local contraction of `H(C, a)` that is the point on `R` and sends `a` to `t` (`Charts.IsRegularLocalChart.exists_point_chartHensel`).
 * `Singularity.Charts.Proof.StableRetarget`: moving and composing stable torus flows. The identity is stable (`IsStableAt.refl`), and conjugating by an isometry that permutes the tuple keeps stability (`IsStableAt.conj_range`). Over a Gauss tuple `a` of radius `1` every permutation of the entries comes from an isometry fixing the ground field (`exists_isIsometric_perm`), so a stable flow that multiplies `t` by `1 + a_m` becomes one that multiplies `t` by `1 + a_l` (`exists_isStableAt_retarget`). Stable flows, one for each entry of a tuple `T`, compose to one stable flow (`exists_isStableAt_of_forall_flow`), and a torus move maps `L₀(T)(a)` onto itself (`image_adjoinTuple_of_isTorusMove`).
 * `Singularity.Charts.Proof.LetterAxisLift`: lifts of axis letters are flow translates (step S13 of Statement C, part 2). For a formal flow with a polynomial model `(t, θ, P)` and `B = k[t, θ]`, at a point of `C'` near the inclusion that fixes `k`, a lift of an axis letter is the flow series on the local ring of `B` (`Letter.IsLetterOfFamily.lift_apply_eq_hsum`), and on a quotient `p / q` of elements of that local ring it is the quotient of the two flow series (`Letter.IsLetterOfFamily.lift_apply_eq_hsum_div`).
+* `Singularity.Charts.Proof.SeparatingTrace`: the separating trace (item C-DC1b). For a Hensel root `θ` of a monic `G` over `R` there is `H` over `R` close to `1` at `θ` and small at the other roots of `G` (`exists_separating_polynomial`); for `E = K(z)` with `z = P(θ) / Q(θ)` and `M = E(θ)`, the trace from `M` to `E` of `H(θ) W(θ)` is integral over `R`, close to `H(θ) W(θ)` and small under every other embedding of `E` over `K` (`absVal_trace_sub_lt`), by writing `σ(Tr x)` as a sum over the embeddings of `M` that extend `σ` (`exists_finset_ringHom_trace_eq_sum`, `ringHom_eval_eq`).
 -/
