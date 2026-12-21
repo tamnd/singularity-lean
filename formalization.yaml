@@ -138568,3 +138568,35 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (dominant linear coefficient, Singularity/Flows/Proof/Wound/ArtinSchreierDominant.lean): let H = π^p (g^p - g + G) with g and G bounded, G without constant term, |G_(pn)| ≤ B for some B ≥ 1, and B r₀ < 1. If w takes every value, only finitely many sets of splitting radii occur on the open unit disc, and y^p - π^(p-1) y = H(T) does not split on the disc of radius r₀, then B < |G_1| and |G_n| ≤ |G_1| for every n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.mem_levelFibre_of_link_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), phase 2 item 4, P8 at the valuative points from charts on a cube (Singularity/Frames/ValuativeChartsCodim.lean): a point of L_0 whose image lies in the level fibre of the image of z lies in the level fibre of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.chartNearFibreAt_link_of_chartsNearFibreAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), phase 2 item 4, P8 at the valuative points from charts on a cube (Singularity/Frames/ValuativeChartsCodim.lean): clause (R1) at the image of z in the link from P8 at z, the converse of FrameSystem.chartsNearFibreAt. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.CubeChartsAt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), phase 2 item 4, P8 at the valuative points from charts on a cube (Singularity/Frames/ValuativeChartsCodim.lean): charts on a cube at z: for every log function f on L_0 some model on L_U sees f at every point over the level fibre of z where each coordinate l_u, u in U, equals a fixed c_u in (-N_u, 0). This is a definition of a proposition.'
+    - name: Singularity.LinkFrame.FrameSystem.chartsNearFibreAt_of_cubeChartsAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), phase 2 item 4, P8 at the valuative points from charts on a cube (Singularity/Frames/ValuativeChartsCodim.lean): P8 at z from charts on a cube at z, with slice gluing P2 and independent thickening P6. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.chartNearFibreAt_of_cubeChartsAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), phase 2 item 4, P8 at the valuative points from charts on a cube (Singularity/Frames/ValuativeChartsCodim.lean): clause (R1) at a point w of the link from charts on a cube at its preimage in L_0, with P2 and P6. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.chartNearFibreAt_of_cubeChartsAt_chainGaussLink
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), phase 2 item 4, P8 at the valuative points from charts on a cube (Singularity/Frames/ValuativeChartsCodim.lean): clause (R1) at w for a frame with the chain conditions from charts on a cube at the Gauss point of w in G(A) and P6 for G(A); P2 holds by the chain conditions. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.CubeChartsValuativeFlatOver
+      kind: statement
+      status: open
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), phase 2 item 4, P8 at the valuative points from charts on a cube (Singularity/Frames/ValuativeChartsCodim.lean): charts on a cube in G(A) at the Gauss points of the valuative points of the link, for F-finite k under Statements M, F and C flat, for frames with the chain conditions under a codimension bound and the induction hypothesis CodimSmallerR (Proposition 13.9, Lemma 13.11 and case (ii)(a) of Theorem 13.13 of the source). Open; it is the target of the later PRs of the item.'
+    - name: Singularity.LinkFrame.chartNearFibreAt_valuative_of_thickening_of_cubeCharts
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), phase 2 item 4, P8 at the valuative points from charts on a cube (Singularity/Frames/ValuativeChartsCodim.lean): Theorem 13.13 of the source at the valuative points: clause (R1) at every valuative point under the induction hypothesis, from P6 under the induction hypothesis (the clause h6 of framePatchingCodimFlatOver_of_codimClauses) and CubeChartsValuativeFlatOver. Axioms: propext, Classical.choice, Quot.sound.'
