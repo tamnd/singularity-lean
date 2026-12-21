@@ -124472,6 +124472,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S13, part 2: lifts of axis letters, Singularity/Charts/Proof/LetterAxisLift.lean). If f q = p with p, q in the local ring of B and T q nonzero at that point, then T f is the quotient of the flow series of p and q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_one_add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S13, the torus maps, Singularity/Charts/Proof/DescentTorusMaps.lean). If a is a Gauss tuple of radius 1 over L, then |1 + a_l| = 1 for every l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.one_add_mem_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S13, the torus maps, Singularity/Charts/Proof/DescentTorusMaps.lean). For a chart C and a tuple a, the element 1 + a_l lies in H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.inv_one_add_mem_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S13, the torus maps, Singularity/Charts/Proof/DescentTorusMaps.lean). If |1 + a_l| = 1, then the inverse of 1 + a_l lies in H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.map_mem_chartHensel_of_fixes
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S13, the torus maps, Singularity/Charts/Proof/DescentTorusMaps.lean). Let the ring of C_2 of a tower record lie in the ring of a chart C. A ring automorphism g of Omega that fixes K and maps each T_i into H(C, a) maps the ring of C_1 with T adjoined over k into H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.cast
       kind: def
       status: proved
