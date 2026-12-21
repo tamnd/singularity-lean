@@ -12,6 +12,8 @@ import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.PointField
+import Singularity.Flows.Proof.Spectrum.RootApproximation
+import Singularity.Flows.Proof.Spectrum.Tower
 import Singularity.Flows.Proof.Spectrum.Transitivity
 import Singularity.Flows.Proof.Spectrum.TypeFour
 
@@ -35,6 +37,10 @@ which meets the hypothesis on intermediate fields from the transcendental case
 intermediate field are algebraically closed, the limits form a complete field, and connected
 spectra pass to the limits (`Spectrum/Closure.lean`). Connected spectra compose along a tower of
 valued fields, as the fibres of the map of spectra are spectra (`Spectrum/Transitivity.lean`).
+A root of value at most one of a polynomial over an immediate extension of an algebraically
+closed field lies near that field (`Spectrum/RootApproximation.lean`). An algebraically closed
+field has connected spectra once the fields algebraic over one generator have them, along a
+tower of such fields and their limits (`Spectrum/Tower.lean`).
 
 ## Source
 
