@@ -138236,3 +138236,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the spectrum of the variable in a quotient of the Tate algebra, Singularity/Flows/Proof/Tate/FibreSpectrum.lean): for x in the closed unit polydisc and an admissible restricted family tau of radius 1, the value at x of the composition of f with tau is the value of f at the point tau(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsOrthonormalPBasis.map_ringEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F33, step ET (frame over an étale extension, Singularity/Flows/Proof/Wound/ImmediateTransfer.lean): an isometric isomorphism e of valued fields carries an orthonormal p-basis tau to the orthonormal p-basis e ∘ tau. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.isSphericallyComplete_comap_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F33, step ET (frame over an étale extension, Singularity/Flows/Proof/Wound/ImmediateTransfer.lean): a spherically complete valued field is spherically complete as its top subfield. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.orthonormalTransferResidue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F33, step ET (frame over an étale extension, Singularity/Flows/Proof/Wound/ImmediateTransfer.lean): the input OrthonormalTransferResidue, part 1 of OrthonormalPBasisTransfer: the residues of an orthonormal p-basis form a p-basis of the residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.orthonormalTransferImmediate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F33, step ET (frame over an étale extension, Singularity/Flows/Proof/Wound/ImmediateTransfer.lean): the input OrthonormalTransferImmediate, part 4 of OrthonormalPBasisTransfer: an isometric map of C into a spherically complete field M that is immediate over the image keeps orthonormal p-bases. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.exists_immediateHull_isOrthonormalPBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item F33, step ET (frame over an étale extension, Singularity/Flows/Proof/Wound/ImmediateTransfer.lean): a valued field of characteristic p with an orthonormal p-basis z has a spherically complete isometric immediate extension in which z is an orthonormal p-basis, from the input ET3 and part 4 of the p-basis transfer. The axioms are propext, Classical.choice and Quot.sound.'
