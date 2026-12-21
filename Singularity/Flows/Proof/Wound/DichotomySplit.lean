@@ -52,7 +52,7 @@ absolute value `1`.
   a Taylor map in `n + 1` variables.
 * (Vis) splits into `ModelOfVisibleFlow` (a visible line flow gives a model at level `j`),
   `ExistsStartData`, `ExistsFibreSystem`, and `FibreCoordinatesOfWound` (a wound frame, start data
-  and a fibre system give fibre coordinates).
+  and a fibre system give a model with fibre coordinates).
 * (Inv) splits into `ExistsStartData`, `ExistsFibreSystem`, and `CurveOfInvisible`: a line flow
   that is not visible, with start data and a fibre system, gives a valued curve setting
   (`Singularity.Arc.CurveSetting`) with a restricted series lift that is not uniformly small, and
@@ -292,8 +292,9 @@ def ModelOfVisibleFlow : Prop :=
         HasSeparatingFlow k v ∨ Nonempty (PowerSeriesModel p w η t j)
 
 /-- **Fibre coordinates from a wound frame** (part of (Vis)). A wound orthonormal flag frame, start
-data and a fibre system turn a model at level `j` over `η` into one with fibre coordinates, unless
-`(K, v)` has a separating flow. -/
+data and a fibre system turn a model at level `j` over `η` into a model at level `j` with fibre
+coordinates over some large field, unless `(K, v)` has a separating flow. The new model may live
+over a larger field than `P`. -/
 def FibreCoordinatesOfWound : Prop :=
   ∀ [PerfectField k] (K : Type u) [Field K] [CharP K p] [Algebra k K] (v : Valuation K ℝ≥0)
     {n : ℕ} (t : Fin n → K) (s j : ℕ) (hj : j + 1 ≤ n), StateFrame k p v t s → s ≤ j →
@@ -302,7 +303,7 @@ def FibreCoordinatesOfWound : Prop :=
         (F : OrthonormalFlagFrame Y.T.toTangentSetting),
         Y.T.toTangentSetting.OrthonormalPreserved → F.IsWound →
         ∀ (L : LineFlow Y), StartData L → FibreSystem L → PowerSeriesModel p w η t j →
-          HasSeparatingFlow k v ∨ ∃ S : PowerSeriesModel p w η t j, S.HasFibreCoordinates
+          HasSeparatingFlow k v ∨ ExistsPowerSeriesModel k p v t j
 
 /-- **Start data** (part of (Vis) and (Inv)). Every line flow has start data. -/
 def ExistsStartData : Prop :=
@@ -374,9 +375,7 @@ theorem modelOfVisible_of_split (hM : ModelOfVisibleFlow k p) (hZ : ExistsStartD
   obtain ⟨Z⟩ := hZ K v t s j hj hs hsj P w η hη Y hO L
   obtain hf | ⟨⟨Φ⟩⟩ := hFS K v t s j hj hs hsj P w η hη Y hO L
   · exact Or.inl hf
-  obtain hf | ⟨S, hS⟩ := hFC K v t s j hj hs hsj P w η hη Y F hO hW L Z Φ S₁
-  · exact Or.inl hf
-  exact Or.inr ⟨P, inferInstance, inferInstance, w, η, Y.T.isLarge, hη, S, hS⟩
+  exact hFC K v t s j hj hs hsj P w η hη Y F hO hW L Z Φ S₁
 
 /-- In characteristic `p`, with a field of exponential characteristic `p`, `p` is prime. -/
 theorem prime_of_charP_expChar (K P : Type*) [Field K] [CharP K p] [Field P] [ExpChar P p] :

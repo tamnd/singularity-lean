@@ -116618,7 +116618,7 @@ status:
     - name: Singularity.Model.FibreCoordinatesOfWound
       kind: statement
       status: open
-      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a wound orthonormal flag frame, start data and a fibre system turn a model at level j over eta into one with fibre coordinates, unless (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound. This is a definition of a proposition.'
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a wound orthonormal flag frame, start data and a fibre system turn a model at level j over eta into a model at level j with fibre coordinates over some large field, possibly larger than the field of the given model, unless (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound. This is a definition of a proposition.'
     - name: Singularity.Model.ExistsStartData
       kind: definition
       status: proved
