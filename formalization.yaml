@@ -124908,6 +124908,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (tight C flat, item RT-4b-5). Clauses (3b) at a pin of the tight descent: under pole divisibility, for v in R with |v| < 1 and an isometric stable automorphism that is an axis family of a ring map alpha on a set P with coefficients in R, tails in H(C, a) and monomial denominators in P, the scaled coefficients v^e coeff_e alpha(f) lie in R for f in R, and v^e coeff_e alpha(z_i) / z_i lies in R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.exists_point_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-PD, step PD-3: a point of H(C, a) with given values on a, Singularity/Charts/Proof/PoleHenselPoint.lean). Let C be a regular local chart of L with ring R and a a Gauss tuple of radius 1 over L. For a point Q of R that moves every element by less than 1 and takes values in a subfield M, and a Gauss tuple t of radius 1 over M, some local contraction of H(C, a) restricts to Q on R and sends a to t. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsLocalContraction
       kind: definition
       status: proved
