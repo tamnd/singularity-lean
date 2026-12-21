@@ -137256,3 +137256,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (shape of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierShape.lean): an Artin-Schreier leaf from an integral q with q(e) = T^p - γ T, γ ≠ 0, |γ| ≤ 1, and a solution y = π (g(e) + ρ T) with g bounded and ρ ≠ 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.mem_integer_valuation_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (polynomial division, Singularity/Flows/Proof/Tate/PolyDivision.lean): the integers of the norm valuation of an ultrametric normed field are the elements of norm at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.coeff_divByMonic_modByMonic_norm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (polynomial division, Singularity/Flows/Proof/Tate/PolyDivision.lean): over an ultrametric normed field, dividing f by a monic polynomial whose coefficients have norm at most 1 gives a quotient and a remainder whose coefficients obey every bound on the coefficients of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.natDegree_divByMonic_lt_of_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (polynomial division, Singularity/Flows/Proof/Tate/PolyDivision.lean): dividing by a polynomial of positive degree gives a quotient that is zero or of smaller degree than f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.exists_sum_comp_mul_X_pow_norm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (polynomial division, Singularity/Flows/Proof/Tate/PolyDivision.lean): over an ultrametric normed field, for a monic g of degree D > 0 with coefficients of norm at most 1, every polynomial f is a sum of c_i(g) X^i over i < D, and the coefficients of every c_i obey any bound M >= 0 on the coefficients of f. The axioms are propext, Classical.choice and Quot.sound.'
