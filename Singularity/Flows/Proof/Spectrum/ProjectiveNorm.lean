@@ -61,8 +61,9 @@ theorem exists_coordForm {K V ι : Type*} [Field K] [AddCommGroup V] [Module K V
   obtain ⟨ψ, hψ⟩ := LinearMap.exists_extend ((Module.Basis.span he).coord j)
   refine ⟨ψ, fun i => ?_⟩
   have h := LinearMap.congr_fun hψ (Module.Basis.span he i)
-  rwa [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.coe_span_apply,
+  rw [LinearMap.comp_apply, Submodule.subtype_apply, Module.Basis.coe_span_apply,
     Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply] at h
+  exact h.trans (if_congr eq_comm rfl rfl)
 
 variable {P E N : Type*} [Field P] [Field E] [Field N] [Algebra P E] [Algebra P N]
   {w : Valuation P ℝ≥0} (wE : Valuation E ℝ≥0) (wN : Valuation N ℝ≥0)
@@ -73,8 +74,8 @@ theorem linearIndependent_of_orthonormal {r : ℕ} {e : Fin r → E}
     LinearIndependent P e := by
   refine Fintype.linearIndependent_iff.2 fun a ha i => ?_
   have h0 : rowNorm w a = 0 := by
-    rw [← he, ← ha]
-    simp only [Algebra.smul_def]
+    rw [← he]
+    simp only [← Algebra.smul_def, ha, map_zero]
   exact congr_fun (rowNorm_eq_zero_iff.1 h0) i
 
 /-- The members of an orthonormal family have absolute value `1`. -/
