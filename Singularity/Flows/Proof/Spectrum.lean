@@ -19,6 +19,7 @@ import Singularity.Flows.Proof.Spectrum.Tower
 import Singularity.Flows.Proof.Spectrum.Transitivity
 import Singularity.Flows.Proof.Spectrum.TypeFour
 import Singularity.Flows.Proof.Spectrum.TypeTwo
+import Singularity.Flows.Proof.Spectrum.TypeTwoPath
 
 /-!
 # Tensor spectra of valued fields
@@ -50,6 +51,9 @@ An immediate spherically complete extension of an algebraically closed field, wi
 that takes every value, is algebraically closed (`Spectrum/ImmediateClosed.lean`).
 For a simple extension, the spectrum is not empty under amalgamation, tensors have base
 denominators, and the distance to the base is a limit of distances (`Spectrum/TypeTwo.lean`).
+Under amalgamation of valued fields, each point of the spectrum of a simple transcendental
+extension is joined by a path of Gauss valuations to a point that does not depend on it, so the
+spectrum is connected (`Spectrum/TypeTwoPath.lean`).
 
 ## Source
 
