@@ -124304,6 +124304,22 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item E1-L1). An axis family of α on a set R: an automorphism Φ of Ω that fixes z and sends each f ∈ R to the sum of the small family coeff_e α(f) · (z a_{i₀})^e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.single_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S13, part 1: letters along the axis, Singularity/Charts/Proof/LetterAxisSeries.lean). One entry of a Gauss tuple of radius 1 is a Gauss tuple of radius 1 in one variable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterOfFamily.act_val_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S13, part 1: letters along the axis, Singularity/Charts/Proof/LetterAxisSeries.lean). At the inclusion of K and the parameter a_i0, a letter of an isometric family Phi along i0 acts as Phi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterOfFamily.act_val_eq_hsum
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S13, part 1: letters along the axis, Singularity/Charts/Proof/LetterAxisSeries.lean). If Phi agrees on R with an axis family of alpha at z a_i0, the letter at the inclusion is the axis series at every f in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterOfFamily.lift_apply_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S13, part 1: letters along the axis, Singularity/Charts/Proof/LetterAxisSeries.lean). A lift T of an axis letter from C to a regular local chart C'' along nu, with z = z_nu nu, is at every admissible point the value of the axis polynomial sum_{e <= d} c_e (z_nu X)^e, when the series of alpha at f in R vanishes above degree d with coefficients c_e in C''. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.cast
       kind: def
       status: proved
