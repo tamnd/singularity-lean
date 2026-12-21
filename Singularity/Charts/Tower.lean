@@ -49,6 +49,7 @@ import Singularity.Charts.Tower.ChartTowerEq
 import Singularity.Charts.Tower.ChartTowerTop
 import Singularity.Charts.Tower.ThetaError
 import Singularity.Charts.Tower.GroupLawPick
+import Singularity.Charts.Tower.OverChartEventual
 import Singularity.Charts.Tower.CorankDense
 import Singularity.Charts.Tower.LevelChain
 import Singularity.Charts.Tower.ChartTowerOf
@@ -108,6 +109,7 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.ChartTowerTop`: the clauses of a chart tower and the matching of its moves with lifts, on a higher chart.
 * `Singularity.Charts.Tower.ThetaError`: tools for the closeness clauses of a chart tower: moves by a tuple with one entry replaced, closeness from bounds on generators and coordinates, and the bound of a free word on a product chart.
 * `Singularity.Charts.Tower.GroupLawPick`: the group-law data of an isometric family: a Gauss pair, the three moves of the group law, their nearness and their values in a henselization.
+* `Singularity.Charts.Tower.OverChartEventual`: the group-law clauses of the tower over a chart far enough up: the images of a chart ring and the coordinate quotients in Hensel rings, and the compatibility of a tower record with the group laws.
 * `Singularity.Charts.Tower.CorankDense`: a full field with local monomialization and positive corank has a non-cyclic order group, so its values are dense.
 * `Singularity.Charts.Tower.LevelChain`: a chain of dominating monomial charts over a chart, its levels of restricted centred points, and the top level of a point.
 * `Singularity.Charts.Tower.ChartTowerOf`: the chart tower over a chart with its eventual clauses, from the chart tower with a lift of the extra letters to its second chart.
