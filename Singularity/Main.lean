@@ -620,6 +620,7 @@ import Singularity.Scheme.NormalizedBlowupFactor
 import Singularity.Frames.WallFracModel
 import Singularity.Frames.FlowGauss
 import Singularity.Frames.ChainGauss
+import Singularity.Frames.ValuativeChartsCodim
 import Singularity.Frames.MaxGauss
 import Singularity.Frames.MaxGaussKernel
 import Singularity.Frames.VisibleClosed
@@ -667,6 +668,7 @@ import Singularity.Frames.CubeAuxFunctionField
 import Singularity.Frames.CubeSkeletonModel
 import Singularity.Frames.CubeSkeletonRefine
 import Singularity.Frames.StratumClosure
+import Singularity.Frames.StratumDatum
 import Singularity.Frames.CubeGaussValue
 import Singularity.Frames.CubeKernelValue
 import Singularity.Frames.CubeGaussContinuity
