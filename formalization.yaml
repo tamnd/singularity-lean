@@ -12361,6 +12361,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The move of a flow keeps the values of a point on level m + 1 on the entries of a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.movedBase_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The base point of a moved point is the extension of the centred point by its value at the element times the tuple s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.moveAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The move at the working level equals the restricted moved point at any level m + 1 <= 7 that holds the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mΘ_eq_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The Θ move of a point equals the restricted moved point at any level m + 1 <= 7 that holds it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mA_eq_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The move of an extra letter equals the restricted moved point at any level m + 1 <= 7 that holds the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mφ_eq_restrict
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The move of a flow equals the restricted flow point at any level m + 1 <= 7 that holds the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.T₂
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The lift of the last tower step on the top chart D 7, restricted to the ring of the chart C1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.isActionLift_T₂
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The restricted lift T2 is an action lift of Θ or its inverse from C1 to the top chart D 7. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mΘ_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). At a point of the top chart D 7, the Θ move of its restriction is T2 at the extended point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mA_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). At a point of the top chart D 7, the move of an extra letter of its restriction is the lift TA2 at the extended point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mφ_pull
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). At a point of the top chart D 7, the move of a flow of its restriction is the henselization extension of the point at the flowed element. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
