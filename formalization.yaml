@@ -138100,3 +138100,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (finitely many splitting radii, Singularity/Flows/Proof/Wound/RadiusFinite.lean): along a leaf of an admissible tower, the splitting radii at the points of the open unit disc take only finitely many values. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.tateX
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the quotient by a distinguished series, Singularity/Flows/Proof/Tate/FibreBasis.lean): the variable X 0 as an element of the Tate algebra in one variable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.coe_tateX
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the quotient by a distinguished series, Singularity/Flows/Proof/Tate/FibreBasis.lean): the series of tateX is X 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.exists_eq_C_add_X_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the quotient by a distinguished series, Singularity/Flows/Proof/Tate/FibreBasis.lean): a restricted series in one variable is its constant term plus X times a restricted series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the quotient by a distinguished series, Singularity/Flows/Proof/Tate/FibreBasis.lean): moving the constant term of a distinguished series by y with norm less than 1 keeps it distinguished, with the same degree and tail bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.exists_coeff_mul_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the quotient by a distinguished series, Singularity/Flows/Proof/Tate/FibreBasis.lean): over an ultrametric normed field, if H is distinguished of degree D with tail bound θ < 1 and g is a nonzero restricted series, then H g has a nonzero coefficient of index at least D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.eq_zero_of_sum_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the quotient by a distinguished series, Singularity/Flows/Proof/Tate/FibreBasis.lean): if the sum of a_i X^i over i < D equals H g for H distinguished of degree D with tail bound θ < 1 and g restricted, then every a_i is 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.linearIndependent_mk_X_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the quotient by a distinguished series, Singularity/Flows/Proof/Tate/FibreBasis.lean): for h distinguished of degree D with tail bound θ < 1, the classes of 1, X, ..., X^(D-1) in the quotient of the Tate algebra by h are linearly independent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.span_mk_X_pow_eq_top
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the quotient by a distinguished series, Singularity/Flows/Proof/Tate/FibreBasis.lean): over a complete ultrametric normed field, for h distinguished of degree D with tail bound 0 < θ < 1, the classes of 1, X, ..., X^(D-1) span the quotient of the Tate algebra by h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.quotientBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the quotient by a distinguished series, Singularity/Flows/Proof/Tate/FibreBasis.lean): over a complete ultrametric normed field, for h distinguished of degree D with tail bound 0 < θ < 1, the basis of the quotient of the Tate algebra by h made of the classes of 1, X, ..., X^(D-1). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.quotientBasis_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the quotient by a distinguished series, Singularity/Flows/Proof/Tate/FibreBasis.lean): the i-th vector of quotientBasis is the class of X^i. The axioms are propext, Classical.choice and Quot.sound.'
