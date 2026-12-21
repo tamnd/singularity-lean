@@ -133011,7 +133011,7 @@ status:
     - name: Singularity.Wound.ExistsMaximalImmediateExtension
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET3: every valued field has a spherically complete isometric immediate extension.'
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET (frame over an étale extension): input ET3: every valued field of characteristic p has a spherically complete isometric immediate extension (stated in characteristic p, where every consumer in Statement F lies; no declaration on main uses it).'
     - name: Singularity.Wound.WoundInvarianceMap
       kind: definition
       status: proved
