@@ -137560,6 +137560,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-DP, the descent push inputs, Singularity/Charts/Proof/DescentPushInputs.lean). On a push, an isometric pushed letter flow that fixes k, u and (a, c) and sends Q to the lift T2 true at c / u on the ring of C1 has inverse sending Q to the backward lift T2 false at c / u. The letter move, its inverse m_inv and the letter move commuting with an isometry give it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_torus_u
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DP, the descent push inputs, Singularity/Charts/Proof/DescentPushProducer.lean). On a push with K finitely generated and a Gauss of radius 1 over K, for every index l of (a, c) the large model gives an isometric automorphism of Omega fixing Q(K) and (a, c) with u mapped to u (1 + (a, c)_l). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.PushData.IsPush.isDescentPush_of_inv
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DP, the descent push inputs, Singularity/Charts/Proof/DescentPushProducer.lean). A push of a configuration whose tower record has Theta_i inverse to Theta is a descent push: the push point is centred and carries the backward families, the pushed letter flow has the backward lift as inverse, and there is a torus flow along u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.exists_descentPush_of_tower
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DP, the descent push inputs, Singularity/Charts/Proof/DescentPushProducer.lean). Over a tower record of a configuration with Theta_i inverse to Theta, the push of exists_push_of_tower_proj is also a descent push, and its record is group law compatible when the given record is. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Descent.LaterGauss.isGaussTuple_Qb
       kind: theorem
       status: proved

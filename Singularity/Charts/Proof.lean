@@ -370,6 +370,7 @@ import Singularity.Charts.Proof.PoleHenselPoint
 import Singularity.Charts.Proof.StableRetarget
 import Singularity.Charts.Proof.LetterAxisLift
 import Singularity.Charts.Proof.DescentPushInputs
+import Singularity.Charts.Proof.DescentPushProducer
 
 /-!
 # The proof of Statement C
@@ -723,4 +724,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.StableRetarget`: moving and composing stable torus flows. The identity is stable (`IsStableAt.refl`), and conjugating by an isometry that permutes the tuple keeps stability (`IsStableAt.conj_range`). Over a Gauss tuple `a` of radius `1` every permutation of the entries comes from an isometry fixing the ground field (`exists_isIsometric_perm`), so a stable flow that multiplies `t` by `1 + a_m` becomes one that multiplies `t` by `1 + a_l` (`exists_isStableAt_retarget`). Stable flows, one for each entry of a tuple `T`, compose to one stable flow (`exists_isStableAt_of_forall_flow`), and a torus move maps `L₀(T)(a)` onto itself (`image_adjoinTuple_of_isTorusMove`).
 * `Singularity.Charts.Proof.LetterAxisLift`: lifts of axis letters are flow translates (step S13 of Statement C, part 2). For a formal flow with a polynomial model `(t, θ, P)` and `B = k[t, θ]`, at a point of `C'` near the inclusion that fixes `k`, a lift of an axis letter is the flow series on the local ring of `B` (`Letter.IsLetterOfFamily.lift_apply_eq_hsum`), and on a quotient `p / q` of elements of that local ring it is the quotient of the two flow series (`Letter.IsLetterOfFamily.lift_apply_eq_hsum_div`).
 * `Singularity.Charts.Proof.DescentPushInputs`: the backward clauses of a push. A push point is centred (`Descent.PushView.IsPushCoreView.isCentredPt_of_isPushPt`); at a centred push point the inverse of a pushed family on the ring of `C₁` is the push point after the backward flow (`Descent.PushView.symm_g₁_eq_extendToHensel`), and the inverse of the pushed letter flow is the backward lift `T₂ false` at `c / u` (`Descent.PushView.IsPushCoreView.symm_gΘ_eq`), from the inverse clause `m_inv` of the tower record.
+* `Singularity.Charts.Proof.DescentPushProducer`: a push of a configuration is a descent push. The large model gives a torus flow along `u` (`Descent.PushView.IsPushCoreView.exists_torus_u`), a push whose tower record has `Θi` inverse to `Θ` is a descent push (`Configuration.PushData.IsPush.isDescentPush_of_inv`), and the push over a tower record is a descent push that keeps the group law compatibility of the record (`Configuration.IsConfiguration.exists_descentPush_of_tower`).
 -/
