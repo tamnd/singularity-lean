@@ -138452,3 +138452,43 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (coefficient criteria, Singularity/Flows/Proof/Wound/ArtinSchreierCriteria.lean): for 1 < B and a bounded F without constant term over a perfect field, F = g^p - g + G with g and G bounded without constant term and |G_(pn)| ≤ B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.tendsto_valuation_coeff_of_le_max
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): a series whose coefficients are at most those of two series converging on the disc of radius r converges on that disc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.tendsto_valuation_coeff_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): a constant multiple of a series converging on the disc of radius r converges on it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitBounded.tendsto_valuation_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): a bounded series converges on every disc of radius r < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasValuedSum.valuation_eq_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): a sum with one term strictly larger than all the others has the absolute value of that term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentre_pow_of_isUnitBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): recentring at a point of the open unit disc commutes with powers of bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.pow_sub_C_mul_C_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): (π Y)^p - π^(p-1) (π Y) = π^p (Y^p - Y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.artinSchreierSplitsAt_iff_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): let H = π^p (g^p - g + G) with g and G bounded, π ≠ 0, |c| < 1 and r < 1. Then y^p - π^(p-1) y = H(c + T) splits on the disc of radius r if and only if Z^p - Z = G(c + T) does. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_coeff_recentre_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): if |G_n| |c|^n ≤ M for all n, then |b_n| |c|^n ≤ M for the coefficients of b = G(c + T). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_coeff_one_recentre_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): if the exponent m, prime to p, strictly dominates |G_n| |c|^n, then |b_1| |c| = |G_m| |c|^m for b = G(c + T). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.splittingRadii_eq_Ioo_of_dominant
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): let H = π^p (g^p - g + G) with g and G bounded and |G_(pn)| ≤ B for all n, where B ≥ 1. Let 0 < |c| < 1 and let the exponent m strictly dominate |G_n| |c|^n, with M = |G_m| |c|^m > B. Then the splitting radii at c are the r with 0 < r < |c| / M. The axioms are propext, Classical.choice and Quot.sound.'
