@@ -106451,6 +106451,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-SF-letter, part 3b: the start letter is Henselian, Singularity/Charts/Letter/StartLetterHensel.lean). The start letter is the action of a Henselian point action with one parameter on L(u): it is Henselian at the generators and keeps the leading terms of the inclusion at a Gauss parameter of radius 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isGaussTuple_mul_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 4: the start letter as additive action data, Singularity/Charts/Letter/StartLetterData.lean). If u0 is Gauss of radius r over L(a) and |a_j0| = 1, then u0 a_j0 is Gauss of radius r over L: multiply by the unit a_j0 of L(a) and restrict to L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_additiveActionData_startFamily
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 4: the start letter as additive action data, Singularity/Charts/Letter/StartLetterData.lean). S0b. For a start family phi of a translation F along y_j at s0 = u0 a_j0, every isometric family over (L(u), a) with automorphism phi(s0) has additive action data at j0, with the start letters at u0 and at minus u0. Each identity follows from uniqueness of translates on L(u); the letter at a_j0 is not near the inclusion, since slack at the radius of F would give a larger radius. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.twistPoly
       kind: definition
       status: proved
