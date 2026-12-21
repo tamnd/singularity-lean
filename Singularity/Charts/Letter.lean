@@ -10,6 +10,7 @@ import Singularity.Charts.Letter.CommMoves
 import Singularity.Charts.Letter.Defs
 import Singularity.Charts.Letter.GaussFamily
 import Singularity.Charts.Letter.GaussFiber
+import Singularity.Charts.Letter.GeneratorAction
 import Singularity.Charts.Letter.GoodRadius
 import Singularity.Charts.Letter.IntegerLetter
 import Singularity.Charts.Letter.LetterAtIntegerConstants
@@ -54,6 +55,8 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
   block B3.0.
 * `Singularity.Charts.Letter.ActionData`: letters and additive action data of isometric
   families, block B3.0.
+* `Singularity.Charts.Letter.GeneratorAction`: Henselian point actions from Henselian functions
+  on generators, item C-SF-letter.
 * `Singularity.Charts.Letter.IntegerLetter`: the substitution at integer constants and the
   transport on the algebra of the generators as a Henselian function, block B3.4b.
 * `Singularity.Charts.Letter.LetterAtIntegerConstants`: the letter of a transport base at integer
