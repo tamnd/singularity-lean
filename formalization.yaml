@@ -137172,6 +137172,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). If the ring of the larger chart lies in H(C, a), the ring of its refinement lies in H(C'', a) for the matching refinement C'' of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_toricRefinement_of_ballBound
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a2: stable toric refinements from ball bounds, Singularity/Charts/Proof/DescentBallBound.lean). For a monomial chart C, a Gauss tuple a of radius 1 and infinite kappa: if finitely many elements h(y) of H(C, a) satisfy |pi(h(y))| <= |z^beta| at every ball point pi of H(C, a) with bound 0, some toric refinement C'' of C has h(y) / z^beta in H(C'', a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_eq_one_of_isUnitIn
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a2: stable toric refinements from ball bounds, Singularity/Charts/Proof/DescentBallBound.lean). A unit of the ring of a regular local chart has absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_toricRefinement_isStableAt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a2: stable toric refinements from ball bounds, Singularity/Charts/Proof/DescentBallBound.lean). Under monomial denominators over A and the ball bounds of a finite inverse-closed set H of isometric automorphisms mapping A and a into H(C, a), some toric refinement of C is a chart at which every element of H is stable. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
