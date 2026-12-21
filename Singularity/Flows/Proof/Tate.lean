@@ -10,6 +10,7 @@ import Singularity.Flows.Proof.Tate.NewtonLimit
 import Singularity.Flows.Proof.Tate.NewtonApprox
 import Singularity.Flows.Proof.Tate.SmoothCommonZeros
 import Singularity.Flows.Proof.Tate.PolyDivision
+import Singularity.Flows.Proof.Tate.DistinguishedStep
 
 /-!
 # Restricted series in the proof of Statement F
@@ -33,6 +34,9 @@ Under a lower bound on the Jacobian determinant, the common zeros in the closed 
 finitely many and have separable coordinates (`Tate/SmoothCommonZeros.lean`).
 Division by a monic polynomial whose coefficients have norm at most `1` keeps coefficient bounds,
 and gives `f = ∑_{i < D} c_i(g) X^i` with bounded `c_i` (`Tate/PolyDivision.lean`).
+Distinguished series `H` of degree `D`, and one step of division by `H` that writes a restricted
+series as `∑_{i < D} P_i(H) X^i` up to an error smaller by the tail bound
+(`Tate/DistinguishedStep.lean`).
 
 ## Source
 
