@@ -106379,6 +106379,42 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-SF-letter, part 1: actions given on generators, Singularity/Charts/Letter/GeneratorAction.lean). An action that is Henselian at each element of a unit-ball generating set and keeps the leading terms of the inclusion at one Gauss parameter of radius 1 is the action of a Henselian point action with one parameter: write f = a / b with a and b in the algebra of the generators and divide. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.realizeVia_of_map_eq_add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 2: the start letter, Singularity/Charts/Letter/StartLetter.lean). If a formal flow sends x to x + n X, its realization at b read through a ring map sigma sends x to sigma(x) + sigma(n) b: only the terms of index 0 and 1 are non-zero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.startAct
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 2: the start letter, Singularity/Charts/Letter/StartLetter.lean). The start letter on L(u): at a point P and |s| at most 1, the realization of a coordinate translation F at P(w) s read through P on L, extended to L(u) by P on u with the leading terms of P; elsewhere it is P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.startAct_of_not
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 2: the start letter, Singularity/Charts/Letter/StartLetter.lean). If P is not a point or |s_0| is above 1, the start letter at P is P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.sameGraded_startAct
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 2: the start letter, Singularity/Charts/Letter/StartLetter.lean). The start letter keeps the leading terms of the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isPt_startAct
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 2: the start letter, Singularity/Charts/Letter/StartLetter.lean). The start letter sends points to points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.startAct_apply_u
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 2: the start letter, Singularity/Charts/Letter/StartLetter.lean). The start letter is P on each entry of u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.startAct_apply_coord
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 2: the start letter, Singularity/Charts/Letter/StartLetter.lean). The start letter adds P(w) s to the coordinate y_j and keeps the other coordinates of the chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.absVal_startAct_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 2: the start letter, Singularity/Charts/Letter/StartLetter.lean). The start letter moves each element of the ring of the chart by less than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.algHom_ext_of_near
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 2: the start letter, Singularity/Charts/Letter/StartLetter.lean). Uniqueness of translates on L(u): if Omega is large and trdeg L is at most aleph0, two k-algebra maps of L(u) that move the ring of a regular local chart by less than 1 from a point, agree on the coordinates and agree on u are equal. Extend the point to an isometric automorphism, compare on the ring, then pass to L and L(u). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.twistPoly
       kind: definition
       status: proved
