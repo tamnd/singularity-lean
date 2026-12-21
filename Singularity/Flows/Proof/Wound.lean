@@ -48,6 +48,7 @@ import Singularity.Flows.Proof.Wound.GoodCoordinate
 import Singularity.Flows.Proof.Wound.GoodFlow
 import Singularity.Flows.Proof.Wound.GoodTransport
 import Singularity.Flows.Proof.Wound.HomogeneousPderiv
+import Singularity.Flows.Proof.Wound.ImmediateTransfer
 import Singularity.Flows.Proof.Wound.InitialTransition
 import Singularity.Flows.Proof.Wound.IntegralDisplacement
 import Singularity.Flows.Proof.Wound.IntegralNormalBasis
