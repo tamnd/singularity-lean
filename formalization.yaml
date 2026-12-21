@@ -132652,6 +132652,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses with P algebraically closed, there are a valued field H and a ring map from the tensor product of E and N over P to H along which the valuation of H pulls back to the projective norm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.orthonormal_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a family of B orthonormal over C stays orthonormal over C in an extension K of valued fields. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.le_projectiveNorm_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), every point of the spectrum is at most the projective norm. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.tensorValuation_mem_pairSpectrum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), over an algebraically closed spherically complete C whose valuation takes every value, the tensor valuation is a point of the spectrum. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.eq_of_comp_map_eq_of_forall_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), for a finite extension K of B, at most one point of the spectrum of K and N'' over C restricts to the largest point of the spectrum of B and N''. Its consumer is S15 of the F33 plan. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.gaussNormValuation
       kind: definition
       status: proved
