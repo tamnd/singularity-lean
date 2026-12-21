@@ -137604,3 +137604,59 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the spectrum of the variable in a quotient of the Tate algebra, Singularity/Flows/Proof/Tate/FibreSpectrum.lean): for x in the closed unit polydisc and an admissible restricted family tau of radius 1, the value at x of the composition of f with tau is the value of f at the point tau(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.lineSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): the restriction f(γ Z) of a series f to the line through the origin in the direction γ, the series in one variable obtained by substituting γ_i Z for X_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.degreePart
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): the part of total degree d of a series, as a polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.coeff_degreePart
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): the coefficient of X^u in the part of degree d is the coefficient of f when u has total degree d, and 0 otherwise. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.prod_line_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): substituting γ_i Z for X_i sends the monomial X^u to γ^u Z^|u|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.coeff_lineSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): in finitely many variables, the coefficient of Z^d in f(γ Z) is the value at γ of the part of f of total degree d. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.valueAt_lineSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): over a spherically complete field, for a series f with bounded coefficients and a direction γ with entries of absolute value at most 1, the value of f(γ Z) at a point ζ of the open unit disc is the value of f at γ ζ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.coeff_subst_line_timeAxis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): on the time axis, which sends the time variable to Z and the other variables to 0, the coefficient of Z^e of a series is its coefficient of the e-th power of the time variable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.hasIntegralCoeffs_orbit_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): the orbit of the origin under a line flow of flat level data, as series in one variable, has coefficients of absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.constantCoeff_orbit_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): the orbit of the origin under a line flow of flat level data, as series in one variable, has no constant terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.coeff_orbit_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): for e > 0, the coefficient of X^e in the l-th entry of the orbit of the origin under a line flow is the coefficient of degree e of the flow applied to the l-th quotient coordinate. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_line_of_coeff_gt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): if some coefficient of a series g over a big isometric extension has absolute value larger than the speed of a line flow, then there is a direction γ with entries of absolute value at most 1 such that some coefficient of g(γ Z) still has absolute value larger than the speed. The direction comes from the maximum modulus principle at elements of an uncountable set of units at mutual distance 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valueAt_subst_β
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): for a family a of integral series without constant terms over a big isometric extension, the value of β_m(a) at a point of the open unit polydisc is the value of β_m at the point a(z). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.fibreConst_of_injOn_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): for flat level data at level j + 1 and a family a of integral series without constant terms over a big isometric extension such that β_m(a) is the constant η(t_m) for every m but the last, if the last β(a) takes the same value at two points of the open unit polydisc then so does every entry of a. This follows from the injectivity of the base map of flat level data. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.eq_orbit_of_injOn_flat
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (lines through an arc and injectivity on flat level data, Singularity/Flows/Proof/Wound/ArcLine.lean): for the same family, if the last β(a) at a point z of the open unit polydisc is η(t_j) + λ s with |s| < 1, then a(z) is the point of parameter s on the orbit of the origin under the line flow, carried to the extension. The axioms are propext, Classical.choice and Quot.sound.'
