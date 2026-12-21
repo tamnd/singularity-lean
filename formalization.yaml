@@ -135832,6 +135832,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6d): condition (C3) for the induced flow on the normalization, at the radius of the flow of the frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalization.isIso_stalkMap_of_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): a normalization is an isomorphism on local rings over a point at which the local ring is an integrally closed domain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalization.isRegularLocalRing_stalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): the normalization is regular over a point at which the scheme is regular. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isRegularLocalRing_quotient_of_isIso_stalkMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): regularity of the closure of a point moves along an isomorphism of local rings. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isIso_stalkMap_localMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): at a point of the open set of the stable log resolution over the complement of the boundary, the map of local rings to the variety of the frame is an isomorphism. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isRegularLocalRing_closure_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): the closure of a point of the open set of the stable log resolution over a given point is regular off the boundary of the frame of the closure step. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.regular_off_boundary_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): the normalization of that closure is regular off the inverse image of the boundary. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.TransportBase.transportCoeffs
       kind: theorem
       status: proved

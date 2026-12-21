@@ -734,6 +734,7 @@ import Singularity.Frames.ClosureUniform
 import Singularity.Frames.NormalizationWeight
 import Singularity.Frames.NormalizationWeightGerm
 import Singularity.Frames.NormalizationBoundary
+import Singularity.Frames.NormalizationRegular
 import Singularity.Frames.BallTube
 import Singularity.Frames.BallTubeReduction
 import Singularity.Frames.BallBoundary
