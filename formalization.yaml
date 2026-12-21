@@ -136984,6 +136984,94 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, normalized character systems, Singularity/Charts/Letter/Equivariant/CharacterSystem.lean). A system of e characters with coefficients in a subfield L, of degree at most D0, whose top coefficients are the p^D0-th powers of the entries of two invertible matrices, has for every D at least D0 an array of coefficients in L with the same common zero locus, the identity as its right matrix at index D and an invertible left matrix there. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_eval_unit
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). At a Gauss element t of radius 1 over F, the absolute value of p(t) is the largest absolute value of a coefficient, for a polynomial p over F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_coeff_le_unit
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). At a Gauss element t of radius 1 over F, every coefficient of a polynomial p over F has absolute value at most |p(t)|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.eq_zero_of_eval_unit
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). A polynomial over F that vanishes at a Gauss element of radius 1 over F is zero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussTuple.absVal_eval_le_unit
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). A Gauss element t of radius 1 over F maximizes |p(x)| on the closed unit ball, for a polynomial p over F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.finite_absVal_eval_lt_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). If the coefficients of r lie in the closed unit ball and one has absolute value 1, then |r(x)| < 1 holds at only finitely many points of a set in the closed unit ball with pairwise distances 1, since their residues are roots of the reduction of r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_good_aeval
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). Good points: if |P(w)| = 1 for every non-zero polynomial P over k, then for finitely many non-zero polynomials q over F some point P(w) keeps every |q(t)|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.coeff_mem_iff_mem_liftsRing
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). A polynomial has coefficients in F exactly when it lies in the lifts of the polynomials over F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussQuot
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). The predicate that x = p(t) / q(t) with p and q over F, q(t) non-zero and |q(c)| = |q(t)|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussQuot.eval_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). For such a quotient, q(c) is non-zero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussQuot.mul
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). Such quotients are closed under products. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussQuot.add
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). Such quotients are closed under sums. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsGaussQuot.eval_div_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). The value p(c) / q(c) depends only on the quotient x = p(t) / q(t), since a polynomial over F that vanishes at t is zero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.gaussSpecRing
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). The subring of the quotients p(t) / q(t) with p and q over F, q(t) non-zero and |q(c)| = |q(t)|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_gaussSpecRing
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). Membership in that subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.gaussSpecFun
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). The value at c of an element of that subring, through a chosen quotient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.gaussSpecFun_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). That value is p(c) / q(c) for every quotient p(t) / q(t) of the element. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.gaussSpec
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). Specialization: the ring hom from that subring to the Hahn field that sends p(t) / q(t) to p(c) / q(c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.gaussSpec_eval_div
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). For p and q over F with q non-zero and |q(c)| = |q(t)|, the quotient p(t) / q(t) lies in the subring and the specialization sends it to p(c) / q(c). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.gaussSpec_of_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). The specialization fixes F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_gaussSpec_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). For |c| <= 1 the specialization does not increase absolute values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_gaussSpec_of_inv_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). For |c| <= 1 the specialization keeps the absolute value of an element whose inverse lies in the subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_eval_div_of_mem_adjoin_singleton
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1a, specialization at a Gauss variable, Singularity/Charts/Proof/GaussSpecialize.lean). The elements of F(t) are the quotients p(t) / q(t) of polynomials over F with q non-zero. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved

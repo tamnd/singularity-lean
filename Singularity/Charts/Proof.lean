@@ -350,6 +350,7 @@ import Singularity.Charts.Proof.DescentStable
 import Singularity.Charts.Proof.PushGroupLaw
 import Singularity.Charts.Proof.PushRadiusBound
 import Singularity.Charts.Proof.StableAgreement
+import Singularity.Charts.Proof.GaussSpecialize
 
 /-!
 # The proof of Statement C
@@ -683,4 +684,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.ConfigurationPushExists`: the push of a configuration over a tower record. The core of the view comes from the push parameters, `exists_pushQ` and `corank_lt_of_pushQ` (`Configuration.IsConfiguration.exists_pushCore`), the families and the letter flow from the centred point on `C₂` (`Configuration.IsConfiguration.exists_pushFamilies`), and a push follows once the image `Q(K(u))` of every core view has the LM property (`Configuration.IsConfiguration.exists_push_of_tower`).
 * `Singularity.Charts.Proof.PushRadiusBound`: the radius clause of a configuration from that of a push. On a push `Q` keeps the absolute value of the monomials of `C₂` in `K` with exponents of any sign (`Descent.PushView.IsPushCoreView.absVal_QK_of_isMonomial_zpow`), each later formal flow is a pushforward of its flow along `Q` (`Configuration.PushData.IsPush.exists_isPushforward`), the radius clause passes back through a pushforward of smaller radius at the cost of a factor `g` (`FormalFlow.lt_mul_mul_of_radius_lt_mul`), and a finite set of elements of `K` chosen from the configuration makes the radius clause at `√γ` for the later configuration give that at `γ` (`Configuration.IsConfiguration.exists_radius_witnesses`).
 * `Singularity.Charts.Proof.StableAgreement`: stability at a chart from generators, and from agreement on `L(a)`. An isometric `g` with `g` and `g⁻¹` sending `R ∪ a` into `H(C, a)` is stable at `(C, a)`, and for a monomial chart of `L` an isometric `g` that agrees with a stable `ψ` on `L(a)` is stable too. Also `|P(a_i)| = 1` for nonzero `P ∈ k[X]` at a Gauss tuple of radius `1`.
+* `Singularity.Charts.Proof.GaussSpecialize`: specialization at a Gauss variable. For `t` Gauss of radius `1` over `F`, `p(t) / q(t) ↦ p(c) / q(c)` on the quotients with `|q(c)| = |q(t)|` is a ring hom that fixes `F` (`gaussSpec`, `gaussSpec_eval_div`, `gaussSpec_of_mem`) and for `|c| ≤ 1` does not increase absolute values (`absVal_gaussSpec_le`); a point `P(ω)` keeping `|q(t)|` for finitely many `q` exists (`exists_good_aeval`), and the elements of `F(t)` are such quotients (`exists_eval_div_of_mem_adjoin_singleton`).
 -/
