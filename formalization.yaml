@@ -124700,6 +124700,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The merge of a conclusion of X⁺ is a conclusion of the configuration X. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.exists_enrichment
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). Every configuration with polynomial models has an enrichment, for a class of isometric automorphisms that holds the identity and is closed under composing with isometric automorphisms fixing k, when trdeg_k κ exceeds ℵ₀ and #k. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.isAlgPushOf
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A Hensel push of the enriched configuration is a Hensel push of the configuration, with the new variables (b, u) and the same embedding of K₀. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsUnifGradedTrivialAt
       kind: definition
       status: proved
