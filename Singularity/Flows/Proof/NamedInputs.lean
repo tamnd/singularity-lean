@@ -2,7 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
-import Singularity.Flows.Proof.Frame.FrameInputAtLevels
+import Singularity.Flows.Proof.Frame.FrameExtending
 import Singularity.Flows.Proof.Inputs
 import Singularity.Flows.Proof.Level.Isometric.LevelSteps
 import Singularity.Flows.Proof.Level.InvQuotient
@@ -55,7 +55,7 @@ that is open: it is not proved in this library. Each input except F26 (`TaylorDa
 follows from Statement F itself at `s < n`.
 
 * `TaylorDataPreservesState`: Taylor data preserve the state frame.
-* `FlagFrameInputAtLevels`: the residue input of flags at every level.
+* `ExistsOrthonormalFrameExtending`: orthonormal flag frames extending a given family.
 * `FlowOfNotWoundNoGood`: frames that are not wound give flows when `(K, v)` has no good
   coordinate.
 * `DeckPropertiesAtLevels`: the deck properties at levels of the kind `top`.
@@ -67,7 +67,7 @@ follows from Statement F itself at `s < n`.
 * `NotWoundAtEnd`: no wound frame at the end of the descent. -/
 structure NamedInputs : Prop where
   taylorDataPreservesState : TaylorDataPreservesState k p
-  flagFrameInputAtLevels : FlagFrameInputAtLevels k p
+  existsOrthonormalFrameExtending : Hull.ExistsOrthonormalFrameExtending k p
   flowOfNotWoundNoGood : FlowOfNotWoundNoGood k p
   deckPropertiesAtLevels : DeckPropertiesAtLevels k p
   flowOfInfiniteDecks : FlowOfInfiniteDecks k p
@@ -86,8 +86,7 @@ theorem NamedInputs.descentInputs [Fact p.Prime] (h : NamedInputs k p) : Descent
   initialModel := initialModel k p
   existsTopCoordinates := existsTopCoordinates k p
   existsIsometricLevel := existsIsometricLevel_of_steps ⟨h.taylorDataPreservesState⟩
-  existsOrthonormalFrame :=
-    existsOrthonormalFrame_of_flagFrameInputAtLevels h.flagFrameInputAtLevels
+  existsOrthonormalFrame := existsOrthonormalFrame_of_extending h.existsOrthonormalFrameExtending
   flowOfNotWound := flowOfNotWound_of_noGood h.flowOfNotWoundNoGood
   deckPropertiesAtLevels := h.deckPropertiesAtLevels
   flowOfInfiniteDecks := h.flowOfInfiniteDecks

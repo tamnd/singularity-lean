@@ -4960,7 +4960,7 @@ status:
     - name: Singularity.Model.NamedInputs
       kind: statement
       status: open
-      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses of the proof of Statement F over k, bundled: TaylorDataPreservesState, FlagFrameInputAtLevels, FlowOfNotWoundNoGood, DeckPropertiesAtLevels, FlowOfInfiniteDecks, FiniteZeroPairsOfWound, FlatLevelOfFinitePairs, CurveOfInvisible, ExistsFibreSystem, ModelOfVisibleFlow, FibreCoordinatesOfWound and NotWoundAtEnd. Each is open. This is a definition of a proposition.'
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses of the proof of Statement F over k, bundled: TaylorDataPreservesState, ExistsOrthonormalFrameExtending, FlowOfNotWoundNoGood, DeckPropertiesAtLevels, FlowOfInfiniteDecks, FiniteZeroPairsOfWound, FlatLevelOfFinitePairs, CurveOfInvisible, ExistsFibreSystem, ModelOfVisibleFlow, FibreCoordinatesOfWound and NotWoundAtEnd. Each is open. This is a definition of a proposition.'
     - name: Singularity.Model.NamedInputs.descentInputs
       kind: theorem
       status: proved
@@ -115327,6 +115327,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F28-2, assembly: if generators h_0 = 1, ..., h_r of K over k have the residue input FlagFrameInput (the open hypothesis hR), then the tangent setting has an orthonormal flag frame, from the Gram-Schmidt flag, the multipliers of its span and one degree bound for its relations. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Hull.ExistsOrthonormalFrameExtending
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434. Statement F, item F28, open hypothesis stated as a definition: at every hull setting over an isometric embedding whose tangent setting preserves orthonormality, a separating flow, or for every family h_0 = 1, ..., h_r of K with images linearly independent over K'' an orthonormal flag frame whose first r + 1 elements are the h_l. This is a definition of a proposition.'
+    - name: Singularity.Model.existsOrthonormalFrame_of_extending
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F28: ExistsOrthonormalFrame from ExistsOrthonormalFrameExtending at the hull setting of level data, with the family h_0 = 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Model.FlagFrameInputAtLevels
       kind: statement
       status: open

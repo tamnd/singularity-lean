@@ -9,6 +9,7 @@ import Singularity.Flows.Proof.Frame.CoeffFieldAbstract
 import Singularity.Flows.Proof.Frame.CoeffKernel
 import Singularity.Flows.Proof.Frame.Flag
 import Singularity.Flows.Proof.Frame.FlagExclusion
+import Singularity.Flows.Proof.Frame.FrameExtending
 import Singularity.Flows.Proof.Frame.FrameInputAtLevels
 import Singularity.Flows.Proof.Frame.LeadingTerm
 import Singularity.Flows.Proof.Frame.Reduced
