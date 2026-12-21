@@ -15,6 +15,7 @@ import Singularity.Flows.Proof.Tate.DistinguishedDivision
 import Singularity.Flows.Proof.Tate.FibreBasis
 import Singularity.Flows.Proof.Tate.FibreSpectrum
 import Singularity.Flows.Proof.Tate.ArcBound
+import Singularity.Flows.Proof.Tate.Descent
 
 /-!
 # Restricted series in the proof of Statement F
@@ -49,6 +50,8 @@ basis `1, X, ..., X^(D-1)` (`Tate/FibreBasis.lean`).
 Every point of the spectrum of the class of `X` in a quotient `E⟨X⟩ / (h)` is a zero of `h` in the
 closed unit disc (`Tate/FibreSpectrum.lean`).
 Fibre descent gives geometric bounds on series that factor through another (`Tate/ArcBound.lean`).
+A restricted series constant on the fibres of a distinguished series `H` has a `p`-power that is
+a restricted series in `H` (`Tate/Descent.lean`).
 
 ## Source
 
