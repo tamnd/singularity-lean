@@ -132227,7 +132227,7 @@ status:
     - name: Singularity.Spectrum.ValuedAmalgamation
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the amalgamation of valued fields, a hypothesis: two valued fields over a field inducing the same valuation on it embed in a common valued field.'
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the amalgamation of valued fields: two valued fields over a field inducing the same valuation on it embed in a common valued field, proved as Singularity.Spectrum.valuedAmalgamation in Singularity/Flows/Proof/Spectrum/Amalgamation.lean.'
     - name: Singularity.Spectrum.IsConnectedSpectrum
       kind: definition
       status: proved
