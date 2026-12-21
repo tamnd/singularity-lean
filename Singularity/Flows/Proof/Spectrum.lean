@@ -21,6 +21,7 @@ import Singularity.Flows.Proof.Spectrum.Tower
 import Singularity.Flows.Proof.Spectrum.Transitivity
 import Singularity.Flows.Proof.Spectrum.TypeFour
 import Singularity.Flows.Proof.Spectrum.TypeTwo
+import Singularity.Flows.Proof.Spectrum.UniquePoint
 
 /-!
 # Tensor spectra of valued fields
@@ -57,7 +58,8 @@ given finite set, and the projective norm on a tensor product of valued fields i
 submultiplicative and definite, with value `wE x * wN n` on a pure tensor
 (`Spectrum/ProjectiveNorm.lean`). Over an algebraically closed base it is multiplicative, so the
 tensor product is a domain and the projective norm extends to a valued field
-(`Spectrum/ProjectiveNormMul.lean`).
+(`Spectrum/ProjectiveNormMul.lean`). For a finite extension of the left factor, at most one
+point lies over the largest point of the spectrum (`Spectrum/UniquePoint.lean`).
 
 ## Source
 
