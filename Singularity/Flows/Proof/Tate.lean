@@ -11,6 +11,7 @@ import Singularity.Flows.Proof.Tate.NewtonApprox
 import Singularity.Flows.Proof.Tate.SmoothCommonZeros
 import Singularity.Flows.Proof.Tate.PolyDivision
 import Singularity.Flows.Proof.Tate.DistinguishedStep
+import Singularity.Flows.Proof.Tate.DistinguishedDivision
 
 /-!
 # Restricted series in the proof of Statement F
@@ -37,6 +38,9 @@ and gives `f = ∑_{i < D} c_i(g) X^i` with bounded `c_i` (`Tate/PolyDivision.le
 Distinguished series `H` of degree `D`, and one step of division by `H` that writes a restricted
 series as `∑_{i < D} P_i(H) X^i` up to an error smaller by the tail bound
 (`Tate/DistinguishedStep.lean`).
+Division by a distinguished series `H` of degree `D`: every restricted series is
+`∑_{i < D} c_i(H) X^i` with restricted `c_i` under the same coefficient bound
+(`Tate/DistinguishedDivision.lean`).
 
 ## Source
 
