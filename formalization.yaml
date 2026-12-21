@@ -123619,6 +123619,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P(a) (node SG0V10110N), item PC.5c.2, PR P2e: P2 (slice gluing, Question 11.3.5) for the frame system frameSystemOf of a link frame with the chain conditions, for any choice of Gauss points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.sliceGaussPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR4 (the slice step, Singularity/Frames/SliceStep.lean): the Gauss point of radius sigma over a point w of the cube L_S, as a point of the cube L_T for T = S with v added, when exp(-N_v) <= sigma <= 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.frameProj_sliceGaussPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR4 (the slice step, Singularity/Frames/SliceStep.lean): the Gauss point of radius sigma over w lies over w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coordNorm_sliceGaussPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR4 (the slice step, Singularity/Frames/SliceStep.lean): for v not in S, the coordinate t_v has norm sigma at the Gauss point of radius sigma over w. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_sliceStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.11, P7 (family principalization) for G(A), PR4 (the slice step, Singularity/Frames/SliceStep.lean): the slice step of step 6 of the proof of Proposition 10.8 (simultaneous slices), for one index. For a link frame with the chain conditions, v not in S, stable a, b, J, s1, s2 on X_S, stable Xi on X_T and N > 0, there is a stable r on X_S such that at every point w of L_S and every Gauss point of radius sigma over w with sigma^N |a + b|_w = |a|_w, control of the pullbacks of a, b and J by Xi gives r controls J at w, and for s in {s1, s2} with s controlling a and b at w and Xi equivalent to the pullback of s, r and s control each other at w. It is Restricts.exists_sliceGluing with M = 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.framePatchingCodimFlatOver_of_codimClauses
       kind: theorem
       status: proved
