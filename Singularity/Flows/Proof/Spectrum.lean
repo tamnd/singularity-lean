@@ -12,7 +12,9 @@ import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.ImmediateClosed
 import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
+import Singularity.Flows.Proof.Spectrum.Orthonormal
 import Singularity.Flows.Proof.Spectrum.PointField
+import Singularity.Flows.Proof.Spectrum.ProjectiveNorm
 import Singularity.Flows.Proof.Spectrum.RootApproximation
 import Singularity.Flows.Proof.Spectrum.Tower
 import Singularity.Flows.Proof.Spectrum.Transitivity
@@ -47,6 +49,10 @@ An immediate spherically complete extension of an algebraically closed field, wi
 that takes every value, is algebraically closed (`Spectrum/ImmediateClosed.lean`).
 For a simple extension, the spectrum is not empty under amalgamation, tensors have base
 denominators, and the distance to the base is a limit of distances (`Spectrum/TypeTwo.lean`).
+Over a spherically complete field, an orthonormal family extends to one whose span holds a
+given finite set (`Spectrum/Orthonormal.lean`). The projective norm on a tensor product
+of valued fields is ultrametric, submultiplicative and definite, with value `wE x * wN n` on a
+pure tensor (`Spectrum/ProjectiveNorm.lean`).
 
 ## Source
 
