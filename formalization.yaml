@@ -137220,6 +137220,50 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part N3c: norms of moved elements through the descent disc, Singularity/Charts/Proof/DescentNormTransfer.lean). If h moves the disc at a regular local chart C, then at every ball point pi of H(C, a) each monomial mu of C in that algebra has |pi(h mu)| = |mu|, and |pi(h m)| <= |mu| when m / mu lies in the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.awaySubring
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). For a subring R of a field and zeta in R, the subring R[1/zeta] of elements x with x zeta^n in R for some n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_awaySubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). Membership in R[1/zeta] unfolds to the existence of n with x zeta^n in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.le_awaySubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). R lies in R[1/zeta]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_awaySubring_of_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). If x z^n lies in R for coordinates z in R, then x lies in R[1/zeta] for zeta the product of the coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.map_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). For a ring hom pi of R, the values at x zeta^m and x zeta^n are related by pi(x zeta^m) pi(zeta)^n = pi(x zeta^n) pi(zeta)^m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.awayFun
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). The value pi(x zeta^n) / pi(zeta)^n at an element x of R[1/zeta], for a chosen n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.awayFun_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). When pi(zeta) is nonzero, the value of awayFun does not depend on the exponent used. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.awayHom
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). The extension of a ring hom pi of R with pi(zeta) nonzero to a ring hom of R[1/zeta]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.awayHom_of_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). The extension awayHom agrees with pi on R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_sub_lt_of_mul_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). If |XQ - xq| < |xq| and |Q - q| < |q|, then |X - x| < |x|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.absVal_map_prod_pow_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). A ball point moves a monomial in its coordinates by less than the absolute value of the monomial. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
