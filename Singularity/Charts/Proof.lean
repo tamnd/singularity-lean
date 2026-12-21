@@ -362,6 +362,7 @@ import Singularity.Charts.Proof.TightAxisTail
 import Singularity.Charts.Proof.PoleCoordPoint
 import Singularity.Charts.Proof.PoleCoordIdeal
 import Singularity.Charts.Proof.PoleHenselPoint
+import Singularity.Charts.Proof.StableRetarget
 
 /-!
 # The proof of Statement C
@@ -707,4 +708,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PoleCoordPoint`: points of a chart ring near a given point. For a point `Q₀` of the ring `R` of a regular local chart within `η < 1` of the identity and a tuple `ξ₁` in the closed unit ball within `δ ≤ η` of the values of `Q₀` at the coordinates, `R` has a point `Q₁` at `ξ₁` within `η` of the identity and within `δ` of `Q₀`, with values in a subfield of countable transcendence degree (`Charts.IsRegularLocalChart.exists_coordPoint_near`).
 * `Singularity.Charts.Proof.PoleCoordIdeal`: the kernel of a coordinate point. A point of the ring `R` of a regular local chart that kills `z_i` and fixes every other coordinate has kernel `z_i R` (`Charts.IsRegularLocalChart.exists_eq_z_mul_of_map_eq_zero`).
 * `Singularity.Charts.Proof.PoleHenselPoint`: points of `H(C, a)` with given values on `a`. A point of the chart ring `R` within distance `< 1` of the identity with values in `M`, and a Gauss tuple `t` of radius `1` over `M`, give a local contraction of `H(C, a)` that is the point on `R` and sends `a` to `t` (`Charts.IsRegularLocalChart.exists_point_chartHensel`).
+* `Singularity.Charts.Proof.StableRetarget`: moving and composing stable torus flows. The identity is stable (`IsStableAt.refl`), and conjugating by an isometry that permutes the tuple keeps stability (`IsStableAt.conj_range`). Over a Gauss tuple `a` of radius `1` every permutation of the entries comes from an isometry fixing the ground field (`exists_isIsometric_perm`), so a stable flow that multiplies `t` by `1 + a_m` becomes one that multiplies `t` by `1 + a_l` (`exists_isStableAt_retarget`). Stable flows, one for each entry of a tuple `T`, compose to one stable flow (`exists_isStableAt_of_forall_flow`), and a torus move maps `L₀(T)(a)` onto itself (`image_adjoinTuple_of_isTorusMove`).
 -/
