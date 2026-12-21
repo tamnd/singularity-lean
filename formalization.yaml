@@ -136920,6 +136920,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-B4 A-6a: the twist coefficients, Singularity/Charts/Tower/TwistCoeff.lean). For pushed-action data P of isometric families over (K, a) and a monomial chart C of K, the twist data of P give a top p-degree D and coefficients c that lie in K(a) with absolute value at most 1, are top-normalized and carry the conjugation of the moves on the small zero locus; for every monomial chart E far enough up over C they lie in the ring of the product chart of E and a, with their backward flows in H(E, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyEval_eq_sum_range
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, normalized character systems, Singularity/Charts/Letter/Equivariant/CharacterSystem.lean). A p-polynomial of degree at most D is the sum of its coefficients of index below D + 1 times the matching powers x^(p^d). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyEval_eq_sum_fin
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, normalized character systems, Singularity/Charts/Letter/Equivariant/CharacterSystem.lean). The same sum over Fin (D + 1): a p-polynomial of degree at most D as an array of D + 1 coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.sum_shift_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, normalized character systems, Singularity/Charts/Letter/Equivariant/CharacterSystem.lean). In characteristic p, raising a p-polynomial of degree at most D0 to the power p^(D - D0) raises its coefficients to that power and moves them up by D - D0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_normalized_characterSystem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, normalized character systems, Singularity/Charts/Letter/Equivariant/CharacterSystem.lean). A system of e characters with coefficients in a subfield L, of degree at most D0, whose top coefficients are the p^D0-th powers of the entries of two invertible matrices, has for every D at least D0 an array of coefficients in L with the same common zero locus, the identity as its right matrix at index D and an invertible left matrix there. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
