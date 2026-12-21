@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Wound.AnisotropicNorm
 import Singularity.Flows.Proof.Wound.AnnulusNewton
+import Singularity.Flows.Proof.Wound.ArcAssembly
 import Singularity.Flows.Proof.Wound.ArcDisplacement
 import Singularity.Flows.Proof.Wound.ArcExpansion
 import Singularity.Flows.Proof.Wound.ArcLine
@@ -215,6 +216,7 @@ When an extension keeps linear independence over the `p`-th powers, a relation `
 
 The invariant of the construction of leaf discs along the tower, a leaf at every point of the open unit disc after recentring, with the leaf disc at the origin and the factor clause for discs in one variable, is in `Proof/Wound/LeafEverywhere.lean`.
 Lines through an arc and injectivity on flat level data are in `Proof/Wound/ArcLine.lean`. Overconvergence of a line flow from a moving arc, through the coefficient bound on the Tate algebra side, is in `Proof/Wound/ArcBound.lean`.
+That arcs force overconvergence, hence integral displacement on the model and the leaf route to fibre systems without it as an input, is proved in `Proof/Wound/ArcAssembly.lean`.
 
 ## Source
 

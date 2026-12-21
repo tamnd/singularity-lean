@@ -137804,3 +137804,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (overconvergence of a line flow from a moving arc, Singularity/Flows/Proof/Wound/ArcBound.lean): for flat level data at level j + 1 with a line flow of speed lambda, a big isometric extension E and integral series a over E without constant terms that fix every base coordinate but the last, if a coefficient of beta_j(a) - eta(t_j) exceeds |lambda| and fibre descent holds over large complete fields, then there are r > 1 and rho < 1 with |psi_e(u_l)| r^e at most rho for every l and every e > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.arcOverconvergent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (assembly, Singularity/Flows/Proof/Wound/ArcAssembly.lean): ArcOverconvergent holds. A disc over an isometric extension of a large valued field is carried into a big isometric extension, where the bound on the line flow from a disc that fixes t_m for m < j and moves t_j applies; its descent hypothesis holds on large complete fields because they are algebraically closed. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.integralDisplacementOnModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (assembly, Singularity/Flows/Proof/Wound/ArcAssembly.lean): IntegralDisplacementOnModel holds, by integralDisplacement_of_arc and ArcOverconvergent. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.existsFibreSystem_of_leafDisc_model
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (assembly, Singularity/Flows/Proof/Wound/ArcAssembly.lean): leaf discs, the extension of fibres to the field, LeafFibreMovesLastBase and LeafFibreUniversal give ExistsFibreSystem, with integral displacement on the model now proved. The axioms are propext, Classical.choice and Quot.sound.'
