@@ -132320,6 +132320,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a compact set with connected image under a continuous map to a Hausdorff space and preconnected fibres over the image is connected. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isConnected_of_pathLifting
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a compact set mapping onto a set of a Hausdorff space is connected when each point of the image has a path to one common point with a single point over it, and lifts over the paths can be pushed to larger radii. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_isOpen_forall_mem_of_injOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a continuous map to a Hausdorff space injective on a compact set has, around the image of a point in an open set U, an open set whose preimage in the compact set lies in U. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Spectrum.exists_field_of_mem
       kind: theorem
       status: proved

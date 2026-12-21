@@ -14,6 +14,7 @@ import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.ImmediateClosed
 import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
+import Singularity.Flows.Proof.Spectrum.PathLifting
 import Singularity.Flows.Proof.Spectrum.PointField
 import Singularity.Flows.Proof.Spectrum.RootApproximation
 import Singularity.Flows.Proof.Spectrum.Tower
@@ -57,6 +58,9 @@ extension is joined by a path of Gauss valuations to a point that does not depen
 spectrum is connected (`Spectrum/TypeTwoPath.lean`).
 Valued fields amalgamate, through a point of the tensor spectrum of complete fields over the
 completion of the base (`Spectrum/Amalgamation.lean`).
+A compact set is connected when the paths in its image that end at one point lift to it, and
+a continuous map injective on a compact set sends the points outside an open set away from the
+image of a point inside (`Spectrum/PathLifting.lean`).
 
 ## Source
 
