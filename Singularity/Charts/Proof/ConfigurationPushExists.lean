@@ -42,6 +42,8 @@ in `k` (`Charts.Configuration.IsConfiguration.exists_laterFlows`).
 * `Charts.Configuration.IsConfiguration.exists_laterFlows`: the later formal flows.
 * `Charts.Configuration.IsConfiguration.exists_push_of_tower`: a push of a configuration along a
   tower record, with the chart `C₂` of the record.
+* `Charts.Configuration.IsConfiguration.exists_push_of_tower_proj`: the same push, whose tower
+  record has the charts `C₁`, `C₂`, the constant `ρA` and the element `νA` of the given record.
 -/
 
 universe u
@@ -129,6 +131,31 @@ theorem IsConfiguration.exists_laterFlows (hX : X.IsConfiguration G n) {p : ℕ}
       ∃ x : k, (α' l).lawConst = algebraMap k _ x :=
   exists_laterFlows_of_lawConst hV hX.lawConst_mem
 
+/-- **Moves 2 and 3, with the record.** As `IsConfiguration.exists_push_of_tower`, and the tower
+record of the push is `R`: it has the charts `C₁` and `C₂`, the constant `ρA` and the element `νA`
+of `R`. -/
+theorem IsConfiguration.exists_push_of_tower_proj [IsAlgClosed κ] {p : ℕ} [Fact p.Prime]
+    [CharP k p] (h0 : Cardinal.aleph0 < Algebra.trdeg k κ)
+    (h1 : Cardinal.mk k < Algebra.trdeg k κ) (hX : X.IsConfiguration G n)
+    (hG : ∀ g, IsIsometric g → FixesGround k g → G g) (hG' : ∀ g, G g → IsIsometric g)
+    {FF : Fin X.q → Bridge.IsometricFamily X.field X.a} (hFF : ∀ t, (FF t).g = X.g t) {nA : ℕ}
+    {ℓA : Fin nA → HenselianPointAction X.field 1} (R : TowerData p X.field X.a FF ℓA)
+    (he : 1 ≤ R.e)
+    (hLMQ : ∀ V : Descent.PushView R, V.IsPushCoreView → HasLM V.Q.fieldRange) :
+    ∃ P : X.PushData, P.IsPush G ∧ P.R.C₁ = R.C₁ ∧ P.R.C₂ = R.C₂ ∧ P.R.ρA = R.ρA ∧
+      ((P.R.νA : X.field) : Ω) = R.νA ∧
+      ∀ l, ∃ x : k, (P.α' l).lawConst = algebraMap k _ x := by
+  obtain ⟨V, hV⟩ := hX.exists_pushCore h0 h1 R
+  obtain ⟨g₁, gΘ, hF, hfull⟩ := hX.exists_pushFamilies h0 h1 hG hG' hV (hLMQ V hV)
+  have hV' := (V.isPushCoreView_withFlows g₁ gΘ).2 hV
+  have hP := isPush_of_core_families hV' hF
+  obtain ⟨α', hα'⟩ := hX.exists_laterFlows hP
+  let P : X.PushData := ⟨p, FF, nA, ℓA, R, V.withFlows g₁ gΘ, α'⟩
+  exact ⟨P, ⟨hP, hFF, he, hF.g₁_mem, hF.gΘ_mem, hF.gΘ_law, hF.gΘ_fix, hF.pushPoint,
+    fun l => (hα' l).1, fun l => (hα' l).2.1, fun l => (hα' l).2.2.1,
+    hV'.isGaussTuple_later hX.gauss, hfull, P.corank_laterK₀_lt hX hG' hV'⟩, rfl, rfl, rfl, rfl,
+    fun l => (hα' l).2.2.2⟩
+
 /-- **Moves 2 and 3.** A configuration has a push along every tower record over `(K, a)` with at
 least one parameter whose families realize its flows, if the image `Q(K(u))` of every core view
 of the record has the LM property, and the push keeps the chart `C₂` of the record. -/
@@ -142,16 +169,8 @@ theorem IsConfiguration.exists_push_of_tower [IsAlgClosed κ] {p : ℕ} [Fact p.
     (hLMQ : ∀ V : Descent.PushView R, V.IsPushCoreView → HasLM V.Q.fieldRange) :
     ∃ P : X.PushData, P.IsPush G ∧ P.R.C₂ = R.C₂ ∧
       ∀ l, ∃ x : k, (P.α' l).lawConst = algebraMap k _ x := by
-  obtain ⟨V, hV⟩ := hX.exists_pushCore h0 h1 R
-  obtain ⟨g₁, gΘ, hF, hfull⟩ := hX.exists_pushFamilies h0 h1 hG hG' hV (hLMQ V hV)
-  have hV' := (V.isPushCoreView_withFlows g₁ gΘ).2 hV
-  have hP := isPush_of_core_families hV' hF
-  obtain ⟨α', hα'⟩ := hX.exists_laterFlows hP
-  let P : X.PushData := ⟨p, FF, nA, ℓA, R, V.withFlows g₁ gΘ, α'⟩
-  exact ⟨P, ⟨hP, hFF, he, hF.g₁_mem, hF.gΘ_mem, hF.gΘ_law, hF.gΘ_fix, hF.pushPoint,
-    fun l => (hα' l).1, fun l => (hα' l).2.1, fun l => (hα' l).2.2.1,
-    hV'.isGaussTuple_later hX.gauss, hfull, P.corank_laterK₀_lt hX hG' hV'⟩, rfl,
-    fun l => (hα' l).2.2.2⟩
+  obtain ⟨P, hP, -, hC₂, -, -, hlaw⟩ := hX.exists_push_of_tower_proj h0 h1 hG hG' hFF R he hLMQ
+  exact ⟨P, hP, hC₂, hlaw⟩
 
 end Configuration
 

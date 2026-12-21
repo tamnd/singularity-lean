@@ -136816,6 +136816,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4a.0: the dense value leaf, Singularity/Charts/Tower/CorankDense.lean). A full field with local monomialization and positive corank has a non-cyclic order group, so its values are dense. Otherwise the values below 1 stay below some gamma < 1; a monomial chart with chart constant epsilon above the square root of gamma has a non-monomial coordinate y with |y| < epsilon^2, and the point that kills y gives epsilon <= |y|, a contradiction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.IsConfiguration.exists_push_of_tower_proj
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4a, the push tie, Singularity/Charts/Proof/ConfigurationPushExists.lean). Moves 2 and 3 with the record: the push of exists_push_of_tower, whose tower record has the charts C1 and C2, the constant rhoA and the element nuA of the given record, and whose later formal flows have law constants in k. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
