@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Spectrum.Amalgamation
 import Singularity.Flows.Proof.Spectrum.Basic
 import Singularity.Flows.Proof.Spectrum.Bijective
 import Singularity.Flows.Proof.Spectrum.Closure
@@ -47,6 +48,8 @@ An immediate spherically complete extension of an algebraically closed field, wi
 that takes every value, is algebraically closed (`Spectrum/ImmediateClosed.lean`).
 For a simple extension, the spectrum is not empty under amalgamation, tensors have base
 denominators, and the distance to the base is a limit of distances (`Spectrum/TypeTwo.lean`).
+Valued fields amalgamate, through a point of the tensor spectrum of complete fields over the
+completion of the base (`Spectrum/Amalgamation.lean`).
 
 ## Source
 
