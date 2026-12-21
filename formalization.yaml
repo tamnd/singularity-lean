@@ -12245,6 +12245,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The clauses of a chart tower that name the second chart hold at every monomial chart that dominates it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.existsChartTower_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The chart tower over a monomial chart with its eventual clauses follows from the chart tower with a lift of the extra letters to its second chart. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.update
       kind: theorem
       status: proved
@@ -12297,6 +12301,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). If every monomial chart is dominated by a monomial chart related to it by R, then over a monomial chart C1 there is a chain of charts with R C1 (D 0) and R (D m) (D (m + 1)) for every m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.thetaStage_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The Theta stage of a lift T from C to C2 along nu, at a local contraction beta of H(C2, a) and an input x of the closed unit polydisc, is a local contraction of H(C, a) that is T, at the base given by beta and x, on the ring of C and beta on a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.movedPt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The moved point of a lift: the Theta stage at the extension of a point pi of the product chart of C2 to H(C2, a) and the input pi(nu) s, read on the product chart of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isCentredPt_movedPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). For a centred point pi of the product chart of C2 and s with |s_i| |nu| <= 1, the moved point is centred at the coordinates of C and a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.movedPt_chartPtIncl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). On the ring of C the moved point is the lift T at the base pi on the ring of C2 and X_i to pi(nu) s_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.movedPt_aPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). On the entries of a the moved point agrees with pi. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
@@ -132220,6 +132244,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), connected tensor spectra compose along a tower of valued fields C, C1, E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_sub_lt_one_of_eval₂_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a root u with |u| at most 1 of a nonzero polynomial over an immediate extension M of an algebraically closed field K, in a field S into which M maps keeping the values, lies at distance less than 1 from the image of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.mem_closureField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), each point of A lies in the field of the elements algebraic over K(A). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.mem_closureField_tail
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if an intermediate field C1 of M over C holds a(0), an element algebraic over C(a(0), ..., a(m)) is algebraic over C1(a(1), ..., a(m)). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsConnectedSpectrum.of_tower
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if an intermediate field C1 of M over C has connected tensor spectra over C and an intermediate field E of M over C1 has connected tensor spectra over C1, then each intermediate field of M over C inside E has connected tensor spectra over C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isConnectedSpectrum_closureField_range
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields, for a property Base passing to limit fields of algebraically closed intermediate fields, the field of the elements algebraic over C(a(0), ..., a(m-1)) has connected tensor spectra over C when the fields algebraic over one generator have them. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsConnectedSpectrum.of_closureField_singleton
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, an algebraically closed valued field M has connected tensor spectra over each C with Base C. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.scaled
       kind: definition
       status: proved
@@ -135784,6 +135832,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6d): condition (C3) for the induced flow on the normalization, at the radius of the flow of the frame. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalization.isIso_stalkMap_of_isIntegrallyClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): a normalization is an isomorphism on local rings over a point at which the local ring is an integrally closed domain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalization.isRegularLocalRing_stalk
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): the normalization is regular over a point at which the scheme is regular. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.isRegularLocalRing_quotient_of_isIso_stalkMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): regularity of the closure of a point moves along an isomorphism of local rings. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isIso_stalkMap_localMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): at a point of the open set of the stable log resolution over the complement of the boundary, the map of local rings to the variety of the frame is an isomorphism. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isRegularLocalRing_closure_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): the closure of a point of the open set of the stable log resolution over a given point is regular off the boundary of the frame of the closure step. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.regular_off_boundary_closure
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): the normalization of that closure is regular off the inverse image of the boundary. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.TransportBase.transportCoeffs
       kind: theorem
       status: proved
@@ -136560,6 +136632,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S8 with C-S1: a push is a Hensel push, Singularity/Charts/Proof/PushAlgPush.lean). The later configuration of a push of X is a Hensel push of X along the tuple s''/u, which is Gauss of radius 1/r over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_eq_one_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Dt0: a Gauss coordinate is transcendental of value one, Singularity/Charts/Proof/StableAgreement.lean). If a is a Gauss tuple of radius 1 over L, then |P(a_i)| = 1 for every nonzero P in k[X]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.of_mem_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Dt0: stability from generators, Singularity/Charts/Proof/StableAgreement.lean). An isometric g such that g and its inverse send R and a into H(C, a), with g(z_i)/z_i in H(C, a), is stable at (C, a). Here g need not fix a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.congr_of_eqOn_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Dt0: stability from agreement on L(a), Singularity/Charts/Proof/StableAgreement.lean). For a monomial chart C of L and |a_i| <= 1, an isometric g that agrees with a stable isometric psi on L(a) is stable at (C, a). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
@@ -136820,6 +136904,38 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4a, the push tie, Singularity/Charts/Proof/ConfigurationPushExists.lean). Moves 2 and 3 with the record: the push of exists_push_of_tower, whose tower record has the charts C1 and C2, the constant rhoA and the element nuA of the given record, and whose later formal flows have law constants in k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.isGaussTuple_Qb
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N6c: the tuple (a, c) over the image of K(u, b), Singularity/Charts/Proof/DescentGaussQb.lean). On a descent push with later Gauss variables b, the tuple (a, c) is Gauss of radius 1 over the image of the extension Qb of the push embedding to K(u, b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.flow_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6a: the twist coefficients, Singularity/Charts/Tower/TwistCoeff.lean). The flows of an isometric family map the henselization of K(a) into itself: g maps it onto itself, and so does the inverse of g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.eventuallyDom_mem_productChart_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6a: the twist coefficients, Singularity/Charts/Tower/TwistCoeff.lean). For K with LM, a monomial chart C of K, a Gauss tuple a of radius 1 over K, f in K(a) with |f| <= 1 and a flow of an isometric family, every monomial chart D far enough up over C has f in the ring of the product chart of D and a, and the flow of f in H(D, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_twistCoeff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6a: the twist coefficients, Singularity/Charts/Tower/TwistCoeff.lean). For pushed-action data P of isometric families over (K, a) and a monomial chart C of K, the twist data of P give a top p-degree D and coefficients c that lie in K(a) with absolute value at most 1, are top-normalized and carry the conjugation of the moves on the small zero locus; for every monomial chart E far enough up over C they lie in the ring of the product chart of E and a, with their backward flows in H(E, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyEval_eq_sum_range
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, normalized character systems, Singularity/Charts/Letter/Equivariant/CharacterSystem.lean). A p-polynomial of degree at most D is the sum of its coefficients of index below D + 1 times the matching powers x^(p^d). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.additivePolyEval_eq_sum_fin
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, normalized character systems, Singularity/Charts/Letter/Equivariant/CharacterSystem.lean). The same sum over Fin (D + 1): a p-polynomial of degree at most D as an array of D + 1 coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.sum_shift_eq_pow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, normalized character systems, Singularity/Charts/Letter/Equivariant/CharacterSystem.lean). In characteristic p, raising a p-polynomial of degree at most D0 to the power p^(D - D0) raises its coefficients to that power and moves them up by D - D0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_normalized_characterSystem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, normalized character systems, Singularity/Charts/Letter/Equivariant/CharacterSystem.lean). A system of e characters with coefficients in a subfield L, of degree at most D0, whose top coefficients are the p^D0-th powers of the entries of two invertible matrices, has for every D at least D0 an array of coefficients in L with the same common zero locus, the identity as its right matrix at index D and an invertible left matrix there. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
@@ -137176,6 +137292,94 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13b (Singularity/Frames/ClosureUniform.lean): if J and b + pi^M are stable, e^-M < |b|_m, sigma and c are stable ideals of A_V with |c| < 1 at every link point of A_V over m, and sigma is good at every link point of A_V where |c| < 1, then a stable ideal of X controls J on an open neighbourhood of the level fibre of m in the link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.HasIntegralCoeffs.of_pow_sub_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (shape of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierShape.lean): in characteristic p, a bounded series θ with θ^p - γ θ integral and |γ| ≤ 1 is integral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_valuation_coeff_eq_one_of_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (shape of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierShape.lean): if q is integral, e is integral without constant term and q(e) has a coefficient of absolute value 1 at a positive exponent, then e has a coefficient of absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.coeff_one_subst_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (shape of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierShape.lean): if e has no constant term and no linear term, then q(e) has no linear term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsArtinSchreierLeaf.of_shape
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (shape of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierShape.lean): an Artin-Schreier leaf from an integral q with q(e) = T^p - γ T, γ ≠ 0, |γ| ≤ 1, and a solution y = π (g(e) + ρ T) with g bounded and ρ ≠ 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.mem_integer_valuation_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (polynomial division, Singularity/Flows/Proof/Tate/PolyDivision.lean): the integers of the norm valuation of an ultrametric normed field are the elements of norm at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.coeff_divByMonic_modByMonic_norm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (polynomial division, Singularity/Flows/Proof/Tate/PolyDivision.lean): over an ultrametric normed field, dividing f by a monic polynomial whose coefficients have norm at most 1 gives a quotient and a remainder whose coefficients obey every bound on the coefficients of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.natDegree_divByMonic_lt_of_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (polynomial division, Singularity/Flows/Proof/Tate/PolyDivision.lean): dividing by a polynomial of positive degree gives a quotient that is zero or of smaller degree than f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.exists_sum_comp_mul_X_pow_norm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (polynomial division, Singularity/Flows/Proof/Tate/PolyDivision.lean): over an ultrametric normed field, for a monic g of degree D > 0 with coefficients of norm at most 1, every polynomial f is a sum of c_i(g) X^i over i < D, and the coefficients of every c_i obey any bound M >= 0 on the coefficients of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): a series H in one variable is distinguished of degree D with tail bound θ when it is restricted, its coefficients have norm at most 1, its constant term has norm less than 1, its coefficient of X^D is 1 and its later coefficients have norm at most θ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.single_zero_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): an exponent u in one variable is the single exponent of its value u 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.coeff_aeval_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): a polynomial in one variable evaluated at the series X 0 has the coefficients of the polynomial. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.truncPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): the polynomial made of the first N coefficients of a series in one variable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.coeff_truncPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): the coefficients of the truncation after N terms are the coefficients of the series below N and 0 from N on. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.coeff_aeval_truncPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): the truncation after N terms evaluated at X 0 has the coefficients of the series below N and 0 from N on. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_coeff_truncPoly_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): over a normed field, a bound M >= 0 on the norms of the coefficients of a series bounds those of each truncation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.nonneg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): the tail bound θ of a distinguished series of degree D is nonnegative. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.pos_degree
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): a distinguished series has positive degree D, since its constant term has norm less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.natDegree_truncPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): the truncation of a distinguished series of degree D after X^D has degree D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.monic_truncPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): the truncation of a distinguished series of degree D after X^D is monic. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.norm_coeff_aeval_truncPoly_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): a distinguished series H with tail bound θ differs from its truncation after X^D by a series with coefficients of norm at most θ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_coeff_aeval_sub_aeval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): over an ultrametric normed field, if G and H have coefficients of norm at most 1 and G minus H has coefficients of norm at most θ, then P(G) minus P(H) has coefficients of norm at most θ M for each polynomial P whose coefficients have norm at most M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.exists_sum_aeval_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (one division step by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedStep.lean): for H distinguished of degree D with tail bound θ > 0 and a restricted f with coefficients of norm at most M, there are polynomials P_i with coefficients of norm at most M such that f minus the sum of P_i(H) X^i over i < D has coefficients of norm at most θ M. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.coeffsIn_rescale_componentIdeal_singleton_sup
       kind: theorem
       status: proved

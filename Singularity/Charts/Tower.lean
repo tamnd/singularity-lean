@@ -50,6 +50,9 @@ import Singularity.Charts.Tower.ChartTowerTop
 import Singularity.Charts.Tower.ThetaError
 import Singularity.Charts.Tower.CorankDense
 import Singularity.Charts.Tower.LevelChain
+import Singularity.Charts.Tower.ChartTowerOf
+import Singularity.Charts.Tower.MovedPt
+import Singularity.Charts.Tower.TwistCoeff
 
 /-!
 # The tower over monomial charts
@@ -102,4 +105,7 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.ThetaError`: tools for the closeness clauses of a chart tower: moves by a tuple with one entry replaced, closeness from bounds on generators and coordinates, and the bound of a free word on a product chart.
 * `Singularity.Charts.Tower.CorankDense`: a full field with local monomialization and positive corank has a non-cyclic order group, so its values are dense.
 * `Singularity.Charts.Tower.LevelChain`: a chain of dominating monomial charts over a chart, its levels of restricted centred points, and the top level of a point.
+* `Singularity.Charts.Tower.ChartTowerOf`: the chart tower over a chart with its eventual clauses, from the chart tower with a lift of the extra letters to its second chart.
+* `Singularity.Charts.Tower.MovedPt`: the Θ stage of a lift at a local contraction, and the moved point of a lift, centred, `T` on the ring of `C` and `π'` on `a`.
+* `Singularity.Charts.Tower.TwistCoeff`: the flows of an isometric family keep the henselization of `K(a)`, an element of `K(a)` of absolute value at most `1` and its flow far enough up, and the twist coefficients of the chart tower with the clauses that hold far enough up.
 -/
