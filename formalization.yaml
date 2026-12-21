@@ -117011,6 +117011,46 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item SC15). Volume 10, Statement C plan, torus flow theta_u after the descent step, conditional form (comment 7649155236), condition (BL): for every polynomial c over the k-subalgebra M with c(u) in the subring A and a monomial of the chart C, every coefficient of c(u(1 + Y)), divided by c(u), lies in the subring T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mvSeriesSubring
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item N4, condition (BL), closure from generators, Singularity/Charts/Proof/TwistSat.lean). The power series over Omega in variables Y whose coefficients lie in a subring T, as a subring of Omega[[Y]]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_mvSeriesSubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item N4, condition (BL), closure from generators, Singularity/Charts/Proof/TwistSat.lean). A series lies in T[[Y]] exactly when each of its coefficients lies in T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_mvSeriesSubring_of_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item N4, condition (BL), closure from generators, Singularity/Charts/Proof/TwistSat.lean). If U G = H with U and H in T[[Y]] and the constant coefficient of U invertible in T, then G lies in T[[Y]]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.twistSat
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item N4, condition (BL), closure from generators, Singularity/Charts/Proof/TwistSat.lean). For a ring map tau from a subfield F of Omega to Omega[[Y]] and a subring T, the elements f of F such that every coefficient of tau(f) lies in T, as a subring of Omega. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_twistSat
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item N4, condition (BL), closure from generators, Singularity/Charts/Proof/TwistSat.lean). Membership in the saturated subring: f lies in F and every coefficient of tau(f) lies in T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.inv_mem_twistSat
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item N4, condition (BL), closure from generators, Singularity/Charts/Proof/TwistSat.lean). If tau has constant coefficient the identity, the inverse of a nonzero saturated element s with s^-1 in T is saturated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.inv_mem_twistSat_of_absVal
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item N4, condition (BL), closure from generators, Singularity/Charts/Proof/TwistSat.lean). If T contains the inverses of its elements of absolute value 1, so does the saturated subring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.mem_twistSat_of_fixed
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item N4, condition (BL), closure from generators, Singularity/Charts/Proof/TwistSat.lean). An element of T in a subfield L fixed by tau is saturated. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.localRing_le_twistSat
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item N4, condition (BL), closure from generators, Singularity/Charts/Proof/TwistSat.lean). If tau fixes k and has constant coefficient the identity, T contains k and the inverses of its elements of absolute value 1, and every element of S is saturated, then so is every element of the local ring of k[S]. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ring_le_twistSat
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item N4, condition (BL), closure from generators, Singularity/Charts/Proof/TwistSat.lean). The same at a chart whose model is k[S]: every element of the ring of the chart is saturated. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Charts.isTwistAdapted_of_mem_ring
       kind: theorem
       status: proved
