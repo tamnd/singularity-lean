@@ -125144,6 +125144,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S12-PD, step PD-3: a point of H(C, a) with given values on a, Singularity/Charts/Proof/PoleHenselPoint.lean). Let C be a regular local chart of L with ring R and a a Gauss tuple of radius 1 over L. For a point Q of R that moves every element by less than 1 and takes values in a subfield M, and a Gauss tuple t of radius 1 over M, some local contraction of H(C, a) restricts to Q on R and sends a to t. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.div_z_mem_of_pole
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-PD, step PD-4a: one more factor z_i in the denominator, Singularity/Charts/Proof/PoleDivisibleCore.lean). Let C be a regular local chart of L with ring R, a a Gauss tuple of radius 1 over L, where the transcendence degree of κ over k exceeds aleph0 and #k, v in R with |v| < 1, and s = sum over e < E of d_e (v a_i0)^e + v^E T_E with T_E in H(C, a) for every E. If v^e d_e / nu lies in R for every e, where nu is a monomial in the coordinates z, and s / (z_i nu) lies in H(C, a), then v^e d_e / (z_i nu) lies in R for every e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.pole_core
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-PD, step PD-4a: pole divisibility for monomials in the coordinates, Singularity/Charts/Proof/PoleDivisibleCore.lean). Let C be a regular local chart of L with ring R, a a Gauss tuple of radius 1 over L, where the transcendence degree of κ over k exceeds aleph0 and #k, v in R with |v| < 1, d_e in R, and s with all its tails T_E in H(C, a). If s / prod_j z_j^(n_j) lies in H(C, a), then v^e d_e / prod_j z_j^(n_j) lies in R for every e. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsLocalContraction
       kind: definition
       status: proved
