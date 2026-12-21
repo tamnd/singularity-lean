@@ -139060,3 +139060,27 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the values at the flag vectors of the points of the curve that are bounded, close to the inclusion on K prime and close to the inclusion on the image of K are, up to less than 1, taken from a countable set.'
+    - name: Singularity.LinkFrame.trdeg_gaussBase
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4 (G11, the datum at the pushed point): for an embedding σ of the function field K of a link frame, the base K₀ = σ(K^T) of the Gauss datum at σ has transcendence degree n(A) over k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusGraded
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4 (G11, the datum at the pushed point): the absolute value of σ is graded for the torus of the frame: on a finite sum of elements of distinct weights it is the largest absolute value of a term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusGraded.sum_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4 (G11, the datum at the pushed point): for a torus graded σ, the absolute value of a sum indexed by a finite set, with weights injective on it, is the largest absolute value of a term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.isGaussTuple_gaussCoord_of_isTorusGraded
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4 (G11, the datum at the pushed point): for a torus graded σ, the tuple T = σ(t) is a Gauss tuple over K₀ = σ(K^T) with the radii |T_i| (Lemma 8.4.4(4) at any torus graded embedding). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.isTorusGraded_of_torusLink_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4 (G11, the datum at the pushed point): if the absolute value of σ is the valuation of a valuative point of the link fixed by the torus, then σ is torus graded. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.absVal_gaussCoord_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4 (G11, the datum at the pushed point): the radii |T_i| of the Gauss datum at σ are positive. The axioms are propext, Classical.choice and Quot.sound.'
