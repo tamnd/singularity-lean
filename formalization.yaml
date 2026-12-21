@@ -137592,3 +137592,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): over a perfect field of characteristic p, (A(B))_c = A_(B(c))(B_c) for B integral without constant term, A bounded and |c| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_pow_sub_eq_of_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (coefficient criteria, Singularity/Flows/Proof/Wound/ArtinSchreierCriteria.lean): over an algebraically closed valued field of characteristic p, if |b_n| r^n tends to 0 and is below 1 for every n ≥ 1, then Z^p - Z = b has a solution with |Z_m| r^m tending to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.not_exists_pow_sub_eq_of_one_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (coefficient criteria, Singularity/Flows/Proof/Wound/ArtinSchreierCriteria.lean): if D = |b_1| r is at least 1 and |b_(p^i)| r^(p^i) < D^(p^i) for every i ≥ 1, then Z^p - Z = b has no solution with |Z_m| r^m tending to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_pow_sub_reduction_step
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (coefficient criteria, Singularity/Flows/Proof/Wound/ArtinSchreierCriteria.lean): over a perfect field, one round of the reduction, the series g with g_n = F_(pn)^(1/p) has coefficients at most b when those of F at the multiples of p are at most b^p, and F - (g^p - g) has the coefficient g_(pn) at T^(pn). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_pow_sub_reduction
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (coefficient criteria, Singularity/Flows/Proof/Wound/ArtinSchreierCriteria.lean): k rounds of the reduction write a bounded F without constant term, with coefficients at most B^(p^k) at the multiples of p, as g^p - g + G with g and G bounded and |G_(pn)| ≤ B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_pow_sub_reduction_of_isUnitBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (coefficient criteria, Singularity/Flows/Proof/Wound/ArtinSchreierCriteria.lean): for 1 < B and a bounded F without constant term over a perfect field, F = g^p - g + G with g and G bounded without constant term and |G_(pn)| ≤ B. The axioms are propext, Classical.choice and Quot.sound.'
