@@ -124500,6 +124500,38 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The axis data of the enriched configuration over the base field K: the variable of α_l is b_l, its flow is the l-th flow of the axis block, and the parameter is a_0. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.b_mem_field_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The new variables b_l of an enrichment lie in the field K(b) of the enriched configuration X⁺. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.g_toConfiguration_old
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The flows of the old block of the enriched configuration X⁺ are the old flows of the enrichment. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.g_toConfiguration_tor
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The flows of the torus block of the enriched configuration X⁺ are the torus flows of the enrichment. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.cap_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The formal flows of the enriched configuration X⁺ have the caps of the formal flows of X. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.isNormNonincreasingAt_of_toConfiguration
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). If the formal flow α_l of X⁺ is norm-nonincreasing at s, so is the formal flow α_l of X, since on K they have the same coefficients. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.field_conclusion
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The field of a conclusion of X⁺ with new variables u is K(b, u). Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.merge
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The merge: a conclusion S of X⁺ with new variables u gives a candidate conclusion of X with new variables (b, u), with the radii of the formal flows and those of S, the chart of S, the old block of the flows of S, the torus flows of S and the extensions of S read on K(b, u). Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.merge_u
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The new variables of the merge are (b, u). Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsUnifGradedTrivialAt
       kind: definition
       status: proved
