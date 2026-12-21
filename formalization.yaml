@@ -137840,6 +137840,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part E1: Gauss inputs at the descent chart, Singularity/Charts/Proof/DescentGaussInputs.lean). On a descent push with later Gauss variables (u, b), the parameter s'' / u is Gauss of radius r^-1 over K(u, b)(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.torusMult_mem_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A1: the torus lift at the descent chart, Singularity/Charts/Proof/DescentTorusLift.lean). The multiplier of a torus pattern lies in K(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.absVal_torusMult
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A1: the torus lift at the descent chart, Singularity/Charts/Proof/DescentTorusLift.lean). The multiplier of a torus pattern has absolute value 1 when a is Gauss of radius 1 over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.IsTorusLift
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A1: the torus lift at the descent chart, Singularity/Charts/Proof/DescentTorusLift.lean). g lifts the torus pattern q in the direction e: an isometric automorphism fixing K, a and s'' / u, multiplying each entry of (u, b) by its multiplier. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.exists_isTorusLift
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A1: the torus lift at the descent chart, Singularity/Charts/Proof/DescentTorusLift.lean). On a descent push with later Gauss variables (u, b), with a large model and trdeg K <= aleph0, every torus pattern has a lift in each direction. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
