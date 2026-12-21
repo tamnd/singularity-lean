@@ -51,6 +51,7 @@ import Singularity.Flows.Proof.Wound.IntegralDisplacement
 import Singularity.Flows.Proof.Wound.IntegralNormalBasis
 import Singularity.Flows.Proof.Wound.InvarianceNear
 import Singularity.Flows.Proof.Wound.Kernel
+import Singularity.Flows.Proof.Wound.KernelChartDefs
 import Singularity.Flows.Proof.Wound.KernelCoordinates
 import Singularity.Flows.Proof.Wound.KernelLayer
 import Singularity.Flows.Proof.Wound.LeafAssembly
