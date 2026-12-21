@@ -17,6 +17,7 @@ import Singularity.Flows.Proof.Spectrum.RootApproximation
 import Singularity.Flows.Proof.Spectrum.Tower
 import Singularity.Flows.Proof.Spectrum.Transitivity
 import Singularity.Flows.Proof.Spectrum.TypeFour
+import Singularity.Flows.Proof.Spectrum.TypeTwo
 
 /-!
 # Tensor spectra of valued fields
@@ -44,6 +45,8 @@ field has connected spectra once the fields algebraic over one generator have th
 tower of such fields and their limits (`Spectrum/Tower.lean`).
 An immediate spherically complete extension of an algebraically closed field, with a valuation
 that takes every value, is algebraically closed (`Spectrum/ImmediateClosed.lean`).
+For a simple extension, the spectrum is not empty under amalgamation, tensors have base
+denominators, and the distance to the base is a limit of distances (`Spectrum/TypeTwo.lean`).
 
 ## Source
 
