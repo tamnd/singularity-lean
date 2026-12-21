@@ -19,6 +19,7 @@ import Singularity.Flows.Proof.Wound.Cocycle
 import Singularity.Flows.Proof.Wound.Cramer
 import Singularity.Flows.Proof.Wound.CurveCoeff
 import Singularity.Flows.Proof.Wound.CurveLevel
+import Singularity.Flows.Proof.Wound.CurveOfInvisibleAct
 import Singularity.Flows.Proof.Wound.CurveSpecialize
 import Singularity.Flows.Proof.Wound.CurveSubst
 import Singularity.Flows.Proof.Wound.Defs
