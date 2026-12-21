@@ -132404,6 +132404,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields the intermediate field hypothesis of the immediate case follows from the transcendental case, as C (a) is dense in the field from the theorem of Temkin. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.apply_sum_tmul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (values of points of the tensor spectrum, Singularity/Flows/Proof/Spectrum/Evaluation.lean): a point x of the tensor spectrum of (N, w) and (N'', w'') over C is at most R on a finite sum of pure tensors m_r ⊗ c_r when every product w(m_r) w''(c_r) is at most R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Spectrum.eq_of_isIntegral_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (values of points of the tensor spectrum, Singularity/Flows/Proof/Spectrum/Evaluation.lean): for an integral ring map f : A → D into a domain, two multiplicative functions y ≤ τ on D with values in ℝ≥0 are equal when they agree on the image of f and τ does not vanish on the image of a nonzero element of A. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Spectrum.isAlgClosed_closureField
       kind: theorem
       status: proved
