@@ -132192,6 +132192,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): Every element of the weighted chart differs from an element of O[J/j] by an element of the span of the x/j^(3e) and the I/j^(2e) over a local subring containing the weighted chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.weightedSpan_le_cutSubmodule
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): The generators x/j^(3e) and I/j^(2e) of the weighted chart lie in I(B), the meet of B with the maximal ideal of xi, for a local subring B containing the weighted chart and contained in xi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.cutSubmodule_eq_weightedSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): For B the localization of the weighted chart at a prime, with B contained in xi, I(B) is the span over B of the x/j^(3e) and the I/j^(2e). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_sub_div_mem_cutSubmodule
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): Lemma 11.15(2) with b = 2e: every element of B is congruent modulo I(B) to n/t with n and t in O[J/j] and t a unit of B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.divIdeal
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): The ideal of elements g of O with g/d in a given B-submodule N of K, for a subring B containing O. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_divIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): Membership in the ideal of elements g of O with g/d in N unfolds to g/d in N. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.weightedSpan_fg
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): For O noetherian, the span over B of the x/j^(3e) and the I/j^(2e) is finitely generated. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.cutSubmodule_eq_span
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): Lemma 11.15(3) with b = 2e: if s'' is a constant of Artin-Rees for J and N0, J^(e1) N0 lies in I^2 + (x), s'' + e1 is at most e, and elements y of I generate I modulo N0 up to units of B of the form sigma/j^M, then I(B) is the span over B of the x/j^(3e) and the y/j^(2e). The proof is Nakayama''s lemma over B. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.isStableCentre_of_isLocalRingOfNormalizedBlowup
       kind: theorem
       status: proved

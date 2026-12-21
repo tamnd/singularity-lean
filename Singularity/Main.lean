@@ -679,6 +679,7 @@ import Singularity.Frames.GaussFixed
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
 import Singularity.Frames.WeightedChart
+import Singularity.Frames.WeightedChartCut
 import Singularity.Frames.FlowIntegralClosure
 import Singularity.Frames.NormalizedBlowupTrans
 import Singularity.Frames.CubeCells
