@@ -12465,6 +12465,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). On level 2, the flow move in the opposite direction undoes the flow move. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_absVal_act_add_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). For tuples s0 and s0'' with entries of absolute value at most 1 there is theta < 1 such that the pushed action at s0 + s0'' and the action at s0'' after the action at s0 differ by at most theta |f| on every f in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_absVal_act_comm_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). For a Gauss tuple s0 over K(a) and a Gauss element c0 over K(a)(s0) there is theta < 1 such that each extra letter commutes with the pushed action at s0 up to theta |f| on every f in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_theta_gauss
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). There are a Gauss pair s0, s0'' over K(a), a Gauss element c0 over K(a)(s0) and one theta < 1 that bounds both the additivity and the commutation of the extra letters at them. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.twoMove
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). Two moves: the lift T0 at the point made by the lift T1 at (beta, x1), with the input x2 scaled by Y at (beta, x1). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.addWord
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The word of the clause close_add at f: two moves by c1 z1 and then c0 z2, minus one move by c0 (z1 + z2), where z1 and z2 are the two halves of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.comWord
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The word of the clause close_A at f: the move by c0 s after the extra move by cA1 c, minus the extra move by cA0 c after the move by c1 s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isHenselFun_oneMove
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). One move by a lift is a Henselian function of a base point chi composed with phi and of inputs chi q, when phi sends small elements into the base ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isHenselFun_twoMove
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). Two moves by lifts T0 and T1 with a Henselian scale Y are a Henselian function of the base point and the two inputs. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isHenselFun_addWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The word of close_add is a Henselian function of its base point, its two scalars and its parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isHenselFun_comWord
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The word of close_A is a Henselian function of its base point, its four scalars and its parameters. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
