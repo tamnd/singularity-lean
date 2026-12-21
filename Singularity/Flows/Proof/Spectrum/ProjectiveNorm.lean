@@ -135,12 +135,12 @@ theorem valuation_le_projectiveNorm {r : ℕ} {e : Fin r → E}
     obtain ⟨a, ha⟩ := hs (y t) (Finset.mem_image_of_mem y (Finset.mem_univ t))
     have hψa : ψ (y t) = a (f q) := by
       simp only [ha, ← Algebra.smul_def, map_sum, map_smul, hψ, smul_eq_mul, mul_ite, mul_one,
-        mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+        mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     rw [hψa, ha, he' a]
     exact valuation_le_rowNorm a (f q)
   have hcon := congrArg (fun z => TensorProduct.lid P N (ψ.rTensor N z)) hz
   simp only [map_sum, LinearMap.rTensor_tmul, TensorProduct.lid_tmul, ← hfe, hψ, hf.eq_iff,
-    ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, if_true] at hcon
+    ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, ite_true] at hcon
   rw [hcon]
   refine Valuation.map_sum_le _ fun t _ => ?_
   rw [Algebra.smul_def, map_mul, hN]
