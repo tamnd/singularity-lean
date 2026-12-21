@@ -121863,6 +121863,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G13), (D1) and (D5) at the pushed point: a tight-flat solution of a tight-flat datum whose loose translations are norm-nonincreasing at their radius, have c below gamma times the radius and are visible below the cap gives (D1) and (D5) for the directions below their cap, when Dc is at least 1 and each group has a genuine direction that is not norm-nonincreasing at a radius r with Dc squared gamma r at most every cap. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.isOmegaDirectionConclusion_of_isSolution
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G13) for Statement C, (D1) and (D5) at the pushed point: a solution of Statement C gives (D1) and (D5) for the directions below their cap, when Dc is at least 1 and each group has a genuine direction that is not norm-nonincreasing at a radius r with Dc squared gamma r at most every cap. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.extendTupleAlgHom
       kind: definition
       status: proved
