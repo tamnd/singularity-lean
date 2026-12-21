@@ -136908,6 +136908,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part N6c: the tuple (a, c) over the image of K(u, b), Singularity/Charts/Proof/DescentGaussQb.lean). On a descent push with later Gauss variables b, the tuple (a, c) is Gauss of radius 1 over the image of the extension Qb of the push embedding to K(u, b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.flow_mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6a: the twist coefficients, Singularity/Charts/Tower/TwistCoeff.lean). The flows of an isometric family map the henselization of K(a) into itself: g maps it onto itself, and so does the inverse of g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.eventuallyDom_mem_productChart_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6a: the twist coefficients, Singularity/Charts/Tower/TwistCoeff.lean). For K with LM, a monomial chart C of K, a Gauss tuple a of radius 1 over K, f in K(a) with |f| <= 1 and a flow of an isometric family, every monomial chart D far enough up over C has f in the ring of the product chart of D and a, and the flow of f in H(D, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_twistCoeff
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6a: the twist coefficients, Singularity/Charts/Tower/TwistCoeff.lean). For pushed-action data P of isometric families over (K, a) and a monomial chart C of K, the twist data of P give a top p-degree D and coefficients c that lie in K(a) with absolute value at most 1, are top-normalized and carry the conjugation of the moves on the small zero locus; for every monomial chart E far enough up over C they lie in the ring of the product chart of E and a, with their backward flows in H(E, a). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
