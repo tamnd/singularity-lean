@@ -138632,3 +138632,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), phase 2 item 4, P8 at the valuative points from charts on a cube (Singularity/Frames/ValuativeChartsCodim.lean): Theorem 13.13 of the source at the valuative points: clause (R1) at every valuative point under the induction hypothesis, from P6 under the induction hypothesis (the clause h6 of framePatchingCodimFlatOver_of_codimClauses) and CubeChartsValuativeFlatOver. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.exists_subst_eq_X_of_coeff_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (construction of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierConstruction.lean): a power series in one variable with integral coefficients, no constant term and linear coefficient 1 has an inverse for substitution with integral coefficients and no constant term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_artinSchreier_shape
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (construction of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierConstruction.lean): over an algebraically closed valued field of characteristic p, if H = π^p (g^p - g + G) is integral with |π| ≤ 1, g bounded, |G_1| > 1 and |G_n| ≤ |G_1| for all n, there are integral q, e, y and constants γ, ρ with q(e) = X^p - γ X, y = π (g(e) + ρ X) and y^p - π^(p-1) y = H(e). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_artinSchreier_shape_of_not_splitsAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (construction of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierConstruction.lean): if only finitely many sets of splitting radii occur on the open unit disc and the equation does not split at 0 on a disc of radius below 1, then H = π^p (g^p - g + G) with g bounded and the leaf data above exist. The axioms are propext, Classical.choice and Quot.sound.'
