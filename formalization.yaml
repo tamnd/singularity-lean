@@ -106415,6 +106415,26 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-SF-letter, part 2: the start letter, Singularity/Charts/Letter/StartLetter.lean). Uniqueness of translates on L(u): if Omega is large and trdeg L is at most aleph0, two k-algebra maps of L(u) that move the ring of a regular local chart by less than 1 from a point, agree on the coordinates and agree on u are equal. Extend the point to an isometric automorphism, compare on the ring, then pass to L and L(u). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isUnit_of_absVal_eq_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 3a: Henselian residues at simple roots, Singularity/Charts/Letter/HenselRoot.lean). An element of the unit ball of K of absolute value 1 is a unit of the unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.HensRes
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 3a: Henselian residues at simple roots, Singularity/Charts/Letter/HenselRoot.lean). An action is Henselian at y with a residue congruent to the constant y modulo the small constants of the unit ball. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.hensRes_of_mem_adjoin
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 3a: Henselian residues at simple roots, Singularity/Charts/Letter/HenselRoot.lean). The elements with a Henselian residue form a k-subalgebra: Henselian functions are closed under sums and products, and residues add and multiply. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isHenselianAt_of_mem_localRing
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 3a: Henselian residues at simple roots, Singularity/Charts/Letter/HenselRoot.lean). If every element of a subalgebra B has a Henselian residue, the action is Henselian on the local ring of B: a / d with |d| = 1 gives G_a times the inverse of G_d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.hensRes_of_root
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 3a: Henselian residues at simple roots, Singularity/Charts/Letter/HenselRoot.lean). Simple roots: if the action has Henselian residues at a family t of the unit ball, keeps absolute values on the unit ball and moves theta by less than 1, and theta is a simple root of a polynomial over k[X_l] taken at t, then the action has a Henselian residue at theta. The Hensel closure property gives a root of the moved polynomial near the residue, and uniqueness of near roots identifies it. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.twistPoly
       kind: definition
       status: proved
