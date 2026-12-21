@@ -138252,3 +138252,71 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaf discs from the tower, Singularity/Flows/Proof/Wound/LeafDescent.lean): the universal Artin-Schreier solution gives a leaf disc of the quotient coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitBounded.exists_C_mul_hasIntegralCoeffs
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): a bounded series in one variable has a nonzero constant multiple with integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuedSum_mul_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): the sum of a family times a constant is the constant times the sum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentre_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): (a H)(c + T) = a H(c + T). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentreTail_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): (a H)_c = a H_c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_recentre_term_le_of_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): the terms binom(l + m, m) H_(l+m) c^l are at most a bound of H times |c|^l. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.hasValuedSum_coeff_recentre_of_isUnitBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): for H bounded and |c| < 1 the coefficients of H(c + T) are the sums of these terms. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isUnitBounded_recentre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): H(c + T) is bounded for H bounded and |c| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isUnitBounded_recentreTail
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): H_c is bounded for H bounded and |c| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentre_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): recentring adds on bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentreTail_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): (H + K)_c = H_c + K_c for bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentre_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): T(c + T) = c + T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentreTail_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): T_c = T. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentre_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): recentring multiplies on integral series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentre_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): recentring commutes with powers of integral series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.isUnitBounded_powerSeriesSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): substituting an integral series without constant term into a bounded series gives a bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentreTail_pow_sub_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): in characteristic p, (f^p - a f)_c = (f_c)^p - a f_c for f integral and |c| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentreTail_powerSeriesSubst_of_isUnitBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): over a perfect field of characteristic p, (A(B))_c = A_(B(c))(B_c) for B integral without constant term, A bounded and |c| < 1. The axioms are propext, Classical.choice and Quot.sound.'
