@@ -137652,3 +137652,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): let H = π^p (g^p - g + G) with g and G bounded and |G_(pn)| ≤ B for all n, where B ≥ 1. Let 0 < |c| < 1 and let the exponent m strictly dominate |G_n| |c|^n, with M = |G_m| |c|^m > B. Then the splitting radii at c are the r with 0 < r < |c| / M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_dominant_Ioo
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (dominant linear coefficient, Singularity/Flows/Proof/Wound/ArtinSchreierDominant.lean): let b_n ≥ 0 be bounded with b_0 = 0, and let some b_(m₀) be larger than b_1 and B. Then for an exponent m ≥ 2 and all s in an interval s₀ < s < u < 1, the term b_m s^m is larger than B and than every other b_n s^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_coeff_le_max_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (dominant linear coefficient, Singularity/Flows/Proof/Wound/ArtinSchreierDominant.lean): let H = π^p (g^p - g + G) with g and G bounded, G without constant term and |G_(pn)| ≤ B for some B ≥ 1. If w takes every value and only finitely many sets of splitting radii occur on the open unit disc, then |G_n| ≤ max(|G_1|, B) for every n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.lt_valuation_coeff_one_of_not_splitsAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (dominant linear coefficient, Singularity/Flows/Proof/Wound/ArtinSchreierDominant.lean): let H = π^p (g^p - g + G) with g and G bounded, B ≥ 1 and B r₀ < 1. If y^p - π^(p-1) y = H(T) does not split on the disc of radius r₀ and every |G_n| is at most max(|G_1|, B), then B < |G_1|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.dominant_linear_of_finite
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (dominant linear coefficient, Singularity/Flows/Proof/Wound/ArtinSchreierDominant.lean): let H = π^p (g^p - g + G) with g and G bounded, G without constant term, |G_(pn)| ≤ B for some B ≥ 1, and B r₀ < 1. If w takes every value, only finitely many sets of splitting radii occur on the open unit disc, and y^p - π^(p-1) y = H(T) does not split on the disc of radius r₀, then B < |G_1| and |G_n| ≤ |G_1| for every n. The axioms are propext, Classical.choice and Quot.sound.'
