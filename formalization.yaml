@@ -138644,3 +138644,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (construction of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierConstruction.lean): if only finitely many sets of splitting radii occur on the open unit disc and the equation does not split at 0 on a disc of radius below 1, then H = π^p (g^p - g + G) with g bounded and the leaf data above exist. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_integral_artinSchreier_of_splitsAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (universal Artin-Schreier solution, Singularity/Flows/Proof/Wound/ArtinSchreierUniversal.lean). In characteristic p, with pi nonzero, |pi| < 1 and H integral without constant term, if y^p - pi^(p-1) y = H splits at 0 on every disc of radius below 1, it has an integral solution without constant term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsArtinSchreierLeaf.X_of_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (universal Artin-Schreier solution, Singularity/Flows/Proof/Wound/ArtinSchreierUniversal.lean). With p at least 2 and pi nonzero, an integral solution y without constant term of y^p - pi^(p-1) y = H makes (X, y) an Artin-Schreier leaf over H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsArtinSchreierLeafAt.X_of_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (universal Artin-Schreier solution, Singularity/Flows/Proof/Wound/ArtinSchreierUniversal.lean). Over a spherically complete field of characteristic p, an integral solution y without constant term of y^p - pi^(p-1) y = H makes (X, y) an Artin-Schreier leaf at every point of the open unit disc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsArtinSchreierLeafAt.of_shape
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (universal Artin-Schreier solution, Singularity/Flows/Proof/Wound/ArtinSchreierUniversal.lean). Over a spherically complete perfect field of characteristic p, with H integral, a solution (e, y) with q(e) = X^p - gamma X for an integral q and y = pi (g(e) + rho X) for a bounded g, as in IsArtinSchreierLeaf.of_shape, is an Artin-Schreier leaf at every point of the open unit disc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.artinSchreierUniversal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, item R-W (universal Artin-Schreier solution, Singularity/Flows/Proof/Wound/ArtinSchreierUniversal.lean). Proof of ArtinSchreierUniversal: over a large valued field, for H integral without constant term and 0 < |pi| < 1, if only finitely many sets of splitting radii occur on the open unit disc, some (e, y) without constant terms is an Artin-Schreier leaf at every point of that disc. The axioms are propext, Classical.choice and Quot.sound.'
