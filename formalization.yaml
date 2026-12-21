@@ -116563,6 +116563,26 @@ status:
       kind: statement
       status: open
       note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F (the split of the wound dichotomy into (LF), (Vis) and (Inv), comment 7649255152). Part of (Vis): a visible line flow gives a power series model at level j over eta, with no wound frame, unless (K, v) has a separating flow. The axioms are propext, Classical.choice and Quot.sound. This is a definition of a proposition.'
+    - name: Singularity.Model.IsTaylorInBaseCoords
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, W10-D of the split of (Vis) at a kernel chart in base coordinates. The ring map T from the series in j variables to the series in j new variables X over them is a Taylor map in the coordinates beta: its constant term is the identity and T(beta_m) = beta_m + X_m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsKilledAlong
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, W10-D of the split of (Vis) at a kernel chart in base coordinates. The series f is killed along i up to q: the coefficient of X_i^n in T(f) is 0 for 0 < n < q. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsKernelChart
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, W10-D of the split of (Vis) at a kernel chart in base coordinates. A kernel chart of level N along i: integral series c with constant terms 0 whose substitution keeps the sup norm of bounded series, such that a bounded series is killed along i up to p^N exactly when it is g(c) with g bounded, and every beta_m with m different from i is g(c) with g bounded and free of the variable i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsArcOrder
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, W10-D of the split of (Vis) at a kernel chart in base coordinates. An order function along i on the series with integral coefficients: additive on products, at least the minimum on sums, 0 exactly when the constant term has absolute value 1, infinite when every coefficient has absolute value less than 1, with finite values on series killed along i up to p^N divisible by p^N, and finite on some variable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.KernelChartOfVisible
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, W10-D of the split of (Vis) at a kernel chart in base coordinates. Part of (Vis): a visible line flow of level data of the kind flat at level j + 1 gives a Taylor map T in the base coordinates of the model and a kernel chart of T along the last base direction.'
     - name: Singularity.Model.FibreCoordinatesOfWound
       kind: statement
       status: open
