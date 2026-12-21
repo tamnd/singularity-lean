@@ -137108,6 +137108,30 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S15: the stable chart over the extended field, Singularity/Charts/Proof/DescentStable.lean). On a descent chart C, an isometry that fixes a and is a torus flow over K along an entry of (u, b) is stable at C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.refl
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). The identity is stable at every chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.conj_range
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). If g is stable at (C, a) and an isometry j permutes the entries of a and maps the ring and the coordinates of C to those of C'', then j g j^-1 is stable at (C'', a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isIsometric_perm
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). If Omega is large and a is a Gauss tuple of radius 1 over F with trdeg F at most aleph0, every permutation of the entries of a comes from an isometry that fixes F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isStableAt_retarget
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). Over a Gauss tuple a of radius 1 over a field F that holds the ring and coordinates of C, a stable isometric flow fixing a with t mapped to t(1 + a_m) gives, for every l, one with t mapped to t(1 + a_l) that fixes what the first one fixes in F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isStableAt_of_forall_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). If for each entry T_i an isometric flow stable at (C, a) fixes L0, a and the other entries and moves T_i as g does, then one isometric flow stable at (C, a) fixes L0 and a and moves every T_i as g does. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.image_adjoinTuple_of_isTorusMove
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). A torus move over L0 along T maps L0(T)(a) onto itself when every 1 + a_l is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
