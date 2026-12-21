@@ -2,6 +2,7 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Spectrum.Amalgamation
 import Singularity.Flows.Proof.Spectrum.Basic
 import Singularity.Flows.Proof.Spectrum.Bijective
 import Singularity.Flows.Proof.Spectrum.Closure
@@ -54,6 +55,8 @@ denominators, and the distance to the base is a limit of distances (`Spectrum/Ty
 Under amalgamation of valued fields, each point of the spectrum of a simple transcendental
 extension is joined by a path of Gauss valuations to a point that does not depend on it, so the
 spectrum is connected (`Spectrum/TypeTwoPath.lean`).
+Valued fields amalgamate, through a point of the tensor spectrum of complete fields over the
+completion of the base (`Spectrum/Amalgamation.lean`).
 
 ## Source
 

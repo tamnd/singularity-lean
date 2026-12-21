@@ -132327,7 +132327,7 @@ status:
     - name: Singularity.Spectrum.ValuedAmalgamation
       kind: definition
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the amalgamation of valued fields, a hypothesis: two valued fields over a field inducing the same valuation on it embed in a common valued field.'
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the amalgamation of valued fields: two valued fields over a field inducing the same valuation on it embed in a common valued field, proved as Singularity.Spectrum.valuedAmalgamation in Singularity/Flows/Proof/Spectrum/Amalgamation.lean.'
     - name: Singularity.Spectrum.IsConnectedSpectrum
       kind: definition
       status: proved
@@ -132352,6 +132352,54 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields connected tensor spectra pass down an isometric map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.nnAbsOfValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), amalgamation of valued fields, the absolute value of a valuation in ℝ≥0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.nnAbsOfValuation_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), amalgamation of valued fields, the absolute value of a valuation takes the values of the valuation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isUltrametricDist_withAbs
+      kind: instance
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), amalgamation of valued fields, a field with the absolute value of a valuation is ultrametric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.norm_toAbs_nnAbsOfValuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), amalgamation of valued fields, the norm for the absolute value of a valuation is the valuation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.completionExtend
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), amalgamation of valued fields, an isometric ring map to a complete normed field extended to the completion. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.completionExtend_coe
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), amalgamation of valued fields, the extension to the completion agrees with the map on the field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.norm_completionExtend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), amalgamation of valued fields, the extension to the completion is isometric. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.map_tmul_one_eq_norm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), amalgamation of valued fields, a multiplicative seminorm below the tensor seminorm takes the value of a at a ⊗ 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.map_one_tmul_eq_norm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), amalgamation of valued fields, a multiplicative seminorm below the tensor seminorm takes the value of b at 1 ⊗ b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_mem_pairSpectrum_of_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), amalgamation of valued fields, the tensor spectrum of two ultrametric normed fields over a complete normed field sitting isometrically in both is not empty. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_valued_amalgamation_of_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), amalgamation of valued fields, the amalgamation for isometric maps of normed fields. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.valuedAmalgamation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), amalgamation of valued fields, valued fields amalgamate (proof of the hypothesis Singularity.Spectrum.ValuedAmalgamation). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Spectrum.exists_eq_one_tmul
       kind: theorem
       status: proved
