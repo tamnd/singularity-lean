@@ -121647,6 +121647,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P4 (Theorem 14.2), clause (3a) read on an abstract field: for a solution of Statement C, if the translation alpha_l read on K through an isometric embedding is not norm-nonincreasing at s > 0, the radius of its new variable is less than gamma s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.Solution.IsVisibleExport
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P, step B4f, the export of a solution of Statement C to the frames (Singularity/Frames/VisibleExport.lean): clauses (3b) and (3c) of every translation, rescaled by its new variable and read on any field K'' with an isometric k-embedding onto K(u), and the strict bound of clause (3a) read on any field K0 with an isometric k-embedding onto K. This is a definition of a proposition.'
+    - name: Singularity.Charts.Datum.Solution.IsSolution.isVisibleExport
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P, step B4f, the export of a solution of Statement C to the frames (Singularity/Frames/VisibleExport.lean): a solution of Statement C has the export. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Datum.exists_visibleExport
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P, step B4f, the export of a solution of Statement C to the frames (Singularity/Frames/VisibleExport.lean): under Statement C over k in transcendence degree n, every datum over a large algebraically closed field has a solution with the export. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Datum.isTightFlatDatum_empty_iff
       kind: theorem
       status: proved

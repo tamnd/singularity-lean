@@ -653,6 +653,7 @@ import Singularity.Charts.ValuedFieldPush
 import Singularity.Frames.PushVisible
 import Singularity.Frames.PushBallFrame
 import Singularity.Frames.DirectionCarry
+import Singularity.Frames.VisibleExport
 import Singularity.Frames.ProductCubeModel
 import Singularity.Frames.ProductCubeGood
 import Singularity.Frames.ProductCubeRadius
