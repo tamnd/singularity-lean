@@ -128764,6 +128764,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: monic-relation inverses: a unit y with an integral monic polynomial small at y has an integral U with |y U(y) - 1| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_monic_valuation_eval_le_newton
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: the Newton step: an integral monic g1 of degree r with |g1(theta)| = delta gives one with value at most max(|g''(theta) W(theta) - 1|, delta) delta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_monic_valuation_eval_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: Newton iteration: integral monic polynomials of degree r with arbitrarily small values at the simple root theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_natDegree_lt_valuation_eval_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: approximation by the power span: for a simple root theta with orthonormal powers below r, every f(theta), f over E, is arbitrarily close to rho(theta) with rho over E of degree less than r. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Arc.CurveSetting.gaussTaylorK'_res
       kind: theorem
       status: proved
