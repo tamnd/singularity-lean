@@ -136564,6 +136564,18 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S8 with C-S1: a push is a Hensel push, Singularity/Charts/Proof/PushAlgPush.lean). The later configuration of a push of X is a Hensel push of X along the tuple s''/u, which is Gauss of radius 1/r over K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_aeval_eq_one_of_isGaussTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Dt0: a Gauss coordinate is transcendental of value one, Singularity/Charts/Proof/StableAgreement.lean). If a is a Gauss tuple of radius 1 over L, then |P(a_i)| = 1 for every nonzero P in k[X]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.of_mem_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Dt0: stability from generators, Singularity/Charts/Proof/StableAgreement.lean). An isometric g such that g and its inverse send R and a into H(C, a), with g(z_i)/z_i in H(C, a), is stable at (C, a). Here g need not fix a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.congr_of_eqOn_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Dt0: stability from agreement on L(a), Singularity/Charts/Proof/StableAgreement.lean). For a monomial chart C of L and |a_i| <= 1, an isometric g that agrees with a stable isometric psi on L(a) is stable at (C, a). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
