@@ -137524,3 +137524,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (leaf discs from the tower, Singularity/Flows/Proof/Wound/LeafDescent.lean): the universal Artin-Schreier solution gives a leaf disc of the quotient coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.coe_aeval_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (division by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedDivision.lean): a polynomial in one variable, seen as a polynomial in the variable X 0, has as series its evaluation at the series X 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.aeval_aeval_X_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (division by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedDivision.lean): evaluating at H a polynomial S written in the variable X 0 is evaluating S at H. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_coeff_sum_mul_X_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (division by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedDivision.lean): over an ultrametric normed field, if each g_i has coefficients of norm at most B, so has the sum of g_i X^i over i < D. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.summable_and_norm_tsum_nat_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (division by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedDivision.lean): over a complete ultrametric normed field, a sequence bounded by θ^k M with 0 <= θ < 1 is summable, and its tail from K on has sum of norm at most θ^K M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.IsDistinguished.exists_eq_sum_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (division by a distinguished series, Singularity/Flows/Proof/Tate/DistinguishedDivision.lean): over a complete ultrametric normed field, for H distinguished of degree D with tail bound 0 < θ < 1, every restricted f with coefficients of norm at most M is the sum of c_i(H) X^i over i < D for restricted series c_i whose coefficients have norm at most M. The axioms are propext, Classical.choice and Quot.sound.'
