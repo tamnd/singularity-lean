@@ -137676,6 +137676,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-DC1b, separating trace, Singularity/Charts/Proof/SeparatingTrace.lean). For E = K(z) with z = P(theta) / Q(theta), M = E(theta), H small at the other roots of G and x = H(theta) W(theta) with H, W, P, Q over R, every embedding sigma of E over K sends the trace of x from M to E to an element integral over R, at distance less than 1 from x if sigma is the inclusion and of absolute value less than 1 otherwise. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.adjoin_eq_and_absVal_derivative_eq_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1b, primitive Hensel root, Singularity/Charts/Proof/PrimitiveHenselRoot.lean). An element u of a finite separable extension E of K that is integral over R, with |u| = 1 and |sigma(u)| < 1 for every other embedding sigma of E over K, generates E over K, and the derivative of its minimal polynomial over R has absolute value 1 at u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_primitive_henselRoot
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-DC1b, primitive Hensel root, Singularity/Charts/Proof/PrimitiveHenselRoot.lean). For a Hensel root theta over an integrally closed R with field of fractions K and z = P(theta) / Q(theta) with |Q(theta)| = 1, K(z) holds an element u integral over R with |u - 1| < 1 whose minimal polynomial over R has a derivative of absolute value 1 at u, and z Q1(u) = P1(u) for polynomials P1, Q1 over R with |Q1(u)| = 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.exists_integralLift
       kind: theorem
       status: proved
