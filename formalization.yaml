@@ -106435,6 +106435,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-SF-letter, part 3a: Henselian residues at simple roots, Singularity/Charts/Letter/HenselRoot.lean). Simple roots: if the action has Henselian residues at a family t of the unit ball, keeps absolute values on the unit ball and moves theta by less than 1, and theta is a simple root of a polynomial over k[X_l] taken at t, then the action has a Henselian residue at theta. The Hensel closure property gives a root of the moved polynomial near the residue, and uniqueness of near roots identifies it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isHenselianAt_startAct_u
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 3b: the start letter is Henselian, Singularity/Charts/Letter/StartLetterHensel.lean). The start letter is Henselian at each entry u_i with |u_i| at most 1, since it fixes u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.isHenselianAt_startAct_of_mem_ring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 3b: the start letter is Henselian, Singularity/Charts/Letter/StartLetterHensel.lean). The start letter is Henselian at each element of the ring of the chart: at the coordinates it is a polynomial in X, at the etale generator it is a Hensel root, and on the ring it is a quotient by a unit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_isUnitBallGenerating_adjoinTuple
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 3b: the start letter is Henselian, Singularity/Charts/Letter/StartLetterHensel.lean). The generators of the model of a regular local chart of L and the entries of u form a unit-ball generating set of L(u) when each |u_i| is at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.exists_henselianPointAction_startAct
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-SF-letter, part 3b: the start letter is Henselian, Singularity/Charts/Letter/StartLetterHensel.lean). The start letter is the action of a Henselian point action with one parameter on L(u): it is Henselian at the generators and keeps the leading terms of the inclusion at a Gauss parameter of radius 1. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.twistPoly
       kind: definition
       status: proved

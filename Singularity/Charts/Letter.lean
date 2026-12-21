@@ -22,6 +22,7 @@ import Singularity.Charts.Letter.PushClauses
 import Singularity.Charts.Letter.Rescale
 import Singularity.Charts.Letter.Spec
 import Singularity.Charts.Letter.StartLetter
+import Singularity.Charts.Letter.StartLetterHensel
 import Singularity.Charts.Letter.TwistQuotient
 import Singularity.Charts.Letter.TwistMonic
 import Singularity.Charts.Letter.TwistWordHensel
@@ -63,6 +64,8 @@ Block B3 of round R1 of Statement C (issue #1435): the letters of the charts and
   extension and uniqueness of translates, item C-SF-letter.
 * `Singularity.Charts.Letter.HenselRoot`: Henselian residues of a point action, their subalgebra,
   local rings and simple roots, item C-SF-letter.
+* `Singularity.Charts.Letter.StartLetterHensel`: the start letter is a Henselian point action with
+  one parameter, item C-SF-letter.
 * `Singularity.Charts.Letter.IntegerLetter`: the substitution at integer constants and the
   transport on the algebra of the generators as a Henselian function, block B3.4b.
 * `Singularity.Charts.Letter.LetterAtIntegerConstants`: the letter of a transport base at integer
