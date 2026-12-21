@@ -127828,6 +127828,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B1, item S0b, step 1). Item 4: an isometric embedding of L(w) that is the transported realization on L, is P on w, and has the leading terms of P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.modelLocalRing
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4a, O1f part A: the transported realization on a polynomial model, Singularity/Charts/Proof/ModelRealize.lean). The elements of L that lie in the local ring O of k[t, theta] at its centre, as a k-subalgebra of L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.absVal_coeff_mul_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4a, O1f part A: the transported realization on a polynomial model, Singularity/Charts/Proof/ModelRealize.lean). A formal flow that is norm-nonincreasing and not tight at rho satisfies |coeff_e alpha(f)| rho^e < |f| for every non-zero f in L and every e >= 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.absValTendsToZero_realizeTermVia
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4a, O1f part A: the transported realization on a polynomial model, Singularity/Charts/Proof/ModelRealize.lean). With a polynomial model, an isometric ring map sigma of L and |b| < 1, the terms sigma(coeff_e alpha(f)) b^e tend to 0 for every f in O, since these coefficients have absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.realizeModelRingVia
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4a, O1f part A: the transported realization on a polynomial model, Singularity/Charts/Proof/ModelRealize.lean). The transported realization f -> sum_e sigma(coeff_e alpha(f)) b^e as a ring map from O to Omega, for a polynomial model and |b| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.absVal_realizeVia_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4a, O1f part A: the transported realization on a polynomial model, Singularity/Charts/Proof/ModelRealize.lean). For a flow that is norm-nonincreasing and not tight at rho < 1 and |b| <= rho, the transported realization moves sigma(f) by less than |sigma(f)| for every non-zero f in O. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.realizeModelRingVia_injective
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4a, O1f part A: the transported realization on a polynomial model, Singularity/Charts/Proof/ModelRealize.lean). Under the same hypotheses the transported realization on O is injective. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.FormalFlow.IsPolynomialModel.exists_realizeVia
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4a, O1f part A: the transported realization on a polynomial model, Singularity/Charts/Proof/ModelRealize.lean). Under the same hypotheses, with sigma fixing k, some ring map of L has the leading terms of sigma, fixes k, and is the transported realization at every f in L whose series converges. It is the extension to the field of fractions L of O. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_adjoinTuple_of_hasSameLeadingTerms
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S4a, O1f part A: the transported realization on a polynomial model, Singularity/Charts/Proof/ModelRealize.lean). For a Gauss tuple w of positive radii over L, an isometric embedding P of L(w) that is sigma on L, and a ring map rho of L with the leading terms of sigma, some isometric embedding of L(w) is rho on L, is P on w, and has the leading terms of P. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsTwistSystem
       kind: definition
       status: proved
