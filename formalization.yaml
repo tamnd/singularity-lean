@@ -12321,6 +12321,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). On the entries of a the moved point agrees with pi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.flowPt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The flow point: for a flow of an isometric family that maps the ring of C into H(C2, a) and a point pi of the product chart of C2, the point f to pi(flow f) of the product chart of C, with pi extended to H(C2, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.flowPt_aPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). For a regular local chart C2, a Gauss tuple a of radius 1 and a centred point pi, the flow point agrees with pi on the entries of a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isCentredPt_flowPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). If C2 dominates C and the flow maps each coordinate of C to a unit multiple in H(C2, a), the flow point of a centred point pi is centred at the coordinates of C and a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). Level data over a monomial chart C1: a chain of charts D m over C1 with, at each step, lifts of the pushed action, of its inverse and of the extra letters, and flows of the isometric families that map the ring of D m into H(D (m + 1), a) and each coordinate of D m to a unit multiple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.moveAt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The move along lifts of one letter: a point pi of the product chart of C1 on level w + 1, with w one below its highest level up to 7, goes to the moved point of D w at the lift of pi to D (w + 1), read on C1; any other point stays. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mφ
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The move of the flow of one isometric family in one direction: as for the move along lifts, with the flow point of D w in place of the moved point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.moveAt_lev
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). For lifts of a letter along nu m and parameters s with |s_i| |nu m| <= 1 for m < 7, the move maps level m + 1 into level m whenever m + 1 <= 7. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.moveAt_aPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). Under the same bounds, the move of a point on level m + 1 keeps its values on the entries of a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mφ_lev
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The move of a flow maps level m + 1 into level m whenever m + 1 <= 7. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mφ_aPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The move of a flow keeps the values of a point on level m + 1 on the entries of a. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
