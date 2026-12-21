@@ -124620,6 +124620,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S12-2c-2: the tails of a Hensel generator, Singularity/Charts/Proof/TightAxisHenselTail.lean). The same for axis data: for a polynomial model (t, theta, P) of beta_l inside R_l, a chart C whose ring holds the local ring of k[t, theta] and T_{var l}, and an isometric axis family Phi of beta_l at T_{var l} a_{par} with 0 < |T_{var l}| < 1 and |a_{par}| <= 1, the tails of theta lie in H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.AxisData.integral_tight
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-2: the integral clauses at a tight axis, Singularity/Charts/Proof/TightAxisIntegral.lean). For a conclusion S of a configuration with axis data, a regular local chart C of K(u) with (C, a) pole divisible and g''_{fam l} isometric and stable at C, T_{var l} in R with |T_{var l}| < 1, generators G_0 in R_l and L with coefficients in R and tails in H(C, a), and Z in K fixed by alpha_l and g_{fam l}, with Z and u in R and C having monomial denominators over k[G_0, Z, u]: T_{var l}^e coeff_e alpha''_l(f) lies in R for f in R, and T_{var l}^e coeff_e alpha''_l(z_i) / z_i lies in R. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.IsPolynomialModel.cast
       kind: theorem
       status: proved
