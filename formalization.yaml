@@ -124532,6 +124532,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The new variables of the merge are (b, u). Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.isConclusion_merge
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The merge of a conclusion of X⁺ is a conclusion of the configuration X. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsUnifGradedTrivialAt
       kind: definition
       status: proved
