@@ -12301,6 +12301,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). If every monomial chart is dominated by a monomial chart related to it by R, then over a monomial chart C1 there is a chain of charts with R C1 (D 0) and R (D m) (D (m + 1)) for every m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.thetaStage_spec
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The Theta stage of a lift T from C to C2 along nu, at a local contraction beta of H(C2, a) and an input x of the closed unit polydisc, is a local contraction of H(C, a) that is T, at the base given by beta and x, on the ring of C and beta on a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.movedPt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The moved point of a lift: the Theta stage at the extension of a point pi of the product chart of C2 to H(C2, a) and the input pi(nu) s, read on the product chart of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isCentredPt_movedPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). For a centred point pi of the product chart of C2 and s with |s_i| |nu| <= 1, the moved point is centred at the coordinates of C and a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.movedPt_chartPtIncl
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). On the ring of C the moved point is the lift T at the base pi on the ring of C2 and X_i to pi(nu) s_i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.movedPt_aPt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). On the entries of a the moved point agrees with pi. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.gaussNorm
       kind: definition
       status: proved
