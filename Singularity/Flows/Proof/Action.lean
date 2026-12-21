@@ -64,6 +64,7 @@ import Singularity.Flows.Proof.Action.TransportClosure
 import Singularity.Flows.Proof.Action.ActionAssembly
 import Singularity.Flows.Proof.Action.TaylorSubst
 import Singularity.Flows.Proof.Action.CanonicalTransition
+import Singularity.Flows.Proof.Action.FrameSetting
 
 /-!
 # From a polynomial action to a flow
