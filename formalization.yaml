@@ -132540,6 +132540,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), an immediate extension M of an algebraically closed field K, spherically complete with a valuation w taking every value, is algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.exists_orthonormal_extend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), over a spherically complete field P whose absolute value takes all values, a family of an isometric extension orthonormal over P is part of an orthonormal family whose span over P contains a given finite set. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_eq_sum_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), every element of a tensor product is a sum of pure tensors indexed by some Fin m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_coordForm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a linearly independent family has coordinate forms, linear forms that are 1 at one vector of the family and 0 at the others. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.linearIndependent_of_orthonormal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a family of a valued field E over P that is orthonormal over P is linearly independent. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.valuation_eq_one_of_orthonormal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the members of a family orthonormal over P have absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the projective norm of z in the tensor product of valued fields E and N over P, the infimum over all ways of writing z as a sum of pure tensors of the largest product of absolute values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a way of writing z as a sum of pure tensors bounds the projective norm of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the projective norm of 0 is 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_le_of_orthonormal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the projective norm of a sum along an orthonormal family is at most each bound for the coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.valuation_le_projectiveNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), over a spherically complete P whose valuation takes every value, each coefficient of a sum along a family orthonormal over P has absolute value at most the projective norm of the sum. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_orthonormal_eq_sum_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), over a spherically complete P whose valuation takes every value, every element of the tensor product is a sum along a family orthonormal over P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, the projective norm of x tensor n is the product of the absolute values of x and n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, the projective norm satisfies the ultrametric inequality. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.eq_zero_of_projectiveNorm_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, only 0 has projective norm 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, the projective norm is submultiplicative. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.gaussNormValuation
       kind: definition
       status: proved
@@ -137108,6 +137168,30 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S15: the stable chart over the extended field, Singularity/Charts/Proof/DescentStable.lean). On a descent chart C, an isometry that fixes a and is a torus flow over K along an entry of (u, b) is stable at C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.refl
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). The identity is stable at every chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.conj_range
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). If g is stable at (C, a) and an isometry j permutes the entries of a and maps the ring and the coordinates of C to those of C'', then j g j^-1 is stable at (C'', a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isIsometric_perm
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). If Omega is large and a is a Gauss tuple of radius 1 over F with trdeg F at most aleph0, every permutation of the entries of a comes from an isometry that fixes F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isStableAt_retarget
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). Over a Gauss tuple a of radius 1 over a field F that holds the ring and coordinates of C, a stable isometric flow fixing a with t mapped to t(1 + a_m) gives, for every l, one with t mapped to t(1 + a_l) that fixes what the first one fixes in F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isStableAt_of_forall_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). If for each entry T_i an isometric flow stable at (C, a) fixes L0, a and the other entries and moves T_i as g does, then one isometric flow stable at (C, a) fixes L0 and a and moves every T_i as g does. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.image_adjoinTuple_of_isTorusMove
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). A torus move over L0 along T maps L0(T)(a) onto itself when every 1 + a_l is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
