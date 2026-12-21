@@ -137240,3 +137240,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13b (Singularity/Frames/ClosureUniform.lean): if J and b + pi^M are stable, e^-M < |b|_m, sigma and c are stable ideals of A_V with |c| < 1 at every link point of A_V over m, and sigma is good at every link point of A_V where |c| < 1, then a stable ideal of X controls J on an open neighbourhood of the level fibre of m in the link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.HasIntegralCoeffs.of_pow_sub_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (shape of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierShape.lean): in characteristic p, a bounded series θ with θ^p - γ θ integral and |γ| ≤ 1 is integral. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_valuation_coeff_eq_one_of_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (shape of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierShape.lean): if q is integral, e is integral without constant term and q(e) has a coefficient of absolute value 1 at a positive exponent, then e has a coefficient of absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.coeff_one_subst_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (shape of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierShape.lean): if e has no constant term and no linear term, then q(e) has no linear term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsArtinSchreierLeaf.of_shape
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (shape of the leaf, Singularity/Flows/Proof/Wound/ArtinSchreierShape.lean): an Artin-Schreier leaf from an integral q with q(e) = T^p - γ T, γ ≠ 0, |γ| ≤ 1, and a solution y = π (g(e) + ρ T) with g bounded and ρ ≠ 0. The axioms are propext, Classical.choice and Quot.sound.'
