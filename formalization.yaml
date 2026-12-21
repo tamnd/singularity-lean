@@ -12257,6 +12257,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). In a large model, an isometric family moves a point by every tuple that is Gauss of radius 1 over it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.image_adjoinTuple_of_agree
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.8, tower over a chart). An automorphism of the ambient field that agrees with an embedding Q of K on K and sends w to v maps K(w) onto Q(K)(v). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.Moves.mem_henselization
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.8, tower over a chart). A move of a point Q by a tuple b takes its values in the henselization of Q(K)(b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.GroupLawPick
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.8, tower over a chart). The group-law data of an isometric family: a twist, a Gauss pair of radius 1, the three moves of the group law, a ratio below 1 for the nearness of the second and third move, and their values in the henselization of K adjoined the pair. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.nonempty_groupLawPick
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.8, tower over a chart). In a large model, an isometric family with a group law over a function field has group-law data. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.PushAxioms.exists_moves_update
       kind: theorem
       status: proved
