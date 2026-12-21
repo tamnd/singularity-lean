@@ -4601,6 +4601,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. Over a spherically complete field P whose absolute value takes all values, every finite set of an isometric extension lies in the span over P of a family that is orthonormal over P.'
+    - name: Singularity.Model.exists_orthonormal_extend
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), over a spherically complete field P whose absolute value takes all values, a family of an isometric extension orthonormal over P is part of an orthonormal family whose span over P contains a given finite set. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Model.exists_coeff_aeval_map
       kind: theorem
       status: proved
@@ -132444,6 +132448,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), an immediate extension M of an algebraically closed field K, spherically complete with a valuation w taking every value, is algebraically closed. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_eq_sum_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), every element of a tensor product is a sum of pure tensors indexed by some Fin m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_coordForm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a linearly independent family has coordinate forms, linear forms that are 1 at one vector of the family and 0 at the others. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.linearIndependent_of_orthonormal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a family of a valued field E over P that is orthonormal over P is linearly independent. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.valuation_eq_one_of_orthonormal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the members of a family orthonormal over P have absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the projective norm of z in the tensor product of valued fields E and N over P, the infimum over all ways of writing z as a sum of pure tensors of the largest product of absolute values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a way of writing z as a sum of pure tensors bounds the projective norm of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the projective norm of 0 is 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_le_of_orthonormal
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the projective norm of a sum along an orthonormal family is at most each bound for the coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.valuation_le_projectiveNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), over a spherically complete P whose valuation takes every value, each coefficient of a sum along a family orthonormal over P has absolute value at most the projective norm of the sum. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_orthonormal_eq_sum_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), over a spherically complete P whose valuation takes every value, every element of the tensor product is a sum along a family orthonormal over P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, the projective norm of x tensor n is the product of the absolute values of x and n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_add_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, the projective norm satisfies the ultrametric inequality. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.eq_zero_of_projectiveNorm_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, only 0 has projective norm 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_mul_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, the projective norm is submultiplicative. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.scaled
       kind: definition
       status: proved

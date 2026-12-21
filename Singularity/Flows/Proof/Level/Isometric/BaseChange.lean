@@ -17,8 +17,11 @@ coordinates of `S` pass to `S₀`.
   (`Singularity.Hull.BigIsometricExtension.trans`), and base changes compose
   (`Singularity.Model.PowerSeriesModel.IsBaseChange.trans`).
 * Orthonormal spans. Over the spherically complete field `P`, whose absolute value takes all
-  values, every finite set of an isometric extension `Q` lies in the span of a family of `Q` that is
-  orthonormal over `P` (`Singularity.Model.exists_orthonormal_span`).
+  values, a family of an isometric extension `Q` orthonormal over `P` is part of an orthonormal
+  family whose span contains a given finite set of `Q`
+  (`Singularity.Model.exists_orthonormal_extend`). Starting from the empty family, every finite set
+  of `Q` lies in the span of a family of `Q` that is orthonormal over `P`
+  (`Singularity.Model.exists_orthonormal_span`).
 * Fibre coordinates. If the coefficients of every polynomial `G` over `P` are bounded by those of
   `G(y)`, the same holds over `Q` for the image of `y` (`Singularity.Model.exists_coeff_aeval_map`).
   Write the coefficients of a polynomial over `Q` in an orthonormal family over `P`; each coordinate
@@ -215,22 +218,23 @@ theorem exists_best_approx_of_orthonormal (hP : IsSphericallyComplete w) {r : �
   exact hzy
 
 include hφ in
-/-- **Orthonormal spans.** Over a spherically complete field `P` whose absolute value takes all
-values, every finite set of an isometric extension `Q` lies in the span over `P` of a family of `Q`
-that is orthonormal over `P`. -/
-theorem exists_orthonormal_span (hP : IsSphericallyComplete w) (hw : Function.Surjective w)
-    (s : Finset Q) : ∃ (r : ℕ) (e : Fin r → Q),
-      (∀ a : Fin r → P, w' (∑ i, φ (a i) * e i) = rowNorm w a) ∧
+/-- **Orthonormal extensions.** Over a spherically complete field `P` whose absolute value takes
+all values, a family `e₀` of an isometric extension `Q` that is orthonormal over `P` is part of an
+orthonormal family whose span over `P` contains a given finite set of `Q`. -/
+theorem exists_orthonormal_extend (hP : IsSphericallyComplete w) (hw : Function.Surjective w)
+    {r₀ : ℕ} {e₀ : Fin r₀ → Q} (he₀ : ∀ a : Fin r₀ → P, w' (∑ i, φ (a i) * e₀ i) = rowNorm w a)
+    (s : Finset Q) : ∃ (r : ℕ) (e : Fin r → Q) (f : Fin r₀ → Fin r), Function.Injective f ∧
+      (∀ i, e (f i) = e₀ i) ∧ (∀ a : Fin r → P, w' (∑ i, φ (a i) * e i) = rowNorm w a) ∧
         ∀ x ∈ s, ∃ a : Fin r → P, x = ∑ i, φ (a i) * e i := by
   classical
   induction s using Finset.induction_on with
-  | empty => exact ⟨0, Fin.elim0, fun a => by simp [rowNorm], by simp⟩
+  | empty => exact ⟨r₀, e₀, id, Function.injective_id, fun _ => rfl, he₀, by simp⟩
   | insert x s _ ih =>
-    obtain ⟨r, e, he, hs⟩ := ih
+    obtain ⟨r, e, f, hf, hfe, he, hs⟩ := ih
     obtain ⟨z, hz⟩ := exists_best_approx_of_orthonormal φ hP he x
     set d := x - ∑ i, φ (z i) * e i with hd_def
     by_cases hd : d = 0
-    · refine ⟨r, e, he, fun y hy => ?_⟩
+    · refine ⟨r, e, f, hf, hfe, he, fun y hy => ?_⟩
       rcases Finset.mem_insert.1 hy with rfl | hy
       · exact ⟨z, sub_eq_zero.1 hd⟩
       · exact hs y hy
@@ -240,7 +244,9 @@ theorem exists_orthonormal_span (hP : IsSphericallyComplete w) (hw : Function.Su
       rw [map_zero, eq_comm, Valuation.zero_iff] at hc
       exact hd hc
     have hφc : φ c ≠ 0 := (map_ne_zero φ).2 hc0
-    refine ⟨r + 1, Fin.snoc e (d * (φ c)⁻¹), fun a => ?_, fun y hy => ?_⟩
+    refine ⟨r + 1, Fin.snoc e (d * (φ c)⁻¹), Fin.castSucc ∘ f, (Fin.castSucc_injective r).comp hf,
+      fun i => by simp only [Function.comp_apply, Fin.snoc_castSucc, hfe], fun a => ?_,
+      fun y hy => ?_⟩
     · rw [Fin.sum_univ_castSucc]
       simp only [Fin.snoc_castSucc, Fin.snoc_last]
       set a' : Fin r → P := fun i => a (Fin.castSucc i)
@@ -294,6 +300,18 @@ theorem exists_orthonormal_span (hP : IsSphericallyComplete w) (hw : Function.Su
         refine ⟨Fin.snoc a 0, ?_⟩
         rw [Fin.sum_univ_castSucc]
         simp
+
+include hφ in
+/-- **Orthonormal spans.** Over a spherically complete field `P` whose absolute value takes all
+values, every finite set of an isometric extension `Q` lies in the span over `P` of a family of `Q`
+that is orthonormal over `P`. -/
+theorem exists_orthonormal_span (hP : IsSphericallyComplete w) (hw : Function.Surjective w)
+    (s : Finset Q) : ∃ (r : ℕ) (e : Fin r → Q),
+      (∀ a : Fin r → P, w' (∑ i, φ (a i) * e i) = rowNorm w a) ∧
+        ∀ x ∈ s, ∃ a : Fin r → P, x = ∑ i, φ (a i) * e i := by
+  obtain ⟨r, e, -, -, -, he, hs⟩ :=
+    exists_orthonormal_extend φ hφ hP hw (e₀ := Fin.elim0) (fun a => by simp [rowNorm]) s
+  exact ⟨r, e, he, hs⟩
 
 include hφ in
 /-- **The polynomial bound passes to an isometric extension.** Let `P` be spherically complete with
