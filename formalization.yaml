@@ -137816,6 +137816,70 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part N6c: the tuple (a, c) over the image of K(u, b), Singularity/Charts/Proof/DescentGaussQb.lean). On a descent push with later Gauss variables b, the tuple (a, c) is Gauss of radius 1 over the image of the extension Qb of the push embedding to K(u, b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballNearSubring
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). The subring of elements x with |x| <= 1 within distance < 1 of an element of S of norm at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_ballNearSubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). Membership in the subring of elements near S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.isHenselClosed_ballNearSubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). If S contains the inverse of each of its elements of norm 1, the elements near S form a Hensel closed subring: the inverse of x is near the inverse of y, and a Hensel root near x is near y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_absVal_sub_lt_one_of_mem_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). For a regular local chart C and |a| <= 1, every element of H(C, a) lies within distance < 1 of the ring of the product chart of C and a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_sub_lt_one_of_isLocalContraction
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). Two local contractions of H(C, a) that are near on the product chart are near on H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_extendToHensel_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). If two points of the product chart of a regular local chart extend to local contractions of H(C, a) and are near each other, so are their extensions to H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.torusMult
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). The multiplier of an entry under a torus pattern: 1 for an entry left fixed, and 1 + a_l forward or its inverse backward for an entry moved along a_l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.torusAct
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). The torus action of a pattern on a descent point: the values of (u, b) are multiplied by the multipliers of the pattern, with a read at the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.move_torusAct
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). At a point of level 1 the letter moves keep the values at a, so they commute with the torus action. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.autPt
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). A k-algebra map j of Omega acting on a descent point: j after the point of C1, and j on the values of (u, b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.idPt_fst
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). The point of C1 of the identity descent point is the base point of the tower record. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.move_true_autPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). At the restriction of a centred point of the product chart of C2, the forward letter move commutes with an isometry of Omega that fixes the parameter. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.liesOver_autPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). A k-algebra map of Omega keeps a point of the product chart of R1 over a descent point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.isNear_comp_isometry
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). An isometry of Omega keeps near points of the product chart of R1 near. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.sameBall_autPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). An isometry of Omega keeps the unit balls of descent points. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.autPt_idPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). A k-algebra map of Omega that fixes K and a and multiplies (u, b) by the multipliers of a torus pattern sends the identity descent point to its torus image. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.flow_mem_henselization
       kind: theorem
       status: proved
