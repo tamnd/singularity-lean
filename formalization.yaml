@@ -125152,6 +125152,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S12-PD, step PD-4a: pole divisibility for monomials in the coordinates, Singularity/Charts/Proof/PoleDivisibleCore.lean). Let C be a regular local chart of L with ring R, a a Gauss tuple of radius 1 over L, where the transcendence degree of κ over k exceeds aleph0 and #k, v in R with |v| < 1, d_e in R, and s with all its tails T_E in H(C, a). If s / prod_j z_j^(n_j) lies in H(C, a), then v^e d_e / prod_j z_j^(n_j) lies in R for every e. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.isPoleDivisible
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-PD, step PD-4b: pole divisibility of regular local charts, Singularity/Charts/Proof/PoleDivisibleProof.lean). Let C be a regular local chart of L and a a Gauss tuple of radius 1 over L, where the transcendence degree of κ over k exceeds aleph0 and #k. Then (C, a) is pole divisible (Charts.IsPoleDivisible): if a small sum s = sum_e d_e (v a_i0)^e with d_e in R and v in R, |v| < 1, has all its tails in H(C, a) and s / mu lies in H(C, a) for a monomial mu of C, then v^e d_e / mu lies in R for every e. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsLocalContraction
       kind: definition
       status: proved
