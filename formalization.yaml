@@ -137988,3 +137988,11 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (inverse data at a level of a tower, Singularity/Flows/Proof/Wound/LevelInverse.lean): rescaling commutes with the substitution of series without constant terms, f(G)(ρT) = f(G(ρT)). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_of_comp_eq_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (transport of a leaf between two points, Singularity/Flows/Proof/Wound/RadiusTransfer.lean): if F ∘ τ'' = g(G) ∘ τ for an isometric automorphism g, integral τ, τ'' and G, and τ'', G with constant terms in the open unit disc, then F(τ''(g(x))) = τ(g(G(x))) at every point x of the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.exists_transport_reparam
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (transport of a leaf between two points, Singularity/Flows/Proof/Wound/RadiusTransfer.lean): for a leaf (u, A) of Z over the orbit U of a line flow at every point and g, τ₀, τᵢ that conjugate Z and fix β up to g with τᵢ(g(u(c₀))) = u(c), there are integral series d without constant terms with u(c) + d(z) = τᵢ(g(u(c₀ + g⁻¹(z)))) for |z| < 1, and an integral series θ without constant term with d = u_c(θ), where u_c is u recentred at c. The axioms are propext, Classical.choice and Quot.sound.'
