@@ -124424,6 +124424,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S13, part 1: letters along the axis, Singularity/Charts/Proof/LetterAxisSeries.lean). A lift T of an axis letter from C to a regular local chart C'' along nu, with z = z_nu nu, is at every admissible point the value of the axis polynomial sum_{e <= d} c_e (z_nu X)^e, when the series of alpha at f in R vanishes above degree d with coefficients c_e in C''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterOfFamily.lift_apply_eq_hsum
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S13, part 2: lifts of axis letters, Singularity/Charts/Proof/LetterAxisLift.lean). Let F have a polynomial model (t, theta, P) and B = k[t, theta]. At the point pi2, X to pi2(nu) s of a lift T of an axis letter, where pi2 is near the inclusion and fixes k, the value of T at f in the local ring of B is the flow series sum_e pi2(coeff_e alpha(f)) w^e with w = pi2(z_nu) pi2(nu) s and |w| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.IsLetterOfFamily.lift_apply_eq_hsum_div
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S13, part 2: lifts of axis letters, Singularity/Charts/Proof/LetterAxisLift.lean). If f q = p with p, q in the local ring of B and T q nonzero at that point, then T f is the quotient of the flow series of p and q. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.FormalFlow.cast
       kind: def
       status: proved
@@ -137108,6 +137116,170 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S15: the stable chart over the extended field, Singularity/Charts/Proof/DescentStable.lean). On a descent chart C, an isometry that fixes a and is a torus flow over K along an entry of (u, b) is stable at C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.refl
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). The identity is stable at every chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsStableAt.conj_range
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). If g is stable at (C, a) and an isometry j permutes the entries of a and maps the ring and the coordinates of C to those of C'', then j g j^-1 is stable at (C'', a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isIsometric_perm
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). If Omega is large and a is a Gauss tuple of radius 1 over F with trdeg F at most aleph0, every permutation of the entries of a comes from an isometry that fixes F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isStableAt_retarget
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). Over a Gauss tuple a of radius 1 over a field F that holds the ring and coordinates of C, a stable isometric flow fixing a with t mapped to t(1 + a_m) gives, for every l, one with t mapped to t(1 + a_l) that fixes what the first one fixes in F. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.exists_isStableAt_of_forall_flow
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). If for each entry T_i an isometric flow stable at (C, a) fixes L0, a and the other entries and moves T_i as g does, then one isometric flow stable at (C, a) fixes L0 and a and moves every T_i as g does. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.image_adjoinTuple_of_isTorusMove
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). A torus move over L0 along T maps L0(T)(a) onto itself when every 1 + a_l is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.comp_coord
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). Reindexing the monomial coordinates of a ball point by an equivalence gives a ball point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_zpow_mul_neg
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). For nonzero coordinates z and an integer exponent beta, z^beta z^(beta-) = z^(beta+). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.absVal_map_mul_prod_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). If a ball point pi has |pi(x)| <= |z^beta|, then |pi(x z^(beta-))| <= |z^(beta+)|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_chart_of_finset_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). For a monomial chart C of L, a Gauss tuple a of radius 1 over L and a finite subset s of H(C, a), some monomial chart of a larger field has a ring containing s, the coordinates of C up to reindexing, and empty-tuple Hensel closure equal to H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ring_le_chartHenselSubring_of_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). If the empty-tuple Hensel closure of a chart equals H(C, a), its ring lies in H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.exists_chartHensel_of_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). For a regular local chart whose empty-tuple Hensel closure is H(C, a) and whose coordinates are those of C, every ball point of its ring restricts from a ball point of H(C, a) with the coordinates of C and the same bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsToricRefinement.descend
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). A toric refinement of the larger chart, read through the coordinate reindexing, gives a toric refinement of C over L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ring_refine_le_chartHenselSubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). If the ring of the larger chart lies in H(C, a), the ring of its refinement lies in H(C'', a) for the matching refinement C'' of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_toricRefinement_of_ballBound
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a2: stable toric refinements from ball bounds, Singularity/Charts/Proof/DescentBallBound.lean). For a monomial chart C, a Gauss tuple a of radius 1 and infinite kappa: if finitely many elements h(y) of H(C, a) satisfy |pi(h(y))| <= |z^beta| at every ball point pi of H(C, a) with bound 0, some toric refinement C'' of C has h(y) / z^beta in H(C'', a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsRegularLocalChart.absVal_eq_one_of_isUnitIn
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a2: stable toric refinements from ball bounds, Singularity/Charts/Proof/DescentBallBound.lean). A unit of the ring of a regular local chart has absolute value 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_toricRefinement_isStableAt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a2: stable toric refinements from ball bounds, Singularity/Charts/Proof/DescentBallBound.lean). Under monomial denominators over A and the ball bounds of a finite inverse-closed set H of isometric automorphisms mapping A and a into H(C, a), some toric refinement of C is a chart at which every element of H is stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.map_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3c: norms of moved elements through the descent disc, Singularity/Charts/Proof/DescentNormTransfer.lean). A ball point with bound 0 on k is the identity on k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.productChart_ring_le_chartHenselSubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3c: norms of moved elements through the descent disc, Singularity/Charts/Proof/DescentNormTransfer.lean). If the ring of C1 lies in the ring of C, the ring of the product chart of C1 and a lies in H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hensClosure_le_chartHenselSubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3c: norms of moved elements through the descent disc, Singularity/Charts/Proof/DescentNormTransfer.lean). The Hensel closure of the ring of C lies in H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballChartPt
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3c: norms of moved elements through the descent disc, Singularity/Charts/Proof/DescentNormTransfer.lean). The point of the product chart of C1 and a given by restricting a ball point of H(C, a) with bound 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ballChartPt_apply
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3c: norms of moved elements through the descent disc, Singularity/Charts/Proof/DescentNormTransfer.lean). ballChartPt evaluates as the ball point it comes from. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.IsDiscMove
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3c: norms of moved elements through the descent disc, Singularity/Charts/Proof/DescentNormTransfer.lean). An automorphism h moves the disc at C: it maps the ring of C1, the later variables (u, b) and a into H(C, a), and at every ball point of H(C, a) its values give a point of the disc at s'' / u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.ballDPt_mem_thetaDisc
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3c: norms of moved elements through the descent disc, Singularity/Charts/Proof/DescentNormTransfer.lean). The descent point of a ball point of H(C, a) lies in the disc at s'' / u. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.exists_ballPoint_map_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3c: norms of moved elements through the descent disc, Singularity/Charts/Proof/DescentNormTransfer.lean). If h moves the disc at C, every ball point pi of H(C, a) has a ball point pi'' of the Hensel closure of C with pi(h f) = pi''(f) on the algebra generated by the ring of C1 and (u, b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.absVal_map_monomial_of_discMove
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3c: norms of moved elements through the descent disc, Singularity/Charts/Proof/DescentNormTransfer.lean). If h moves the disc at a regular local chart C, then at every ball point pi of H(C, a) each monomial mu of C in that algebra has |pi(h mu)| = |mu|, and |pi(h m)| <= |mu| when m / mu lies in the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.awaySubring
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). For a subring R of a field and zeta in R, the subring R[1/zeta] of elements x with x zeta^n in R for some n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_awaySubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). Membership in R[1/zeta] unfolds to the existence of n with x zeta^n in R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.le_awaySubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). R lies in R[1/zeta]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.mem_awaySubring_of_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). If x z^n lies in R for coordinates z in R, then x lies in R[1/zeta] for zeta the product of the coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.map_mul_pow_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). For a ring hom pi of R, the values at x zeta^m and x zeta^n are related by pi(x zeta^m) pi(zeta)^n = pi(x zeta^n) pi(zeta)^m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.awayFun
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). The value pi(x zeta^n) / pi(zeta)^n at an element x of R[1/zeta], for a chosen n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.awayFun_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). When pi(zeta) is nonzero, the value of awayFun does not depend on the exponent used. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.awayHom
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). The extension of a ring hom pi of R with pi(zeta) nonzero to a ring hom of R[1/zeta]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.awayHom_of_mem
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). The extension awayHom agrees with pi on R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.absVal_sub_lt_of_mul_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). If |XQ - xq| < |xq| and |Q - q| < |q|, then |X - x| < |x|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.absVal_map_prod_pow_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a1: rings away from a product of coordinates, Singularity/Charts/Proof/DescentAwaySubring.lean). A ball point moves a monomial in its coordinates by less than the absolute value of the monomial. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.chartHenselSubring_nil_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a2: ball points of the Hensel closure along a toric refinement, Singularity/Charts/Proof/DescentRefineBall.lean). H(C, empty tuple) is the Hensel closure of the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.hensClosure_ring_le_refine
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a2: ball points of the Hensel closure along a toric refinement, Singularity/Charts/Proof/DescentRefineBall.lean). The Hensel closure of the ring of C lies in that of the ring of any refinement of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.restrict_refine
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a2: ball points of the Hensel closure along a toric refinement, Singularity/Charts/Proof/DescentRefineBall.lean). A ball point of the Hensel closure of a toric refinement C'' of C, with the coordinates of C'', restricts to a ball point of the Hensel closure of C with the coordinates of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.exists_extend_refine
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N5a2: ball points of the Hensel closure along a toric refinement, Singularity/Charts/Proof/DescentRefineBall.lean). For a toric refinement C'' of a monomial chart C, every ball point of the Hensel closure of C is the restriction of a ball point of the Hensel closure of C'' with the same bound; the proof extends through R[1/zeta] for zeta the product of the coordinates. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
@@ -138320,6 +138492,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): over a perfect field of characteristic p, (A(B))_c = A_(B(c))(B_c) for B integral without constant term, A bounded and |c| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_pow_sub_eq_of_valuation_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (coefficient criteria, Singularity/Flows/Proof/Wound/ArtinSchreierCriteria.lean): over an algebraically closed valued field of characteristic p, if |b_n| r^n tends to 0 and is below 1 for every n ≥ 1, then Z^p - Z = b has a solution with |Z_m| r^m tending to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.not_exists_pow_sub_eq_of_one_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (coefficient criteria, Singularity/Flows/Proof/Wound/ArtinSchreierCriteria.lean): if D = |b_1| r is at least 1 and |b_(p^i)| r^(p^i) < D^(p^i) for every i ≥ 1, then Z^p - Z = b has no solution with |Z_m| r^m tending to 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_pow_sub_reduction_step
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (coefficient criteria, Singularity/Flows/Proof/Wound/ArtinSchreierCriteria.lean): over a perfect field, one round of the reduction, the series g with g_n = F_(pn)^(1/p) has coefficients at most b when those of F at the multiples of p are at most b^p, and F - (g^p - g) has the coefficient g_(pn) at T^(pn). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_pow_sub_reduction
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (coefficient criteria, Singularity/Flows/Proof/Wound/ArtinSchreierCriteria.lean): k rounds of the reduction write a bounded F without constant term, with coefficients at most B^(p^k) at the multiples of p, as g^p - g + G with g and G bounded and |G_(pn)| ≤ B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.exists_pow_sub_reduction_of_isUnitBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (coefficient criteria, Singularity/Flows/Proof/Wound/ArtinSchreierCriteria.lean): for 1 < B and a bounded F without constant term over a perfect field, F = g^p - g + G with g and G bounded without constant term and |G_(pn)| ≤ B. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.tendsto_valuation_coeff_of_le_max
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): a series whose coefficients are at most those of two series converging on the disc of radius r converges on that disc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.tendsto_valuation_coeff_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): a constant multiple of a series converging on the disc of radius r converges on it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.IsUnitBounded.tendsto_valuation_coeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): a bounded series converges on every disc of radius r < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasValuedSum.valuation_eq_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): a sum with one term strictly larger than all the others has the absolute value of that term. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.recentre_pow_of_isUnitBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): recentring at a point of the open unit disc commutes with powers of bounded series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.pow_sub_C_mul_C_mul_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): (π Y)^p - π^(p-1) (π Y) = π^p (Y^p - Y). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.artinSchreierSplitsAt_iff_of_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): let H = π^p (g^p - g + G) with g and G bounded, π ≠ 0, |c| < 1 and r < 1. Then y^p - π^(p-1) y = H(c + T) splits on the disc of radius r if and only if Z^p - Z = G(c + T) does. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_coeff_recentre_mul_pow_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): if |G_n| |c|^n ≤ M for all n, then |b_n| |c|^n ≤ M for the coefficients of b = G(c + T). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.valuation_coeff_one_recentre_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): if the exponent m, prime to p, strictly dominates |G_n| |c|^n, then |b_1| |c| = |G_m| |c|^m for b = G(c + T). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.splittingRadii_eq_Ioo_of_dominant
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (splitting radii, Singularity/Flows/Proof/Wound/ArtinSchreierRadii.lean): let H = π^p (g^p - g + G) with g and G bounded and |G_(pn)| ≤ B for all n, where B ≥ 1. Let 0 < |c| < 1 and let the exponent m strictly dominate |G_n| |c|^n, with M = |G_m| |c|^m > B. Then the splitting radii at c are the r with 0 < r < |c| / M. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.LinkFrame.FrameSystem.mem_levelFibre_of_link_mem
       kind: theorem
       status: proved
