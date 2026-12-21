@@ -137140,6 +137140,38 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-Gd'': moving and composing stable torus flows, Singularity/Charts/Proof/StableRetarget.lean). A torus move over L0 along T maps L0(T)(a) onto itself when every 1 + a_l is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.comp_coord
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). Reindexing the monomial coordinates of a ball point by an equivalence gives a ball point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.prod_zpow_mul_neg
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). For nonzero coordinates z and an integer exponent beta, z^beta z^(beta-) = z^(beta+). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.absVal_map_mul_prod_le
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). If a ball point pi has |pi(x)| <= |z^beta|, then |pi(x z^(beta-))| <= |z^(beta+)|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsMonomialChart.exists_chart_of_finset_chartHensel
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). For a monomial chart C of L, a Gauss tuple a of radius 1 over L and a finite subset s of H(C, a), some monomial chart of a larger field has a ring containing s, the coordinates of C up to reindexing, and empty-tuple Hensel closure equal to H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ring_le_chartHenselSubring_of_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). If the empty-tuple Hensel closure of a chart equals H(C, a), its ring lies in H(C, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsBallPoint.exists_chartHensel_of_eq
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). For a regular local chart whose empty-tuple Hensel closure is H(C, a) and whose coordinates are those of C, every ball point of its ring restricts from a ball point of H(C, a) with the coordinates of C and the same bound. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.IsToricRefinement.descend
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). A toric refinement of the larger chart, read through the coordinate reindexing, gives a toric refinement of C over L. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ring_refine_le_chartHenselSubring
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N3a1: a chart for a finite part of H(C, a), Singularity/Charts/Proof/DescentChartLift.lean). If the ring of the larger chart lies in H(C, a), the ring of its refinement lies in H(C'', a) for the matching refinement C'' of C. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Words.MoveSystem.evalShape_zero_of_isGoodShapeAt
       kind: theorem
       status: proved
