@@ -132488,6 +132488,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the transcendental case C(a), continuous functions of the radius that agree at every |b - c| agree at the distance from b to C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.gaussNorm_taylor_map_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the transcendental case C(a), if |α - c| = |b - c| for every c in the algebraically closed C, then for 0 < r up to the distance from b to C the Gauss norm of radius r of P(X + α) is |P(b)|, for every polynomial P over C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_radiusPath
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the transcendental case C(a), for fixed base denominators of the tensors of C(a) and N'', every point of the spectrum has a continuous path of functions, starting at the point, in the spectrum for radii up to the distance from the generator to C, and with a value at each radius |b - c| that does not depend on the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.transcendentalConnected_of_valuedAmalgamation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the transcendental case C(a), under amalgamation of valued fields, TranscendentalConnected holds: the radius paths of all points end at one function, so the spectrum is connected. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.simpleExtensionConnected_of_valuedAmalgamation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the transcendental case C(a), under amalgamation of valued fields, SimpleExtensionConnected p holds, from simpleExtensionConnected_of_transcendentalConnected. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.Rescaled.scaled
       kind: definition
       status: proved
