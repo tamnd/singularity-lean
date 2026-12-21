@@ -24,6 +24,7 @@ import Singularity.Flows.Proof.Wound.CurveSubst
 import Singularity.Flows.Proof.Wound.Defs
 import Singularity.Flows.Proof.Wound.DichotomySplit
 import Singularity.Flows.Proof.Wound.EndSplit
+import Singularity.Flows.Proof.Wound.Etale
 import Singularity.Flows.Proof.Wound.EtaleDefs
 import Singularity.Flows.Proof.Wound.FibreSplit
 import Singularity.Flows.Proof.Wound.FiniteOrbits

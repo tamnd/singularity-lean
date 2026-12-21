@@ -138344,3 +138344,39 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, universal Artin-Schreier solution (recentring bounded series, Singularity/Flows/Proof/Wound/RecentreBounded.lean): over a perfect field of characteristic p, (A(B))_c = A_(B(c))(B_c) for B integral without constant term, A bounded and |c| < 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.tensorLift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET1 (the tensor norm from a separable locus, Singularity/Flows/Proof/Wound/Etale/TensorLift.lean): the ring map from N tensor N over C to a field given by two maps that agree on C. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.tensorLift_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET1 (the tensor norm from a separable locus, Singularity/Flows/Proof/Wound/Etale/TensorLift.lean): the tensor lift sends a tensor b to the product of the two images. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.ringHom_ext_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET1 (the tensor norm from a separable locus, Singularity/Flows/Proof/Wound/Etale/TensorLift.lean): ring maps out of N tensor N over C that agree on pure tensors are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.tmul_one_eq_one_tmul_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET1 (the tensor norm from a separable locus, Singularity/Flows/Proof/Wound/Etale/TensorLift.lean): for c in C, c tensor 1 equals 1 tensor c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.tensorLift_tmul_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET1 (the tensor norm from a separable locus, Singularity/Flows/Proof/Wound/Etale/TensorLift.lean): the tensor lift sends a tensor 1 minus 1 tensor a to the difference of the two images of a. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.tensorLift_mem_tensorSpectrum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET1 (the tensor norm from a separable locus, Singularity/Flows/Proof/Wound/Etale/TensorLift.lean): a tensor lift of two value preserving maps gives a point of the tensor spectrum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.tensorLift_id
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET1 (the tensor norm from a separable locus, Singularity/Flows/Proof/Wound/Etale/TensorLift.lean): the multiplication map is the tensor lift of the identity with itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.diag_mem_tensorSpectrum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET1 (the tensor norm from a separable locus, Singularity/Flows/Proof/Wound/Etale/TensorLift.lean): the diagonal point is a point of the tensor spectrum. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.exists_tensorLift_of_mem_tensorSpectrum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET1 (the tensor norm from a separable locus, Singularity/Flows/Proof/Wound/Etale/TensorLift.lean): every point of the tensor spectrum is the value of a tensor lift of two value preserving maps into an algebraically closed sequentially complete field. The axioms are propext, Classical.choice and Quot.sound.'
