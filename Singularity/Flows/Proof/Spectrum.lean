@@ -14,6 +14,7 @@ import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.PointField
 import Singularity.Flows.Proof.Spectrum.ProjectiveNorm
+import Singularity.Flows.Proof.Spectrum.ProjectiveNormMul
 import Singularity.Flows.Proof.Spectrum.RootApproximation
 import Singularity.Flows.Proof.Spectrum.Tower
 import Singularity.Flows.Proof.Spectrum.Transitivity
@@ -47,7 +48,9 @@ An immediate spherically complete extension of an algebraically closed field, wi
 that takes every value, is algebraically closed (`Spectrum/ImmediateClosed.lean`).
 The projective norm on a tensor product of valued fields over a spherically complete field is
 ultrametric, submultiplicative and definite, with value `wE x * wN n` on a pure tensor
-(`Spectrum/ProjectiveNorm.lean`).
+(`Spectrum/ProjectiveNorm.lean`). Over an algebraically closed base it is multiplicative, so the
+tensor product is a domain and the projective norm extends to a valued field
+(`Spectrum/ProjectiveNormMul.lean`).
 
 ## Source
 
