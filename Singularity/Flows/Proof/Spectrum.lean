@@ -7,6 +7,7 @@ import Singularity.Flows.Proof.Spectrum.Bijective
 import Singularity.Flows.Proof.Spectrum.Closure
 import Singularity.Flows.Proof.Spectrum.Connected
 import Singularity.Flows.Proof.Spectrum.Dense
+import Singularity.Flows.Proof.Spectrum.Evaluation
 import Singularity.Flows.Proof.Spectrum.FiniteAdjoin
 import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.ImmediateClosed
@@ -26,8 +27,10 @@ import Singularity.Flows.Proof.Spectrum.TypeFour
 The tensor spectrum of two valued fields over a common subfield, for input (f) of step ET of item
 F33 of the plan for the proof of Statement F (issue #1434): the spectrum, its points as
 valuations and its compactness (`Spectrum/Basic.lean`), the case of a field equal to the base
-(`Spectrum/Bijective.lean`), two connectedness criteria for compact sets, for directed
-intersections and through fibres (`Spectrum/Connected.lean`), the valued field of a point
+(`Spectrum/Bijective.lean`), the values of points on sums of pure tensors and a comparison of
+multiplicative functions over an integral ring map (`Spectrum/Evaluation.lean`), two
+connectedness criteria for compact sets, for directed intersections and through fibres
+(`Spectrum/Connected.lean`), the valued field of a point
 (`Spectrum/PointField.lean`), the spectrum along an isometric map of the left factor, with
 connectedness passing down it under amalgamation of valued fields (`Spectrum/LeftMap.lean`),
 connectedness from finitely generated subfields (`Spectrum/FiniteAdjoin.lean`) and up a purely
