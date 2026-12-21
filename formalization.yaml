@@ -137704,3 +137704,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the quotient by a distinguished series, Singularity/Flows/Proof/Tate/FibreBasis.lean): the i-th vector of quotientBasis is the class of X^i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.isUnit_algebraMap_sub_tateX
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the spectrum of the variable in a quotient of the Tate algebra, Singularity/Flows/Proof/Tate/FibreSpectrum.lean): for mu with norm greater than 1, mu - X is a unit of the Tate algebra in one variable, with inverse the restricted series with coefficient mu^-(n+1) at X^n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.exists_eq_eval_add_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the spectrum of the variable in a quotient of the Tate algebra, Singularity/Flows/Proof/Tate/FibreSpectrum.lean): factor theorem: for mu with norm at most 1, every element c of the Tate algebra in one variable is c(mu) + (X - mu) K with K in the Tate algebra. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_le_one_and_eval_eq_zero_of_mem_spectrum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the spectrum of the variable in a quotient of the Tate algebra, Singularity/Flows/Proof/Tate/FibreSpectrum.lean): every mu in the spectrum of the class of X in the quotient of the Tate algebra in one variable by h has norm at most 1 and is a zero of h. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.norm_le_one_and_eval_eq_of_mem_spectrum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the spectrum of the variable in a quotient of the Tate algebra, Singularity/Flows/Proof/Tate/FibreSpectrum.lean): every mu in the spectrum of the class of X in the quotient of the Tate algebra in one variable by H - y has norm at most 1, and H takes the value y at mu. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Tate.eval_compAlgHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the spectrum of the variable in a quotient of the Tate algebra, Singularity/Flows/Proof/Tate/FibreSpectrum.lean): for x in the closed unit polydisc and an admissible restricted family tau of radius 1, the value at x of the composition of f with tau is the value of f at the point tau(x). The axioms are propext, Classical.choice and Quot.sound.'

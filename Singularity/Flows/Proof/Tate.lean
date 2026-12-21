@@ -13,6 +13,7 @@ import Singularity.Flows.Proof.Tate.PolyDivision
 import Singularity.Flows.Proof.Tate.DistinguishedStep
 import Singularity.Flows.Proof.Tate.DistinguishedDivision
 import Singularity.Flows.Proof.Tate.FibreBasis
+import Singularity.Flows.Proof.Tate.FibreSpectrum
 
 /-!
 # Restricted series in the proof of Statement F
@@ -44,6 +45,8 @@ Division by a distinguished series `H` of degree `D`: every restricted series is
 (`Tate/DistinguishedDivision.lean`).
 The quotient of the Tate algebra in one variable by a distinguished series of degree `D` has the
 basis `1, X, ..., X^(D-1)` (`Tate/FibreBasis.lean`).
+Every point of the spectrum of the class of `X` in a quotient `E⟨X⟩ / (h)` is a zero of `h` in the
+closed unit disc (`Tate/FibreSpectrum.lean`).
 
 ## Source
 
