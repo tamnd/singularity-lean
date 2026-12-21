@@ -138764,3 +138764,47 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (universal Artin-Schreier solution, Singularity/Flows/Proof/Wound/ArtinSchreierUniversal.lean). Proof of ArtinSchreierUniversal: over a large valued field, for H integral without constant term and 0 < |pi| < 1, if only finitely many sets of splitting radii occur on the open unit disc, some (e, y) without constant terms is an Artin-Schreier leaf at every point of that disc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.FrameSetting
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: a frame setting of K over k holds the data of a curve setting without the lift and the scale, the tensor norm condition for the Frobenius images of the image of K and of N, an orthonormal flag of the ring of the frame over K prime given by a lower triangular matrix with nonzero diagonal in P0, the reduction ideal of the flag, and the Taylor data of a generic frame setting with an induced pair for every isometry fixing the image of K.'
+    - name: Singularity.Arc.FrameSetting.mem_A_of_mem_K'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: K prime lies in the ring of a frame setting. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.FrameSetting.flagVec_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the flag vectors of a frame setting lie in its ring. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.FrameSetting.valuation_flagVec_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the flag vectors of a frame setting have absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.FrameSetting.evalVec
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the value at the flag vectors of a polynomial with coefficients in the valuation ring of K prime.'
+    - name: Singularity.Arc.FrameSetting.mem_I_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the reduction ideal of a frame setting is the set of reductions to the residue field of K prime of the polynomials with coefficients in the valuation ring of K prime whose value at the flag vectors has absolute value less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.FrameSetting.toCurveSetting
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: a frame setting with a lift of an action of the additive group and a nonzero scale in P0 gives a curve setting on the ring of the frame, with the flag vectors as generators.'
+    - name: Singularity.Arc.FrameSetting.toGenericFrameSetting
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the Taylor data of a frame setting give a generic frame setting of each of its curve settings.'
+    - name: Singularity.Arc.FrameSetting.ActsSatisfying
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: every isometry of the large field fixing the image of K has an induced pair with a given property.'
+    - name: Singularity.Arc.FrameSetting.MapsUnitBallIntoBoundedSpan
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: an isometry acting through an induced pair maps the unit ball of a subring of the ring of the frame into the span of the Taylor series of the unit ball over series with integral coefficients in the base series, modulo series of sup norm less than 1.'
+    - name: Singularity.Arc.FrameSetting.ResiduePointsCountable
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the values at the flag vectors of the points of the curve that are bounded, close to the inclusion on K prime and close to the inclusion on the image of K are, up to less than 1, taken from a countable set.'
