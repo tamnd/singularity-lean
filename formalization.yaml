@@ -138692,6 +138692,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (a radius bound for series that factor through a series in one variable, Singularity/Flows/Proof/Tate/ArcBound.lean): over a complete ultrametric field of characteristic p that is large over a subfield, let G be a bounded series in one variable without constant term with a coefficient of norm above |λ|, and A_l, O_l series with coefficients of norm at most 1, where A_l has no constant term, takes equal values where G does on the open unit disc, and equals O_l(G / λ) where |G| < |λ|. Under fibre descent there are r > 1 and ρ < 1 with |o_{l,e}| r^e ≤ ρ for every coefficient o_{l,e} of X^e, e > 0, of every O_l. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_overconvergent_of_line
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (overconvergence of a line flow from a moving arc, Singularity/Flows/Proof/Wound/ArcBound.lean): for flat level data at level j + 1 with a line flow of speed lambda, a big isometric extension E and integral series a over E without constant terms that fix every base coordinate but the last, if a coefficient of beta_j(a) - eta(t_j) exceeds |lambda| and fibre descent holds over large complete fields, then there are r > 1 and rho < 1 with |psi_e(u_l)| r^e at most rho for every l and every e > 0. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.exists_leafEverywhere_family
       kind: theorem
       status: proved
