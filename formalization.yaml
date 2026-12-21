@@ -139140,3 +139140,7 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the values at the flag vectors of the points of the curve that are bounded, close to the inclusion on K prime and close to the inclusion on the image of K are, up to less than 1, taken from a countable set.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_isEtaleCoordModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4 (G11, the datum at the pushed point; Singularity/Charts/Proof/EtaleCoordModel.lean): a regular local chart C of L, with its coordinates ξ listed by a bijection from Fin d, gives an étale coordinate model of L on ξ: an element θ of the ring of C and a monic P over k[T_1, ..., T_d] with L = k(ξ, θ), every element of L separable over k(ξ), |ξ_i| ≤ 1, |θ| ≤ 1, P(ξ, θ) = 0 and |∂_Y P(ξ, θ)| = 1; moreover ∂_Y P(ξ, θ) lies in the ring of C and is a unit there. The axioms are propext, Classical.choice and Quot.sound.'
