@@ -12245,6 +12245,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The clauses of a chart tower that name the second chart hold at every monomial chart that dominates it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.existsChartTower_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The chart tower over a monomial chart with its eventual clauses follows from the chart tower with a lift of the extra letters to its second chart. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.update
       kind: theorem
       status: proved
