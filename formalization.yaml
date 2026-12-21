@@ -138004,3 +138004,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, leaf discs (lifting a splitting radius along a tower step, Singularity/Flows/Proof/Wound/RadiusLift.lean): for a leaf (u, A) of the first i steps of an admissible tower whose i-th step is Artin-Schreier in the coordinate a with parameter π, if an isometric automorphism g and automorphisms τ₀, τᵢ, τₛ of the closed unit polydisc conjugate the steps, fix β up to g and send g(u(c₀)) to u(c), every splitting radius of u_a at c is a splitting radius of u_a at c₀. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.compFamily_eq_X_of_valueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (symmetric splitting radii, Singularity/Flows/Proof/Wound/RadiusSymm.lean): a composite family of integral maps of the open unit polydisc that acts as the identity on every point is the identity family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.comp_eq_comp_of_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (symmetric splitting radii, Singularity/Flows/Proof/Wound/RadiusSymm.lean): a conjugation of an integral family by automorphisms of the closed unit polydisc and an isometric automorphism g inverts to a conjugation by the inverse automorphisms and g inverse. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.comp_eq_map_of_inverse
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (symmetric splitting radii, Singularity/Flows/Proof/Wound/RadiusSymm.lean): if an automorphism of the closed unit polydisc fixes a bounded series up to g, its inverse fixes the series up to g inverse. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.splittingRadii_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, leaf discs (symmetric splitting radii, Singularity/Flows/Proof/Wound/RadiusSymm.lean): the splitting radii of a leaf at two points related by a conjugation of the tower are equal. The axioms are propext, Classical.choice and Quot.sound.'
