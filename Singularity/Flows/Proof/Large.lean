@@ -19,6 +19,7 @@ import Singularity.Flows.Proof.Large.Norm
 import Singularity.Flows.Proof.Large.PowerSpan
 import Singularity.Flows.Proof.Large.PowerSpanFamily
 import Singularity.Flows.Proof.Large.SolutionLattice
+import Singularity.Flows.Proof.Large.StabCharpoly
 import Singularity.Flows.Proof.Large.StabRees
 import Singularity.Flows.Proof.Large.StabReesFinite
 import Singularity.Flows.Proof.Large.StabResidueBound
@@ -42,6 +43,9 @@ coefficients `χ_k` of total degree at most `(n - k) m`, which is the shape of t
 Gauss points, spherical completeness, values with all `p ^ n`-th roots and separability over a subfield move
 along an isometric embedding into a sequentially complete algebraically closed field, where the closure of a
 subfield with a nontrivial valuation is henselian (`Large/StabTransport.lean`).
+Over a subfield of an algebraically closed valued field over which conjugates have the same value, the
+characteristic polynomial of an element of absolute value at most `1` of a finite extension has coefficients of
+absolute value at most `1` (`Large/StabCharpoly.lean`).
 
 ## Source
 

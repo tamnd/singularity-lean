@@ -2356,6 +2356,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, the transport step of the dense orthonormal family. If the valuation of Omega is sequentially complete and not trivial on a subfield L, then conjugates over the closure of L have the same value. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.valuation_esymm_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the integrality step of the dense orthonormal family. The elementary symmetric functions of elements of absolute value at most 1 have absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.valuation_coeff_le_one_of_forall_mem_roots
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. By Vieta, a monic polynomial over an algebraically closed valued field whose roots have absolute value at most 1 has coefficients of absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.isRoot_map_of_isRoot_charpoly_leftMulMatrix
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. A root in an extension field of the characteristic polynomial of the matrix of multiplication by y in a basis is a root of every polynomial vanishing at y. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.valuation_minpoly_coeff_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. Over a subfield H of an algebraically closed valued field over which conjugates have the same value, the minimal polynomial of an integral element of absolute value at most 1 has coefficients of absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.valuation_charpoly_coeff_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the integrality step of the dense orthonormal family. For a finite extension S of such a subfield H and y in S of absolute value at most 1, every coefficient of the characteristic polynomial of the matrix of multiplication by y in a basis of S over H has absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
