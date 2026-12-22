@@ -139980,6 +139980,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. The split substitution sends a fibre variable to its q-th power.'
+    - name: Singularity.Model.unitNorm_subst_kernelSplitSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the norm of the split substitution. The split substitution keeps the sup norm of bounded series when c is integral with constant terms 0 and its substitution keeps the sup norm.'
+    - name: Singularity.Model.subst_kernelSplitSubst_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the norm of the split substitution. Under the same hypotheses the split substitution is injective on bounded series.'
+    - name: Singularity.Model.IsKernelChart.unitNorm_subst_kernelSplitSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the norm of the split substitution. The split substitution of a kernel chart keeps the sup norm of bounded series.'
+    - name: Singularity.Model.IsKernelChart.subst_kernelSplitSubst_injective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the norm of the split substitution. The split substitution of a kernel chart is injective on bounded series.'
     - name: Singularity.Arc.FrameSetting
       kind: structure
       status: proved
