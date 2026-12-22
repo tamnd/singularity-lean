@@ -139540,3 +139540,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. A series whose slices are bounded by M is bounded, with sup norm at most M.'
+    - name: Singularity.Model.pow_expChar_pow_eq_expand
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the q-basis of the series. The p^N-th power of a series is the expansion by p^N of the series of the p^N-th powers of its coefficients.'
+    - name: Singularity.Model.qBasisMon
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the q-basis of the series. The monomial b^r, the product of the powers b_m^(r_m).'
+    - name: Singularity.Model.qBasisCoeff
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the q-basis of the series. The coefficient h_r of a series along b^r: the residue slice of f(G) along r, with its coefficients sent to their p^N-th roots, and then b substituted.'
+    - name: Singularity.Model.subst_subst_eq_self_of_comp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the q-basis of the series. Substituting G and then b is the identity when substituting b into each G_m gives X_m.'
+    - name: Singularity.Model.subst_residueTerm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the q-basis of the series. Substituting b into the monomial X^r gives b^r.'
+    - name: Singularity.Model.eq_sum_qBasisMon_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the q-basis of the series. Every series f is the sum over r of b^r times the p^N-th power of h_r.'
+    - name: Singularity.Model.eq_qBasisCoeff_of_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the q-basis of the series. The coefficients of such a sum are unique: they are the h_r.'

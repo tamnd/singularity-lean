@@ -38,6 +38,7 @@ import Singularity.Flows.Proof.Wound.FlowPoint
 import Singularity.Flows.Proof.Wound.FrobeniusBound
 import Singularity.Flows.Proof.Wound.GenericPoint
 import Singularity.Flows.Proof.Wound.GenericTransporter
+import Singularity.Flows.Proof.Wound.KernelQBasis
 import Singularity.Flows.Proof.Wound.LimitFrame
 import Singularity.Flows.Proof.Wound.OrbitResidue
 import Singularity.Flows.Proof.Wound.OrbitLift
