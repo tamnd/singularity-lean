@@ -19,6 +19,7 @@ import Singularity.Flows.Proof.Large.Norm
 import Singularity.Flows.Proof.Large.PowerSpan
 import Singularity.Flows.Proof.Large.PowerSpanFamily
 import Singularity.Flows.Proof.Large.SolutionLattice
+import Singularity.Flows.Proof.Large.StabBoxPow
 import Singularity.Flows.Proof.Large.StabRees
 import Singularity.Flows.Proof.Large.StabReesFinite
 import Singularity.Flows.Proof.Large.StabResidueBound
