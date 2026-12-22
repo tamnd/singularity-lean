@@ -1609,6 +1609,7 @@ import Singularity.Algebra.Dimension
 import Singularity.Frames.CubeCriterionB
 import Singularity.Algebra.HomResidueIndep
 import Singularity.Algebra.HomResidueIndepMap
+import Singularity.Algebra.HomResidueIndepEliminate
 import Singularity.Frames.PBasisAdjoin
 import Singularity.Frames.CubeCriterionBRadius
 import Singularity.Frames.CubeCriterionBCube

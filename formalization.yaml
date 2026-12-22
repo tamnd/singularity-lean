@@ -129828,6 +129828,62 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): persistence, residue independence survives a local homomorphism of local rings followed by a renaming of the variables along an embedding. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.laurentProd
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): the Laurent product of row j of an integer matrix K for the families F and G, the product over i of F_i^(K_ji positive part) G_i^(K_ji negative part). The denominator of the Laurent monomial is the same product with F and G exchanged. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.laurentWeight
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): the sum of the absolute values of the entries of an integer matrix K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.laurentExp
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): the exponent map of the Laurent family, sending alpha to the exponent whose entry i is the sum over j of (K_ji positive part) alpha_j + (K_ji negative part) (D - alpha_j). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.laurentExp_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): the entries of the Laurent exponent map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.laurentExp_cast
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): over the integers and for alpha at most D, the Laurent exponent map is alpha K plus a constant. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.laurentExp_add_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): for alpha at most D, entry i of the Laurent exponent plus its complementary exponent is D times the sum of the absolute values of column i of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.mul_colWeight_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): D times the weight of a column of K is at most D times the weight of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.laurentExp_injOn
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): if the map beta to the sum of beta_j K_j is injective on vectors of natural numbers, the Laurent exponent map is injective on the exponents of degree at most D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.laurentPoly
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): the polynomial Q whose coefficient at the image of alpha under the Laurent exponent map is the coefficient of q at alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.coeff_laurentPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): for q of degree at most D and alpha at most D, the coefficient of Q at the image of alpha is the coefficient of q at alpha. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.support_laurentPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): for q of degree at most D, the support of Q is the image of the support of q under the Laurent exponent map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.degreeOf_laurentPoly_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): for q of degree at most D in each variable, Q has degree at most D times the weight of K in each variable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.residueForm_laurentPoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): for q of degree at most D in each variable, the form of Q of degree D w for the family F_i / G_i (w the weight of K) is the fixed factor, the product of G_i^(D w - D w_i), times the form of q of degree D for the Laurent family. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.HomResidueIndep.laurent
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W3a (elimination for the codimension drop): if F_i / G_i are residue independent over a local ring and K is an integer matrix with the map beta to the sum of beta_j K_j injective on vectors of natural numbers, then the Laurent monomials, the products over i of (F_i / G_i)^(K_ji), are residue independent. The old form of Q is a multiple of the new form of q, so a unit coefficient of the old image over the residue field forces a nonzero new image; no domain hypothesis is used. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.exists_mem_span_singleton_eq_of_span_eq
       kind: theorem
       status: proved
