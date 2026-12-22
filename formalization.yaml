@@ -129316,6 +129316,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D2: approximation by the power span: for a simple root theta with orthonormal powers below r, every f(theta), f over E, is arbitrarily close to rho(theta) with rho over E of degree less than r. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_eval_eq_of_mem_sup_closure_insert
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D3 (dense orthonormal family from a simple root): adjoining to E = K'' sup closure S a root theta of a monic polynomial over E gives only the values f(theta) of polynomials f over E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.IsDenseGaussBasis
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D3 (dense orthonormal family from a simple root): a finite family beta of integral points of K1 is orthonormal over the values G(s) of polynomials over K'', and every point of K1 is a limit of combinations of beta with such coefficients divided by unit values h(s), h integral. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_isDenseGaussBasis
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step D3 (dense orthonormal family from a simple root): for a Gauss point s over K'' with |s_i| at most 1 and a simple root theta of an integral monic polynomial over K''(s), every field between K''(s, theta) and its closure has a dense orthonormal family, the powers of theta below the least degree with a small integral monic value. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Arc.CurveSetting.gaussTaylorK'_res
       kind: theorem
       status: proved

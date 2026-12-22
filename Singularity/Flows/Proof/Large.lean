@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Singularity.Flows.Proof.Large.Close
 import Singularity.Flows.Proof.Large.Defs
+import Singularity.Flows.Proof.Large.DenseFamily
 import Singularity.Flows.Proof.Large.Embedding
 import Singularity.Flows.Proof.Large.Extension
 import Singularity.Flows.Proof.Large.Gauss
