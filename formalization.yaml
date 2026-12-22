@@ -138456,6 +138456,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (R1 block B3.5b, flow clauses on points, Singularity/Charts/Letter/Equivariant/FlowClauses.lean). If the class of the action is a flow at the residues conjugated by the legal moves along characters, then for every large D there is a bounded coefficient family over K(a), normalized at the top degree D, on whose small zero locus the action conjugates the moves of FF t. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Letter.existsEquivariantFlowLetter_of
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (R1 block B3.5b, assembly of the equivariant flow letter, Singularity/Charts/Letter/Equivariant/Assembly.lean). The specialization of a shape word at a semi-invariant and the Henselian generation of the Gauss family of every isometric family give the equivariant flow letter. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
