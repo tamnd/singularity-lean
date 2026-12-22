@@ -782,6 +782,7 @@ import Singularity.Frames.GaussReduction
 import Singularity.Frames.GaussReductionCodim
 import Singularity.Frames.GaussReductionCodimFlat
 import Singularity.Frames.CubeConclusionBoxes
+import Singularity.Frames.StrictTransformPow
 
 /-!
 # The main line
