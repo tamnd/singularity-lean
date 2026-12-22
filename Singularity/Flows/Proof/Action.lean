@@ -9,6 +9,7 @@ import Singularity.Flows.Proof.Action.ArcFlow
 import Singularity.Flows.Proof.Action.ArcGroupLaw
 import Singularity.Flows.Proof.Action.AxSenTate
 import Singularity.Flows.Proof.Action.AxSenTateLarge
+import Singularity.Flows.Proof.Action.BranchMap
 import Singularity.Flows.Proof.Action.BranchPoint
 import Singularity.Flows.Proof.Action.CanonicalLift
 import Singularity.Flows.Proof.Action.Closeness
@@ -87,6 +88,10 @@ the point `a = δ/π` of the gap shift, whose coordinates are separable over `E'
 The lift `τ : E'(a) → P` of the inverse of `ρ_z` keeps absolute values, and the branch point
 `γ = τ(a)` lies in the closed unit polydisc and is a common zero of the rescaled gap series; both
 are in `Action/BranchPoint.lean`.
+
+The field `E'(a)` is closed and contains the image of the good point `y`, and `τ ∘ y` is the
+branch map `σ_{π,γ}`, which depends only on `π` and the branch point `γ`; both are in
+`Action/BranchMap.lean`.
 
 ## Source
 

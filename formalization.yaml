@@ -140032,3 +140032,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: the branch point lies in the closed unit polydisc and is a common zero of the rescaled gap series G_m(π X). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.IsBranchMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 7: a ring map f from the closure A of K''[η(K)] to P is a branch map for π and γ if it does not increase absolute values, is the inclusion on η(K), and sends g in K'' to the value of tay''(g) at πγ.'
+    - name: Singularity.Model.LevelData.eq_of_isBranchMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 7: there is at most one branch map for π and γ, since a ring map on A that does not increase absolute values is fixed by its values on K'' and η(K). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.branchMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 7: the branch map σ_{π,γ}, chosen among the branch maps for π and γ, and the inclusion of A if there is none.'
+    - name: Singularity.Model.LevelData.branchMap_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 7: a branch map for π and γ is the branch map σ_{π,γ}. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.isValuedClosed_branchField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 7: the field L = E''(a) of the point a = δ/π is closed, being finite over the closed field E''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.mem_branchField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 7: a good point y maps A into the field L = E''(a). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.branchLift_eq_branchMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 7: the lift τ followed by the good point y is the branch map σ_{π,γ} of π and the branch point γ = τ(a), so it depends only on π and γ. The axioms are propext, Classical.choice and Quot.sound.'
