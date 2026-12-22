@@ -112923,6 +112923,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Route change for Statement P (node SG0V10110G), item PC.4s.3b part 1, invariant ideals and the coefficients of the torus expansion: an ideal sheaf of a link frame is invariant if and only if the image in K of its sections on every torus stable affine open set is closed under the coefficients of every axis of the torus expansion. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.coeff_axis_mem_iSup_weight
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item (b) of the graded chain hT1, torus fixed at unit radius gives graded values (Singularity/Frames/TorusGradedAxis.lean): the graded part, the sum of the weight subgroups K_l, is closed under the coefficients of every axis theta_i of a torus expansion. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.absVal_sum_eq_sup_of_coeff_axis_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item (b) of the graded chain hT1, torus fixed at unit radius gives graded values (Singularity/Frames/TorusGradedAxis.lean): let R be an additive subgroup of K closed under the coefficients of the axes theta_i of a torus expansion, and let |sigma(coeff_n theta_i(x))| <= |sigma(x)| for every axis, every n and every graded x in R. Then for f_l in K_l with sum in R, |sigma(sum f_l)| is the largest |sigma(f_l)|, by the top binomial coefficient of mem_of_sum_mem applied to the ball of radius |sigma(sum f_l)| in the graded part of R. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.forall_absVal_sum_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item (b) of the graded chain hT1, torus fixed at unit radius gives graded values (Singularity/Frames/TorusGradedAxis.lean): the case R = K: if |sigma(coeff_n theta_i(x))| <= |sigma(x)| for every axis, every n and every graded x, then |sigma| is graded for the torus, the body of LinkFrame.IsTorusGraded. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.IsTorusExpansion.constantCoeff_axis
       kind: theorem
       status: proved

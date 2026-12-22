@@ -55,6 +55,7 @@ import Singularity.Frames.FrameGluingStep
 import Singularity.Frames.FlowDivisibility
 import Singularity.Frames.FlowSaturation
 import Singularity.Frames.TorusCoefficients
+import Singularity.Frames.TorusGradedAxis
 import Singularity.Frames.TorusLift
 import Singularity.Frames.TorusInvariance
 import Singularity.Frames.StableDescent
