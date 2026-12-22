@@ -62,6 +62,7 @@ import Singularity.Charts.Tower.LevelData
 import Singularity.Charts.Tower.LevelTop
 import Singularity.Charts.Tower.LevelInv
 import Singularity.Charts.Tower.LevelStep
+import Singularity.Charts.Tower.LevelDataOf
 import Singularity.Charts.Tower.LevelTwistWord
 import Singularity.Charts.Tower.TowerOverChartOf
 
@@ -128,6 +129,7 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.LevelTop`: the level moves at any level that holds the point, and on the top chart the moves of a restricted point as the lifts of the last step.
 * `Singularity.Charts.Tower.LevelInv`: on level 2, the moves in the two directions of Θ and of a flow are inverse to each other.
 * `Singularity.Charts.Tower.LevelStep`: the inverse of an isometric family, both flows far enough up, the zero and not-null clauses of the tower, and one step of the level data, with one `ν` for all the letters.
+* `Singularity.Charts.Tower.LevelDataOf`: one step of the level data as a record, seven charts followed by a chain of steps, the level data of a sequence of steps, and a chain of steps over a monomial chart.
 * `Singularity.Charts.Tower.LevelTwistWord`: the chosen extensions of the flow point and of the moved point as the flow stage and the Θ stage, the pushed twist relation and the `psi_def` field at `D 7`, and four consecutive level steps as a twist word.
 * `Singularity.Charts.Tower.TowerOverChartOf`: the tower over a chart, from the chart tower over a chart with its eventual clauses.
 -/

@@ -12501,6 +12501,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). One step of the level data. Over a monomial chart, given lift thresholds below 1 at every monomial chart, pushed-action data, extra letters, a finite set of non-zero elements, x < 1 and a property of an element and a chart that holds far enough up whenever x < |nu| < 1, there are one nu of K with x < |nu| < 1 and one dominating monomial chart with the property at nu, with nu and the elements as adapted monomials, lifts along nu of both directions of Theta and of every extra letter, the flow clauses and the twist coefficient clauses. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.StepData
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). One step of the level data from a chart C to a monomial chart C2 that dominates it: an element nu of the ring of C2 with |nu| < 1, lifts along nu of the pushed action, of its inverse and of the extra letters, and flows of the isometric families that map the ring of C into H(C2, a) and each coordinate of C to a unit multiple. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.spliceChart
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The charts D 0, ..., D 6 followed by the charts Y 0, Y 1, ...: the chart at m + 7 is Y m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.spliceSteps
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The steps along the spliced charts, from steps D m to D (m + 1) for m < 6, a step from D 6 to Y 0 and steps Y m to Y (m + 1) for every m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.ofSteps
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The level data over a chart C1 of a sequence of steps from D m to D (m + 1), with D 0 a monomial chart that dominates C1; the extra letters lift along the same nu as the pushed action. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_stepTail
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). If every monomial chart has a step to some chart, then over a monomial chart C there are charts Y 0, Y 1, ... with a step from C to Y 0 and a step from Y m to Y (m + 1) for every m. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.thetaStage_spec
       kind: theorem
       status: proved
