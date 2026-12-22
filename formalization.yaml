@@ -140088,6 +140088,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L8b (Singularity/Frames/ClosureFrameGlobalR.lean): let A be a frame with the chain conditions whose codimension is at most d at every point of its link, and g a stable log resolution of J (b + pi^M) along I with b invariant and nonzero at some point. Under the induction hypothesis CodimSmallerR at (A, d), a closure frame of the frame A_V on V with the constraints of step L6 has global property (R). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.resOf_smul_add_resExp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. The residue of q times e plus a residue r is r.'
+    - name: Singularity.Model.quotExp_smul_add_resExp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. The quotient by q of q times e plus a residue is e.'
+    - name: Singularity.Model.smul_quotExp_add_resExp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. Every exponent is q times its quotient plus its residue.'
+    - name: Singularity.Model.residueSlice
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. The slice of a series along a residue r: its coefficient at e is the coefficient of the series at q times e plus r.'
+    - name: Singularity.Model.residueTerm
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. The monomial X^r of a residue r.'
+    - name: Singularity.Model.coeff_residueSlice
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. The coefficient of the slice along r at e is the coefficient of the series at q times e plus r.'
+    - name: Singularity.Model.residueTerm_eq_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. The monomial of a residue is the product of the powers of the variables.'
+    - name: Singularity.Model.coeff_residueTerm_mul_expand
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. The coefficient of X^r times the q-expansion of g at M is the coefficient of g at the quotient of M when r is the residue of M, and 0 otherwise.'
+    - name: Singularity.Model.coeff_sum_residueTerm_mul_expand
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. The coefficient of a residue sum at M is the coefficient of the summand for the residue of M at the quotient of M.'
+    - name: Singularity.Model.eq_sum_residueTerm_mul_expand
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. The residue split: a series is the sum over residues r of X^r times the q-expansion of its slice along r.'
+    - name: Singularity.Model.residueSlice_sum_residueTerm_mul_expand
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. The residue split is unique: the slices of a residue sum are its summands.'
+    - name: Singularity.Model.residueSlice_expand_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. The slices are linear over q-expansions.'
+    - name: Singularity.Model.residueSlice_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. If the coefficients of f vanish at every exponent whose entry i is not divisible by q, the slices along residues with nonzero entry i vanish.'
+    - name: Singularity.Model.isUnitBounded_residueSlice
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. The slices of a bounded series are bounded, with sup norm at most that of the series.'
+    - name: Singularity.Model.unitNorm_le_of_forall_residueSlice
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), a tool for step 9 of the model from a kernel chart, the residue split of series. A series whose slices are bounded by M is bounded, with sup norm at most M.'
     - name: Singularity.Arc.echelonWeight
       kind: definition
       status: proved
