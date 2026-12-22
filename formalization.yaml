@@ -136036,6 +136036,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 4: over a state frame, for π in K'' with |π| < 1, the determinant of the values at x of the partial derivatives of G_m(π X) has absolute value |π|^j |d| at every point x of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsLargeValuedField.finite_and_isSeparable_of_le_valuation_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 5: for a subfield E of a large valued field P, closed for its absolute value w, and series f_1, ..., f_j over E in j variables with coefficients at u at most B r^|u| for some r < 1, whose Jacobian determinant has absolute value at least d > 0 on the closed unit polydisc of P, the common zeros of f in that polydisc are finitely many and their coordinates are separable over E. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.finite_and_isSeparable_scaledGap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 5: over a state frame, for π in K'' with 0 < |π| < 1, the common zeros of the rescaled gap series G_m(π X) in the closed unit polydisc of P are finitely many and their coordinates are separable over KK. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.Restricts.normLE_restrictLink
       kind: theorem
       status: proved
