@@ -139088,3 +139088,19 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F31, approximating subrings of a frame setting: an approximating subring with null arcs of constant residue, no weight echelon basis of large bound with wound bounded relations, and an action of the isometries fixing the image of K that maps its unit ball into the bounded span of its Taylor series.'
+    - name: Singularity.Arc.FrameSetting.IsFrameDeckGroup
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, deck groups of a frame setting: a subgroup of the ring automorphisms of the ring of the frame whose elements keep absolute values, fix the image of K, map K prime into itself contracting it, and reach 1 up to less than 1 by bounded combinations of their differences.'
+    - name: Singularity.Arc.FrameSetting.IsContractingLift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, deck groups of a frame setting: a ring automorphism of the bounded series in the Taylor variables lifts a ring automorphism of the ring of the frame when it keeps the sup norm, follows it on Taylor series and moves base substitutions to base substitutions by a factor less than 1.'
+    - name: Singularity.Arc.FrameSetting.IntertwinesByLifts
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, deck groups of a frame setting: an isometry acting through an induced pair intertwines a subgroup by contracting lifts.'
+    - name: Singularity.Arc.FrameSetting.DeckExhaustion
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, deck groups of a frame setting: an infinite frame deck group with an increasing chain of finite normal subgroups covering it, each intertwined by contracting lifts along an induced pair of every isometry fixing the image of K.'
