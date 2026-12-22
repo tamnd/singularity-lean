@@ -67,6 +67,7 @@ import Singularity.Flows.Proof.Action.CanonicalTransition
 import Singularity.Flows.Proof.Action.FrameSetting
 import Singularity.Flows.Proof.Action.ApproxSubring
 import Singularity.Flows.Proof.Action.DeckExhaustion
+import Singularity.Flows.Proof.Action.TensorTaylor
 
 /-!
 # From a polynomial action to a flow
