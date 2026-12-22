@@ -140592,3 +140592,15 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4 (G11, the datum at the pushed point): the radii |T_i| of the Gauss datum at σ are positive. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.SmallLiftsAtLevel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, open hypothesis stated as a definition: in the context of FlowOfNotWoundNoGood, the curve setting of the level (CurveSetting.ofLevel) satisfies SmallLiftsAreSmallOnBall, for every choice of the arguments of ofLevel. The axioms are propext, Classical.choice and Quot.sound. This is a definition of a proposition.'
+    - name: Singularity.Model.ApproxAtLevel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, open hypothesis stated as a definition: in the context of FlowOfNotWoundNoGood, if eta(h) is within s of Z^(p^e) for some Z in the closed small field of the level, then eta(h) is within s of eta(a)^(p^e) for some a in K. This is the argument happrox of CurveSetting.ofLevel. The axioms are propext, Classical.choice and Quot.sound. This is a definition of a proposition.'
+    - name: Singularity.Model.flowOfNotWoundNoGood_of_action
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41: SmallLiftsAtLevel and ApproxAtLevel give FlowOfNotWoundNoGood. The canonical lift of the frame builds the curve setting of the level, the action at frame settings gives the moved bound on the arc of every restricted series lift, such a lift exists and is not uniformly small by the first hypothesis, and the curve setting gives a separating flow. The axioms are propext, Classical.choice and Quot.sound.'
