@@ -137776,6 +137776,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S4, part U8a: the centred point of a push, Singularity/Charts/Proof/PushCentred.lean). On a push with a Gauss of radius 1 over K, there is a point of the product chart of C2 and a that is centred for the coordinates of C2 followed by a, equals Q on the ring of C2 and fixes a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.IsPushCoreView.exists_centredPt_of
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-compat-1: the centred point of a push at a second tuple, Singularity/Charts/Proof/PushCentred.lean). On a push, for b Gauss of radius 1 over K and b2 Gauss of radius 1 over Q(K), there is a point of the product chart of C2 and b that is centred for the coordinates of C2 followed by b, equals Q on the ring of C2 and maps b to b2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.eq_of_frac_chartSub
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-compat-1: a ring identity on the fraction field of a chart subring, Singularity/Charts/Proof/PushLawPoint.lean). If g maps the chart subring of a regular local chart of K into a subring S and g1 composed with sigma equals E composed with g there, the same holds at every z in K with g z in S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.IsBoundaryMonomialAt.inv_mem_awayOfField
       kind: theorem
       status: proved
