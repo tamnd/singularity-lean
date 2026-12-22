@@ -139452,3 +139452,7 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the values at the flag vectors of the points of the curve that are bounded, close to the inclusion on K prime and close to the inclusion on the image of K are, up to less than 1, taken from a countable set.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.hasGlobalR_of_l6Constraints
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L8b (Singularity/Frames/ClosureFrameGlobalR.lean): let A be a frame with the chain conditions whose codimension is at most d at every point of its link, and g a stable log resolution of J (b + pi^M) along I with b invariant and nonzero at some point. Under the induction hypothesis CodimSmallerR at (A, d), a closure frame of the frame A_V on V with the constraints of step L6 has global property (R). Axioms: propext, Classical.choice, Quot.sound.'
