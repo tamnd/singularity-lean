@@ -8937,6 +8937,26 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. A universal fibre extends along a p-th root z to a universal fibre with a separating basis, related to the old fibre by an integral substitution without constant terms under which every coefficient is dominated.'
+    - name: Singularity.Model.IsUniversalFibre.exists_recentre_of_algEquiv
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: over a large valued field of characteristic p, an isometric k-automorphism g of P that moves the generic point of a universal fibre to a point a of the open unit polydisc is realised by an automorphism of the closed unit polydisc with constant terms a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.inOpenUnitPolydisc_pointMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the point tau(g(b)) lies in the open unit polydisc with b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.valueAt_pointMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: if f(tau) = g(f) for a bounded series f, then the value of f at tau(g(b)) is g of the value of f at b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.exists_isUniversalFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: over a perfect field and a state frame, the virtual coordinates of a power series model are a universal fibre over k. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.exists_pointMap_of_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the point map of an isometric k-automorphism g of a large valued field with g(eta(h)) = Phi(h)(a): an automorphism tau of the closed unit polydisc with constant terms a and Phi(h)(tau) = g(Phi(h)), whose values move the values of Phi by g. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.powVarSubst
       kind: definition
       status: proved
