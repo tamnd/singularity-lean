@@ -2268,6 +2268,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (independent boxes). If s is a Gauss point over K'' and 1, t, ..., t^(n-1) are linearly independent over K''(s), then the box s^I t^k with I in a finite set D and k < n is linearly independent over K''. Used for the orthonormal boxes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.unit_valuation_of_sum_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (orthonormal boxes). A member of a family y that is orthonormal over a subfield K'', so that |sum a_i y_i| = max |a_i| for a_i in K'', has absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.linearIndependent_res_of_sum_eq_sup
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (orthonormal boxes). The residues of a finite family orthonormal over K'' are linearly independent over the residue field of K'': a residue relation lifts to coefficients of absolute value at most 1, whose combination has absolute value below 1 and also equal to the largest coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.exists_unitOrthonormal_of_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (orthonormal boxes). Over a spherically complete subfield K'' with every value, the span of a finite family linearly independent over K'' has an orthonormal basis indexed by the same type, each member a K''-combination of the family. The basis comes from Arc.exists_orthonormal_span_combination; its size equals the dimension of the span. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.exists_unitBox_res_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (orthonormal boxes). For a Gauss point s over a spherically complete K'' with every value, t with 1, t, ..., t^(n-1) linearly independent over K''(s), and a finite set D of exponents, there are |D| n elements sum_k A_k(s) t^k with the exponents of the A_k in D that are orthonormal over K'', have absolute value 1, and have residues linearly independent over the residue field of K''. The independence of the powers of t is a hypothesis, discharged by the primitive element step. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
