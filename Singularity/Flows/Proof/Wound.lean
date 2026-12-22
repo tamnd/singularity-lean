@@ -48,6 +48,7 @@ import Singularity.Flows.Proof.Wound.GoodBasis
 import Singularity.Flows.Proof.Wound.GoodCoordinate
 import Singularity.Flows.Proof.Wound.GoodFlow
 import Singularity.Flows.Proof.Wound.GoodTransport
+import Singularity.Flows.Proof.Wound.HasseNormBound
 import Singularity.Flows.Proof.Wound.HomogeneousPderiv
 import Singularity.Flows.Proof.Wound.ImmediateTransfer
 import Singularity.Flows.Proof.Wound.InitialTransition
@@ -243,6 +244,8 @@ Lines through an arc and injectivity on flat level data are in `Proof/Wound/ArcL
 The algebraic part of the Taylor map in base coordinates for items F25 and F34, that substitution into a tuple of series with an invertible linear part can be cancelled and that a ring map into series over a ring `K = K^p[x]` is fixed by its constant terms and its values on elements whose divided derivatives of order one have a unit determinant, is in `Proof/Wound/FrobeniusDecomposition.lean`.
 
 Taylor maps in base coordinates for items F25 and F34, with their existence for bounded and integral base coordinates and their uniqueness over a perfect field, are in `Proof/Wound/TaylorExpansion.lean`.
+
+The coefficient bound of item F34 for Taylor maps in homogeneous base coordinates over a large field, through ring endomorphisms of the bounded series that fix the base coordinates, is in `Proof/Wound/HasseNormBound.lean`.
 
 ## Source
 

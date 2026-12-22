@@ -980,6 +980,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a perfect field, a Taylor map in integral base coordinates whose Jacobian has constant term of absolute value 1 sends integral series to series with integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.compUnitBounded
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a spherically complete field, composition with an integral family whose constant terms lie in the open unit polydisc, as a ring endomorphism of the series bounded on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.coe_compUnitBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. The ring endomorphism compUnitBounded is composition with the given family. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.mapUnitBounded
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. An automorphism of the field preserving absolute values, applied to coefficients, as a ring endomorphism of the series bounded on the closed unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.coe_mapUnitBounded
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. The ring endomorphism mapUnitBounded applies the automorphism to every coefficient. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsTaylorInBaseCoords.coeff_apply_of_fixes_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a perfect field, a ring endomorphism of the bounded series that fixes bounded base coordinates with a Jacobian of constant absolute value commutes with every coefficient of a Taylor map in these coordinates. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsTaylorInBaseCoords.valuation_coeff_le_of_killed
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a large field, for homogeneous bounded base coordinates with a Jacobian of constant absolute value, a bound on the constant term of one coefficient of a Taylor map over all integral series whose coefficients vanish at a given set of indices bounds every coefficient of it. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.PBasis.basisMonomial
       kind: definition
       status: proved
