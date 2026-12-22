@@ -18,6 +18,7 @@ import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.PathLifting
 import Singularity.Flows.Proof.Spectrum.Orthonormal
+import Singularity.Flows.Proof.Spectrum.OpenRestriction
 import Singularity.Flows.Proof.Spectrum.PointField
 import Singularity.Flows.Proof.Spectrum.ProjectiveNorm
 import Singularity.Flows.Proof.Spectrum.RootApproximation
@@ -60,6 +61,8 @@ Multiplication by a tensor over the generator of a finite extension (`Spectrum/F
 and the values of the coefficients of a split polynomial (`Spectrum/RootCoefficients.lean`).
 They describe the fibre of the spectrum over a finite separable extension with a power basis
 (`Spectrum/FibreRoots.lean`).
+Restriction to a complete subfield is open for a finite separable extension, under
+amalgamation of valued fields (`Spectrum/OpenRestriction.lean`).
 For a simple extension, the spectrum is not empty under amalgamation, tensors have base
 denominators, and the distance to the base is a limit of distances (`Spectrum/TypeTwo.lean`).
 Under amalgamation of valued fields, each point of the spectrum of a simple transcendental
