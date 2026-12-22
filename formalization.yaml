@@ -139732,3 +139732,83 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F31, approximating subrings of a frame setting: an approximating subring with null arcs of constant residue, no weight echelon basis of large bound with wound bounded relations, and an action of the isometries fixing the image of K that maps its unit ball into the bounded span of its Taylor series.'
+    - name: Singularity.Model.LevelData.tangentPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: the point (z₀, ()) of the tangent polydisc in n + 0 variables.'
+    - name: Singularity.Model.LevelData.inOpenUnitPolydisc_tangentPoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: the tangent point of a point of the open unit polydisc lies in the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.taylorValueAt
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: the value ρ_z at a point z of the open unit polydisc of the Taylor map of the tangent polydisc, a ring map on the field of the tangent polydisc.'
+    - name: Singularity.Model.LevelData.taylorValueAt_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: ρ_z(x) is the value at z of the Taylor series of x. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_taylorValueAt_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: if every coordinate of z has absolute value at most r ≤ 1, then |ρ_z(e) - e| ≤ r |e|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_taylorValueAt_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: |ρ_z(e) - e| < |e| for e ≠ 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_taylorValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: ρ_z is an isometry. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_taylorValueAt_sub_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: |ρ_z(e) - e| < 1 for |e| ≤ 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.HasPData
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: point data: a point y of the closure of K''[η(K)] takes η(h) to the value of Φ(h) at a point z₀ of the open unit polydisc, for every h.'
+    - name: Singularity.Model.LevelData.pointShift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: the displacement a'' = y(u) - u of the p-basis u of the base field K'' under a point y.'
+    - name: Singularity.Model.LevelData.baseValue
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: the value b of the base series at the tangent point of z₀.'
+    - name: Singularity.Model.LevelData.gapShift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: the difference δ = a'' - b.'
+    - name: Singularity.Model.LevelData.inOpenUnitPolydisc_pointShift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: for a point y that is bounded and close to the inclusion on K'', the displacement a'' lies in the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.inOpenUnitPolydisc_baseValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: the value b of the base series at a point of the open unit polydisc lies in the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.inOpenUnitPolydisc_gapShift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: δ = a'' - b lies in the open unit polydisc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.hasValueAt_pointShift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: for a point y that is bounded and close to the inclusion on K'', y(g) is the value of tay''(g) at a'', for g in K''. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.taylorValueAt_K'
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: ρ_z agrees with ρ_b on K'', where b is the value of the base series at z, since the Taylor map on K'' is tay'' followed by the substitution of the base series. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.taylorValueAt_η
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: under point data, ρ_z agrees with y on η(K). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valueAt_gapShift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: the sum over α of ρ_b(D^α g) δ^α is y(g) for g in K'', by evaluated iterativity at a'' = b + δ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.gap_equation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: the gap equation: under point data, the sum over α of ρ_b(D^α v_m) δ^α is ρ_b(v_m) for the base members v_m = η(t_m). The axioms are propext, Classical.choice and Quot.sound.'
