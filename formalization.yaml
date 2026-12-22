@@ -2256,6 +2256,38 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, row B-2b of route B of the stability step (the residue degree bound). For a finite extension l of the rational function field F of kappa[X_1, ..., X_e] spanned over F by a finite family b, there is a constant C such that every root in l of a monic polynomial with degree weights m is a combination of the b_i with coefficients of total degree at most C + m over a common denominator. FiniteDimensional F l is derived from the spanning family inside the proof. The consumer is step S7, with F the residue field kappa''(s-bar). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.modMulMatrix
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (multiplication matrices). The matrix of multiplication by p modulo a monic g in the basis 1, X, ..., X^(n-1): its column j holds the coefficients of p X^j mod g.'
+    - name: Singularity.LargeField.Stab.modMulMatrix_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (multiplication matrices). Mapping the entries of the multiplication matrix modulo a monic g by a ring map f gives the multiplication matrix of p mapped by f modulo g mapped by f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.leftMulMatrix_powerBasis'_mk
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (multiplication matrices). The multiplication matrix of p modulo a monic g is the left multiplication matrix of the class of p in the power basis of AdjoinRoot g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.eval₂_charpoly_modMulMatrix_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (multiplication matrices). Cayley-Hamilton modulo g: if t is a root of the monic g in a commutative algebra, then p(t) is a root of the characteristic polynomial of the multiplication matrix of p modulo g. Proved in AdjoinRoot g and carried to t by AdjoinRoot.lift. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.totalDegree_coeff_modByMonic_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (multiplication matrices). Over a polynomial ring in several variables, if the coefficients of the monic g have total degree at most c and those of p at most d with deg p <= N, then the coefficients of p mod g have total degree at most d + (N + 1 - deg g) c. Induction on N, removing the leading term of p by a multiple of g. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.totalDegree_modMulMatrix_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (multiplication matrices). If the coefficients of the monic g have total degree at most c, and p has degree below deg g with coefficients of total degree at most m, then every entry of the multiplication matrix of p modulo g has total degree at most m + (deg g - 1) c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.subfieldEvalHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (multiplication matrices). Evaluation at a tuple s of polynomials over a subfield K'', as a ring map into a subfield containing K'' and s.'
+    - name: Singularity.LargeField.Stab.coe_subfieldEvalHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, route B of the stability step (multiplication matrices). The evaluation into the subfield agrees with MvPolynomial.aeval s in the ambient field. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
