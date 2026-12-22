@@ -68,6 +68,7 @@ import Singularity.Flows.Proof.Action.FrameSetting
 import Singularity.Flows.Proof.Action.ApproxSubring
 import Singularity.Flows.Proof.Action.DeckExhaustion
 import Singularity.Flows.Proof.Action.TensorTaylor
+import Singularity.Flows.Proof.Action.TensorLowerBound
 
 /-!
 # From a polynomial action to a flow
