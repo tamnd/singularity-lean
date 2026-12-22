@@ -140403,7 +140403,7 @@ status:
     - name: Singularity.Arc.FrameSetting
       kind: structure
       status: proved
-      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: a frame setting of K over k holds the data of a curve setting without the lift and the scale, the tensor norm condition for the Frobenius images of the image of K and of N, an orthonormal flag of the ring of the frame over K prime given by a lower triangular matrix with nonzero diagonal in P0, the reduction ideal of the flag, and the Taylor data of a generic frame setting with an induced pair for every isometry fixing the image of K.'
+      note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: a frame setting of K over k holds the data of a curve setting without the lift and the scale, an orthonormal flag of the ring of the frame over K prime given by a lower triangular matrix with nonzero diagonal in P0, the reduction ideal of the flag, and the Taylor data of a generic frame setting with an induced pair for every isometry fixing the image of K.'
     - name: Singularity.Arc.FrameSetting.mem_A_of_mem_K'
       kind: theorem
       status: proved

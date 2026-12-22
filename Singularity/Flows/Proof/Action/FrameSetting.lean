@@ -11,16 +11,14 @@ import Singularity.Flows.Proof.Frame.Reduced
 This file is the first part of the frame setting adapter of item F31 of the plan for Statement F
 (issue #1434). A frame setting holds the data of a curve setting
 (`Singularity.Arc.CurveSetting`) without the lift of the action and the scale, together with an
-orthonormal flag of the ring of the curve, the reduction ideal of the flag, the tensor norm
-condition and the Taylor data of a generic frame setting (`Singularity.Arc.GenericFrameSetting`).
+orthonormal flag of the ring of the curve, the reduction ideal of the flag and the Taylor data of a
+generic frame setting (`Singularity.Arc.GenericFrameSetting`).
 The flows of item F31 and the curve of item CoI pass from a frame setting to a subring of its ring,
 and only then choose a lift and a scale.
 
 * Fields. As in a curve setting, `(P, w)` is a large valued field with an isometric embedding
   `η : K → P`, and `P₀ ⊆ K'` and `N` are subfields of `P`, with an orthonormal `p`-basis `u` of
   `K'`, Gauss points and the extension of isometries on `N`.
-* Tensor norm. For every `D`, the fields `η(K)^(p^D) ⊆ η(K)` and `N^(p^D)` satisfy the tensor norm
-  condition (`Singularity.Arc.HasTensorNorm`).
 * Flag. `L` is a lower triangular matrix over `K'` with nonzero diagonal in `P₀`, and the flag
   vectors `x_a = ∑_l L_{al} η(h_l)` (`Singularity.Hull.flagVec`) are orthonormal over `K'` and give
   an affinoid presentation of the ring `A` over `K'`.
@@ -76,7 +74,7 @@ variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] {K : Type u} [Field K] 
 
 /-- A frame setting of `(K, v)` over `k`: the data of a curve setting without the lift and the
 scale, an orthonormal flag `x_a = ∑_l L_{al} η(h_l)` of the ring `A` over `K'`, the reduction
-ideal `I` of the flag, the tensor norm condition, and the Taylor data of a generic frame setting
+ideal `I` of the flag, and the Taylor data of a generic frame setting
 with an induced pair for every isometry fixing `η(K)`. -/
 structure FrameSetting where
   /-- The large field. -/
@@ -116,8 +114,6 @@ structure FrameSetting where
   isSmallSet : IsSmallSet w (N : Set P)
   extend : ExtendsIsometries k w N
   const : ∀ g : K, g ≠ 0 → ∃ e : ℕ, ∃ c ∈ K', w (η g ^ p ^ e - c) < w (η g) ^ p ^ e
-  tens : ∀ D : ℕ, HasTensorNorm w (iterateFrobeniusImage p D η.fieldRange.toSubfield)
-    η.fieldRange.toSubfield (iterateFrobeniusImage p D N)
   /-- The size of the flag. -/
   M : ℕ
   /-- The elements of `K` of the flag. -/
