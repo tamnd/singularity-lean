@@ -30,8 +30,9 @@ the levels decrease. A point on level `m` comes from exactly one centred point o
   centred points of the product chart of `C₁`.
 * `Tower.LevelChain.lift_unique`, `Tower.LevelChain.restrict_lift_of_lt`: the centred point over a
   point of a level is unique, and the one on a higher level restricts to the one on a lower level.
-* `Tower.exists_levelStep`: the next chart of a chain, with lifts of finitely many point actions,
-  given adapted elements and a property that holds far enough up.
+* `Tower.exists_levelStep`: the next chart of a chain, with lifts of finitely many point actions
+  along an adapted element, given adapted elements and a property of the element and the chart
+  that holds far enough up.
 * `Tower.exists_levelChain`: a chain whose steps satisfy a relation that continues every monomial
   chart.
 -/
@@ -161,10 +162,11 @@ end LevelChain
 
 /-- **The next chart of a chain.** Let `ℓ` be finitely many point actions with lift thresholds
 below `1` at the monomial chart `C`, `Φ` a finite set of non-zero elements of `K`, `Q` a property
-of charts that holds far enough up over `C`, and `x < 1`. If `K` has elements of every absolute
-value in `(0, 1)` up to a small error, there are `ν ∈ K` with `x < |ν| < 1` and a monomial chart
-`C'` that dominates `C`, has `ν` in its ring and every element of `Φ` as an adapted monomial,
-satisfies `Q`, and carries lifts of every `ℓ i` from `C` along `ν`. -/
+of an element `ν` and a chart that holds far enough up over `C` whenever `x < |ν| < 1`, and
+`x < 1`. If `K` has elements of every absolute value in `(0, 1)` up to a small error, there are
+`ν ∈ K` with `x < |ν| < 1` and a monomial chart `C'` that dominates `C`, has `ν` and every element
+of `Φ` as adapted monomials, satisfies `Q ν`, and carries lifts of every `ℓ i` from `C` along
+`ν`. -/
 theorem exists_levelStep (hLM : HasLM K)
     (hval : ∀ x y : ℝ≥0, x < y → y ≤ 1 → ∃ r ∈ K, x < absVal r ∧ absVal r < y)
     {C : Chart k κ} (hC : IsMonomialChart K C) {ι : Type*} [Fintype ι] {e : ℕ}
@@ -173,11 +175,14 @@ theorem exists_levelStep (hLM : HasLM K)
       absVal (ν : HahnSeries ℝ κ) < 1 → EventuallyDom K C fun C' =>
         IsAdapted C' (ν : HahnSeries ℝ κ) → ∀ hν : ν ∈ chartSub K C',
           ∃ T, IsActionLift K (ℓ i) C C' ⟨ν, hν⟩ T)
-    (Φ : Finset (HahnSeries ℝ κ)) (hΦ : ∀ φ ∈ Φ, φ ∈ K ∧ φ ≠ 0)
-    {Q : Chart k κ → Prop} (hQ : EventuallyDom K C Q) (x : ℝ≥0) (hx : x < 1) :
+    (Φ : Finset (HahnSeries ℝ κ)) (hΦ : ∀ φ ∈ Φ, φ ∈ K ∧ φ ≠ 0) (x : ℝ≥0) (hx : x < 1)
+    {Q : K → Chart k κ → Prop}
+    (hQ : ∀ ν : K, x < absVal (ν : HahnSeries ℝ κ) → absVal (ν : HahnSeries ℝ κ) < 1 →
+      EventuallyDom K C (Q ν)) :
     ∃ (C' : Chart k κ) (ν : K) (hν : ν ∈ chartSub K C') (T : ι → _), IsMonomialChart K C' ∧
       C'.Dominates C ∧ x < absVal (ν : HahnSeries ℝ κ) ∧ absVal (ν : HahnSeries ℝ κ) < 1 ∧
-      (∀ φ ∈ Φ, IsAdapted C' φ) ∧ (∀ i, IsActionLift K (ℓ i) C C' ⟨ν, hν⟩ (T i)) ∧ Q C' := by
+      IsAdapted C' (ν : HahnSeries ℝ κ) ∧ (∀ φ ∈ Φ, IsAdapted C' φ) ∧
+      (∀ i, IsActionLift K (ℓ i) C C' ⟨ν, hν⟩ (T i)) ∧ Q ν C' := by
   classical
   choose ρ hρ1 hρ using h4
   set y : ℝ≥0 := max (Finset.univ.sup ρ) x with hy
@@ -189,16 +194,17 @@ theorem exists_levelStep (hLM : HasLM K)
   have hxν : x < absVal (ν : HahnSeries ℝ κ) := lt_of_le_of_lt (le_max_right _ _) hyr
   have hν0 : (ν : HahnSeries ℝ κ) ≠ 0 := (Valuation.ne_zero_iff _).1 (zero_le.trans_lt hxν).ne'
   obtain ⟨C', hC', hd, had, hP, hQ'⟩ := (EventuallyDom.and (HasLM.directed hLM)
-    (eventuallyDom_actionLift hLM hC ℓ ν hr1.le fun i => hρ i ν (hρν i) hr1) hQ).exists_adapted
-      hLM (insert (ν : HahnSeries ℝ κ) Φ) (by
+    (eventuallyDom_actionLift hLM hC ℓ ν hr1.le fun i => hρ i ν (hρν i) hr1)
+      (hQ ν hxν hr1)).exists_adapted hLM (insert (ν : HahnSeries ℝ κ) Φ) (by
         intro φ hφ
         rcases Finset.mem_insert.1 hφ with rfl | hφ
         · exact ⟨ν.2, hν0⟩
         · exact hΦ φ hφ)
-  obtain ⟨hν, hT⟩ := hP (had _ (Finset.mem_insert_self _ _))
+  have hadν := had _ (Finset.mem_insert_self _ _)
+  obtain ⟨hν, hT⟩ := hP hadν
   choose T hT using hT
-  exact ⟨C', ν, hν, T, hC', hd, hxν, hr1, fun φ hφ => had φ (Finset.mem_insert_of_mem hφ), hT,
-    hQ'⟩
+  exact ⟨C', ν, hν, T, hC', hd, hxν, hr1, hadν, fun φ hφ => had φ (Finset.mem_insert_of_mem hφ),
+    hT, hQ'⟩
 
 /-- **A chain of charts.** If every monomial chart `D` of `K` is dominated by a monomial chart `D'`
 with `R D D'`, then over a monomial chart `C₁` there is a chain of monomial charts with

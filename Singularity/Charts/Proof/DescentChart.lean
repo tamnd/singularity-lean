@@ -188,11 +188,11 @@ def IsLetterMove (l : Fin nA) (c : Ω) (ι : K → Ω) (Z : Set Ω) {S : Subring
 abbrev IsUnitPt (C : Chart k κ) (π : C.ring.toSubring →+* Ω) : Prop :=
   IsBallPoint k C.ring.toSubring C.z 0 π
 
-/-- The pushed families are stable at `R₁`. -/
+/-- The pushed families are stable at `R₁` and fix the later variables `(u, b)`. -/
 abbrev HasStableFamilies {P : PushView R} (G : LaterGauss P) : Prop :=
   ∀ t, ∃ g : Ω ≃+* Ω, IsIsometric g ∧ FixesGround k g ∧
     (∀ f ∈ adjoinTuple P.field (Fin.append a P.c), g f = P.g₁ t f) ∧
-    (∀ i, g (G.b i) = G.b i) ∧ IsStableAt G.R₁ (Fin.append a P.c) g
+    (∀ i, g (G.ub i) = G.ub i) ∧ IsStableAt G.R₁ (Fin.append a P.c) g
 
 /-- The pushed letter flow is stable at `R₁`. -/
 abbrev HasStableTheta {P : PushView R} (G : LaterGauss P) : Prop :=
