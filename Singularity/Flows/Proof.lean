@@ -13,6 +13,7 @@ import Singularity.Flows.Proof.Large
 import Singularity.Flows.Proof.Level
 import Singularity.Flows.Proof.Model
 import Singularity.Flows.Proof.NamedInputs
+import Singularity.Flows.Proof.NamedLeaves
 import Singularity.Flows.Proof.NormField
 import Singularity.Flows.Proof.PBasis
 import Singularity.Flows.Proof.Polydisc
