@@ -136068,6 +136068,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 5: over a state frame, for π in K'' with 0 < |π| < 1, the common zeros of the rescaled gap series G_m(π X) in the closed unit polydisc of P are finitely many and their coordinates are separable over KK. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.gapField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: for a point z of the open unit polydisc of P, the field E'' = ρ_z(KK), the image of the field of the tangent polydisc under the value ρ_z of its Taylor map.'
+    - name: Singularity.Model.LevelData.isValuedClosed_gapField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: the field E'' = ρ_z(KK) is closed in P for the absolute value w, as the image of the complete field KK under the isometry ρ_z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.gapRoot
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: the point a = δ/π, the gap shift δ of a good point divided by π in K''.'
+    - name: Singularity.Model.LevelData.branchField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: the field L = E''(a) generated over E'' = ρ_z(KK) by the coordinates of the point a = δ/π.'
+    - name: Singularity.Model.LevelData.valuation_gapRoot_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: if |δ_i| ≤ |π| for every i, the coordinates of a = δ/π have absolute value at most 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.branchLift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: for L = E''(a) algebraic over E'' = ρ_z(KK), a ring map τ from L to P extending the inverse of ρ_z on E'', which exists as P is algebraically closed.'
+    - name: Singularity.Model.LevelData.branchLift_taylorValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: the ring map τ from L to P undoes ρ_z: τ(ρ_z(x)) = x for every x in KK. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.hasValueAt_gapRoot_scaledGap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: for a good point with point data at z_0, z = (z_0, ()) and π in K'' ∩ P_0 with π ≠ 0, the image under ρ_z of the rescaled gap series G_m(π X) vanishes at a = δ/π, by the gap equation. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.isSeparable_gapRoot
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: over a state frame, for a good point with point data at z_0 and π in K'' ∩ P_0 with 0 < |π| < 1 and |δ_i| ≤ |π| for every i, the coordinates of a = δ/π are separable over E'' = ρ_z(KK). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.finiteDimensional_branchField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: under the same hypotheses, the field L = E''(a) is finite over E'' = ρ_z(KK). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.Restricts.normLE_restrictLink
       kind: theorem
       status: proved

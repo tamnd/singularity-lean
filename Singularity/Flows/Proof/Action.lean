@@ -17,6 +17,7 @@ import Singularity.Flows.Proof.Action.FlagTwist
 import Singularity.Flows.Proof.Action.FlowOfGen
 import Singularity.Flows.Proof.Action.FrameAction
 import Singularity.Flows.Proof.Action.FrameOfTangent
+import Singularity.Flows.Proof.Action.GapLift
 import Singularity.Flows.Proof.Action.GapZeros
 import Singularity.Flows.Proof.Action.GaussReduce
 import Singularity.Flows.Proof.Action.GaussRelations
@@ -77,6 +78,10 @@ Part I of the proof of Statement F: the bound of Ax, Sen and Tate in the large f
 The common zeros on the closed unit polydisc of a smooth family of series over a closed subfield
 of a large valued field, finite and separable, and the zeros of the rescaled gap series of the base
 members of a level over `KK` are in `Action/GapZeros.lean`.
+
+The field `E' = ρ_z(KK)` at the point of the tangent polydisc over a good point, which is closed,
+the point `a = δ/π` of the gap shift, whose coordinates are separable over `E'`, and a lift
+`L = E'(a) → P` of the inverse of `ρ_z` are in `Action/GapLift.lean`.
 
 ## Source
 
