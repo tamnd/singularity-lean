@@ -121391,6 +121391,58 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). A flow in coordinate form on a field separable over the subfield of its coordinates has one-variable axes, namely the flow with the other variables set to zero, and every coefficient of the flow is a nested coefficient of its axes, provided each scale has no terms in a later variable alone. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.nestHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (made public in Singularity/Frames/ChartDescentAxes.lean for the nest of axes): The nest of d flows in one variable, the first applied first, as a ring map from the field to power series in d variables. A proof-side definition; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.nestHom_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (made public in Singularity/Frames/ChartDescentAxes.lean for the nest of axes): The nest of d + 1 flows applies the first flow, then the nest of the others on each coefficient. A proof-side lemma; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.coeff_nestHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (made public in Singularity/Frames/ChartDescentAxes.lean for the nest of axes): The coefficients of the nest of flows are their nested coefficients. A proof-side lemma; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.botAlgHom
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (the expansion along the torus and the chain is a nest of axes, Singularity/Frames/KeptAxes.lean): A ring map from a field L to power series over L, read as an algebra map over the prime subfield of L, which it fixes. A proof-side definition; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.botAlgHom_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (the expansion along the torus and the chain is a nest of axes, Singularity/Frames/KeptAxes.lean): The algebra map over the prime subfield is the ring map it comes from. A proof-side lemma; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.nestCoeff_succ_last
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (the expansion along the torus and the chain is a nest of axes, Singularity/Frames/KeptAxes.lean): A nested coefficient of d + 1 flows applies the last flow last. A proof-side lemma; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.nestCoeff_append
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (the expansion along the torus and the chain is a nest of axes, Singularity/Frames/KeptAxes.lean): A nested coefficient of an appended family of flows applies the first family, then the second. A proof-side lemma; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.nestHom_mul_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (the expansion along the torus and the chain is a nest of axes, Singularity/Frames/KeptAxes.lean): If every flow psi_j has psi_j(f) (1 + T)^(a_j) = f (1 + T)^(b_j), then the nest of the flows times the product of (1 + X_j)^(a_j) is f times the product of (1 + X_j)^(b_j). A proof-side lemma; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.iterCoeff_eq_nestCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (the expansion along the torus and the chain is a nest of axes, Singularity/Frames/KeptAxes.lean): The coefficients of the expansion along flows (iterCoeff) are the nested coefficients of the flows in reverse order, at the reversed exponent. A proof-side lemma; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.coeff_eq_nestCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (the expansion along the torus and the chain is a nest of axes, Singularity/Frames/KeptAxes.lean): The coefficients of a torus expansion are the nested coefficients of its axes, by the uniqueness of the torus expansion. A proof-side lemma; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.expansionAxes
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (the expansion along the torus and the chain is a nest of axes, Singularity/Frames/KeptAxes.lean): The flows in one variable of the expansion along the torus and a chain: the chain flows in reverse order, then the axes of the torus expansion. A proof-side definition; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.expansionIndex
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (the expansion along the torus and the chain is a nest of axes, Singularity/Frames/KeptAxes.lean): The reindexing of the exponents of the expansion along the torus and a chain that matches the expansion axes. A proof-side definition; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsTorusExpansion.coeff_expansion_eq_nestCoeff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-4a1 (the expansion along the torus and the chain is a nest of axes, Singularity/Frames/KeptAxes.lean): The coefficients of the expansion along the torus and a chain are the nested coefficients of the expansion axes at the reindexed exponent. A proof-side lemma; nothing under Statements uses it. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ValuedField.axisFlow
       kind: definition
       status: proved

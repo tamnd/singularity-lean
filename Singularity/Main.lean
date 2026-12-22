@@ -766,6 +766,7 @@ import Singularity.Frames.PushHartogs
 import Singularity.Frames.BallTubeAttain
 import Singularity.Frames.FixedRatio
 import Singularity.Frames.ChartDescentAxes
+import Singularity.Frames.KeptAxes
 import Singularity.Frames.ChartDescentAxisStep
 import Singularity.Frames.ChartDescentAxisChain
 import Singularity.Frames.SeminormPush

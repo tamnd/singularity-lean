@@ -36,6 +36,8 @@ The condition on `w_l` cannot be dropped. In `k(x_0, x_1)` let `φ(x_0) = x_0 + 
 
 * `exists_axisFlows`: the axes of `φ` are flows, their coefficients are coefficients of `φ`, and the
   coefficients of `φ` are their nested coefficients.
+* `nestHom`, `coeff_nestHom`: the nest of flows in one variable, whose coefficients are their nested
+  coefficients.
 
 ## Source
 
@@ -98,17 +100,19 @@ end Axis
 variable {k L : Type u} [Field k] [Field L] [Algebra k L]
 
 /-- The nest of `d` flows in one variable, `ψ_0` applied first, as a ring map. -/
-private noncomputable def nestHom :
+noncomputable def nestHom :
     {d : ℕ} → (Fin d → (L →ₐ[k] PowerSeries L)) → L →+* MvPowerSeries (Fin d) L
   | 0, _ => C
   | d + 1, ψ => (MvPowerSeries.finSuccEquiv L d).symm.toRingHom.comp
       ((PowerSeries.map (nestHom fun i => ψ i.succ)).comp (ψ 0 : L →+* PowerSeries L))
 
-private theorem nestHom_succ {d : ℕ} (ψ : Fin (d + 1) → (L →ₐ[k] PowerSeries L)) (f : L) :
+/-- The nest of `d + 1` flows applies `ψ_0`, then the nest of `ψ_1, …, ψ_d` on each coefficient. -/
+theorem nestHom_succ {d : ℕ} (ψ : Fin (d + 1) → (L →ₐ[k] PowerSeries L)) (f : L) :
     nestHom ψ f = (MvPowerSeries.finSuccEquiv L d).symm
       (PowerSeries.map (nestHom fun i => ψ i.succ) (ψ 0 f)) := rfl
 
-private theorem coeff_nestHom : ∀ {d : ℕ} (ψ : Fin d → (L →ₐ[k] PowerSeries L)) (e : Fin d →₀ ℕ)
+/-- The coefficients of the nest are the nested coefficients (`nestCoeff`) of the flows. -/
+theorem coeff_nestHom : ∀ {d : ℕ} (ψ : Fin d → (L →ₐ[k] PowerSeries L)) (e : Fin d →₀ ℕ)
     (f : L), coeff e (nestHom ψ f) = nestCoeff ψ e f
   | 0, ψ, e, f => by
     rw [Subsingleton.elim e 0]
