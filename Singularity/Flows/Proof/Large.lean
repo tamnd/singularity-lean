@@ -21,9 +21,13 @@ import Singularity.Flows.Proof.Large.PowerSpan
 import Singularity.Flows.Proof.Large.PowerSpanFamily
 import Singularity.Flows.Proof.Large.SolutionLattice
 import Singularity.Flows.Proof.Large.StabMulMatrix
+import Singularity.Flows.Proof.Large.StabCharpoly
 import Singularity.Flows.Proof.Large.StabRees
 import Singularity.Flows.Proof.Large.StabReesFinite
 import Singularity.Flows.Proof.Large.StabResidueBound
+import Singularity.Flows.Proof.Large.StabTransport
+import Singularity.Flows.Proof.Large.StabWeightedDegree
+import Singularity.Flows.Proof.Large.StabWeightedRoot
 import Singularity.Flows.Proof.Large.Realize
 import Singularity.Flows.Proof.Large.RescaledMatrix
 import Singularity.Flows.Proof.Large.RescaledNorm
@@ -40,6 +44,18 @@ The big valued field in which the proof of Statement F takes place: the definiti
 Multiplication by a polynomial modulo a monic `g` has a matrix in the basis `1, X, …, X ^ (deg g - 1)` whose
 characteristic polynomial vanishes at the value of the polynomial at any root of `g`, and over a polynomial ring the
 total degrees of its entries are bounded by those of the coefficients (`Large/StabMulMatrix.lean`).
+The characteristic polynomial of a square matrix of size `n` whose entries have total degree at most `m` has
+coefficients `χ_k` of total degree at most `(n - k) m`, which is the shape of these monic polynomials
+(`Large/StabWeightedDegree.lean`).
+Gauss points, spherical completeness, values with all `p ^ n`-th roots and separability over a subfield move
+along an isometric embedding into a sequentially complete algebraically closed field, where the closure of a
+subfield with a nontrivial valuation is henselian (`Large/StabTransport.lean`).
+Over a subfield of an algebraically closed valued field over which conjugates have the same value, the
+characteristic polynomial of an element of absolute value at most `1` of a finite extension has coefficients of
+absolute value at most `1` (`Large/StabCharpoly.lean`).
+At a Gauss point inside a henselian subfield, the residue of `∑_k A_k(s) t ^ k`, for a root `t` of a monic polynomial
+over `K'[X_1, …, X_e]`, of absolute value at most `1`, is a root of a monic polynomial with degree weights, the
+coefficientwise residue of a characteristic polynomial (`Large/StabWeightedRoot.lean`).
 
 ## Source
 
