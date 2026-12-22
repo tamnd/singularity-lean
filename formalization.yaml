@@ -133228,6 +133228,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a root u with |u| at most 1 of a nonzero polynomial over an immediate extension M of an algebraically closed field K, in a field S into which M maps keeping the values, lies at distance less than 1 from the image of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_root_sub_lt_one_of_coeff_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the residue step of the branch-point argument for ResiduePointsCountable: in an algebraically closed valued field, let mu be monic with coefficients of absolute value at most 1 and let each coefficient of mu'' differ from that of mu by less than 1. Then every root y of mu'' with |y| at most 1 lies within less than 1 of a root of mu. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_root_sub_lt_one_of_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the residue step of the branch-point argument for ResiduePointsCountable: for a monic polynomial mu over K and two ring maps phi, psi from K to an algebraically closed valued field with |phi(e)| at most 1 and |psi(e) - phi(e)| less than 1 on its coefficients, every root y of psi(mu) with |y| at most 1 lies within less than 1 of a root of phi(mu). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.valuation_coeff_minpoly_le_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, the residue step of the branch-point argument for ResiduePointsCountable: let K be algebraic over B, with a nontrivial complete valuation on B, and let w be a valuation on K extending it. The minimal polynomial over B of an element x with w(x) at most 1 has coefficients of value at most 1, since w is the spectral norm. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Spectrum.mem_closureField
       kind: theorem
       status: proved

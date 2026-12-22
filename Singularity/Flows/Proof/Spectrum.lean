@@ -19,6 +19,7 @@ import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.LiftRoots
 import Singularity.Flows.Proof.Spectrum.PathLifting
 import Singularity.Flows.Proof.Spectrum.Orthonormal
+import Singularity.Flows.Proof.Spectrum.PerturbedRoots
 import Singularity.Flows.Proof.Spectrum.PointField
 import Singularity.Flows.Proof.Spectrum.ProjectiveNorm
 import Singularity.Flows.Proof.Spectrum.RootApproximation
