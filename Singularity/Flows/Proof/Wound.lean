@@ -127,6 +127,7 @@ import Singularity.Flows.Proof.Wound.Sections
 import Singularity.Flows.Proof.Wound.SeparableClosureLift
 import Singularity.Flows.Proof.Wound.SeparableHom
 import Singularity.Flows.Proof.Wound.SeparableLocus
+import Singularity.Flows.Proof.Wound.SeparableOfHom
 import Singularity.Flows.Proof.Wound.SeparableTransfer
 import Singularity.Flows.Proof.Wound.SeriesPBasis
 import Singularity.Flows.Proof.Wound.SpanEquations

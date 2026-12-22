@@ -139060,3 +139060,11 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the values at the flag vectors of the points of the curve that are bounded, close to the inclusion on K prime and close to the inclusion on the image of K are, up to less than 1, taken from a countable set.'
+    - name: Singularity.Wound.isSeparable_of_isSeparableHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, the separable subextension step, residues: a finite extension of fields of prime characteristic exponent p whose algebra map is separable, in the sense that linearly independent finite sets stay independent under x to x ^ p, is a separable extension. By a separating transcendence basis, which is empty for an algebraic extension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Wound.isSeparableHom_algebraMap_iff_isSeparable
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, the separable subextension step, residues: for a finite extension of fields of prime characteristic exponent p, the algebra map is separable exactly when the extension is separable. The axioms are propext, Classical.choice and Quot.sound.'
