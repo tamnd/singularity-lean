@@ -140012,3 +140012,23 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 3: the gap equation: under point data, the sum over α of ρ_b(D^α v_m) δ^α is ρ_b(v_m) for the base members v_m = η(t_m). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsLargeValuedField.isSequentiallyComplete_comap_of_isValuedClosed
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: a subfield of a large valued field that is closed for the absolute value is sequentially complete. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.IsLargeValuedField.valuation_map_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: a ring map from an algebraic extension of a closed subfield E of a large valued field, with an element of absolute value neither 0 nor 1, that keeps the absolute values on E keeps all absolute values. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_branchLift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: the lift τ of the inverse of ρ_z to the field E''(a) keeps absolute values. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.branchPoint
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: the branch point γ = τ(a) of the lift τ at the point a = δ / π.'
+    - name: Singularity.Model.LevelData.branchPoint_mem_zeros
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 6: the branch point lies in the closed unit polydisc and is a common zero of the rescaled gap series G_m(π X). The axioms are propext, Classical.choice and Quot.sound.'
