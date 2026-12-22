@@ -129360,6 +129360,30 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F23, step H1: the translated Taylor map of the base field is the Taylor map followed by any ring map that agrees with its value. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.shiftTaylor_eq_taylorMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 2: the translate of a Taylor map θ with θ(x_m) = x_m + X_m on a p-basis x by a point b of the open unit polydisc is the Taylor map of x followed by the value θ_b of θ at b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Polydisc.valueAt_taylorMap_shiftValue
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 2: for a second point δ of the open unit polydisc, the sum of θ_b(D^α g) δ^α is the value of θ(g) at b + δ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.tay'ValueAt
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 2: the value ρ_b of the Taylor map tay'' of the base field at a point b of the open unit polydisc of P, a ring map.'
+    - name: Singularity.Model.LevelData.valueAt_taylorMap_tay'ValueAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 2: for points b and δ of the open unit polydisc of P, the sum of ρ_b(D^α g) δ^α is the value of tay''(g) at b + δ. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.hasValueAt_tay'_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 2: the value of tay''(g) at b + δ is the sum of ρ_b(D^α g) δ^α, as a HasValueAt statement. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.valueAt_taylorMap_translateAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 2: the same identity for the translate of tay'' at points of the open unit polydisc of a big isometric extension. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hull.BigIsometricExtension.exists_algEquiv_of_subfield
       kind: theorem
       status: proved
