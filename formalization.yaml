@@ -132440,6 +132440,98 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7f step (G0c-2), helper: every element of the localization R of a subring A of a field at a prime times some unit of R lying in A lies in A. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.weightedChart
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): The weighted chart O[J0/j, x/j^(3e), I/j^(2e)] inside a field K, for a subring O of K, subsets J0 and I of K, a finite family x and an element j of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.baseChart
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): The base chart O[J0/j] inside a field K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.baseChart_le_weightedChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): The base chart lies in the weighted chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.maxSet
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): The maximal ideal of a local subring of a field K, as a subset of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_maxSet_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): An element z of K lies in the maximal ideal of a local subring xi if and only if z lies in xi and either z is zero or its inverse does not lie in xi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.zero_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): Zero lies in the maximal ideal of a local subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.add_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): The maximal ideal of a local subring is closed under addition. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mul_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): The product of an element of a local subring and an element of its maximal ideal lies in the maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.sub_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): The maximal ideal of a local subring is closed under subtraction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.inv_mem_of_notMem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): An element of a local subring outside its maximal ideal is nonzero and its inverse lies in the subring. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.notMem_maxSet_of_inv_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): A nonzero element whose inverse lies in a local subring is outside its maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.div_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): The quotient of an element of the maximal ideal of a local subring by a unit of the subring lies in the maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.pow_notMem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): Every power of a unit of a local subring is outside its maximal ideal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_maximalIdeal_of_mem_maxSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): An element of a local subring B contained in a local subring xi that lies in the maximal ideal of xi lies in the maximal ideal of B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.cutSubmodule
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): The ideal I(B) = B meet the maximal ideal of xi of a subring B of a local subring xi, as a B-submodule of K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.weightedSpan
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): The B-submodule of K spanned by the x/j^(3e) and the I/j^(2e). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_cutSubmodule
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): Membership in the cut submodule unfolds to membership in B and in the maximal ideal of xi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.smul_eq_coe_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): Scalar multiplication by an element of a subring B on K is multiplication in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mul_mem_submodule
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): A B-submodule of K is closed under multiplication by elements of B, stated in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_eq_div_pow_of_mem_baseChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): Every element of O[J/j] is h/j^n for some n and some h in J^n, when j lies in J and is nonzero in K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.div_pow_mem_baseChart
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): If a lies in J^m then a/j^m lies in O[J/j]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.div_pow_mem_weightedSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): Lemma 11.15(1) with b = 2e: if I = O meet the maximal ideal of xi, j in J is a unit at xi and s at most e is a constant of Artin-Rees for J and I, then for every z in O[J/j] in the maximal ideal of xi, z/j^e lies in the span of the x/j^(3e) and the I/j^(2e) over every subring containing O[J/j]. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.exists_sub_mem_weightedSpan
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c2 (Lemma 11.15 of Volume 10, weighted chart): Every element of the weighted chart differs from an element of O[J/j] by an element of the span of the x/j^(3e) and the I/j^(2e) over a local subring containing the weighted chart. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.isStableCentre_of_isLocalRingOfNormalizedBlowup
       kind: theorem
       status: proved
