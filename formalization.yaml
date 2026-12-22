@@ -139060,3 +139060,31 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the values at the flag vectors of the points of the curve that are bounded, close to the inclusion on K prime and close to the inclusion on the image of K are, up to less than 1, taken from a countable set.'
+    - name: Singularity.Arc.echelonWeight
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, approximating subrings of a frame setting: the weight of an exponent in M variables for the bound N, the sum of its entries weighted by the powers of N + 1.'
+    - name: Singularity.Arc.EchelonWeightLt
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, approximating subrings of a frame setting: a polynomial has total degree at most N and every monomial of it has weight less than a.'
+    - name: Singularity.Arc.WeightEchelonBasis
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, approximating subrings of a frame setting: a weight echelon basis of a subalgebra modulo an ideal, a finite family of members with strictly increasing leading weights, minimal modulo the ideal, spanning and generating the subalgebra modulo the ideal, with relations generated in bounded degree.'
+    - name: Singularity.Arc.WeightEchelonBasis.boundedRelations
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, approximating subrings of a frame setting: the relations of bounded total degree of the members of a weight echelon basis.'
+    - name: Singularity.Arc.NullArcsHaveConstantResidue
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, approximating subrings of a frame setting: every restricted series lift of a subring that is uniformly small on a given set and on the image of K has all its higher coefficients of absolute value less than 1 on the unit ball.'
+    - name: Singularity.Arc.FrameSetting.ApproxSubring
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, approximating subrings of a frame setting: a closed subring of the ring of the frame containing the image of K, with a ring map from K prime close to the inclusion, monic integral equations for the flag vectors, and the subalgebra of the residues it reaches.'
+    - name: Singularity.Arc.FrameSetting.ApproxSubringWithCurve
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, approximating subrings of a frame setting: an approximating subring with null arcs of constant residue, no weight echelon basis of large bound with wound bounded relations, and an action of the isometries fixing the image of K that maps its unit ball into the bounded span of its Taylor series.'
