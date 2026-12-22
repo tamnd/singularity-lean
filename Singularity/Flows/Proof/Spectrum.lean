@@ -2,22 +2,28 @@
 Copyright (c) 2026 The singularity authors. All rights reserved.
 Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
+import Singularity.Flows.Proof.Spectrum.Amalgamation
 import Singularity.Flows.Proof.Spectrum.Basic
 import Singularity.Flows.Proof.Spectrum.Bijective
 import Singularity.Flows.Proof.Spectrum.Closure
 import Singularity.Flows.Proof.Spectrum.Connected
 import Singularity.Flows.Proof.Spectrum.Dense
+import Singularity.Flows.Proof.Spectrum.Evaluation
+import Singularity.Flows.Proof.Spectrum.FibreMatrix
 import Singularity.Flows.Proof.Spectrum.FiniteAdjoin
 import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.ImmediateClosed
 import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
+import Singularity.Flows.Proof.Spectrum.PathLifting
 import Singularity.Flows.Proof.Spectrum.PointField
 import Singularity.Flows.Proof.Spectrum.RootApproximation
+import Singularity.Flows.Proof.Spectrum.RootCoefficients
 import Singularity.Flows.Proof.Spectrum.Tower
 import Singularity.Flows.Proof.Spectrum.Transitivity
 import Singularity.Flows.Proof.Spectrum.TypeFour
 import Singularity.Flows.Proof.Spectrum.TypeTwo
+import Singularity.Flows.Proof.Spectrum.TypeTwoPath
 
 /-!
 # Tensor spectra of valued fields
@@ -25,8 +31,10 @@ import Singularity.Flows.Proof.Spectrum.TypeTwo
 The tensor spectrum of two valued fields over a common subfield, for input (f) of step ET of item
 F33 of the plan for the proof of Statement F (issue #1434): the spectrum, its points as
 valuations and its compactness (`Spectrum/Basic.lean`), the case of a field equal to the base
-(`Spectrum/Bijective.lean`), two connectedness criteria for compact sets, for directed
-intersections and through fibres (`Spectrum/Connected.lean`), the valued field of a point
+(`Spectrum/Bijective.lean`), the values of points on sums of pure tensors and a comparison of
+multiplicative functions over an integral ring map (`Spectrum/Evaluation.lean`), two
+connectedness criteria for compact sets, for directed intersections and through fibres
+(`Spectrum/Connected.lean`), the valued field of a point
 (`Spectrum/PointField.lean`), the spectrum along an isometric map of the left factor, with
 connectedness passing down it under amalgamation of valued fields (`Spectrum/LeftMap.lean`),
 connectedness from finitely generated subfields (`Spectrum/FiniteAdjoin.lean`) and up a purely
@@ -45,8 +53,18 @@ field has connected spectra once the fields algebraic over one generator have th
 tower of such fields and their limits (`Spectrum/Tower.lean`).
 An immediate spherically complete extension of an algebraically closed field, with a valuation
 that takes every value, is algebraically closed (`Spectrum/ImmediateClosed.lean`).
+Multiplication by a tensor over the generator of a finite extension (`Spectrum/FibreMatrix.lean`)
+and the values of the coefficients of a split polynomial (`Spectrum/RootCoefficients.lean`).
 For a simple extension, the spectrum is not empty under amalgamation, tensors have base
 denominators, and the distance to the base is a limit of distances (`Spectrum/TypeTwo.lean`).
+Under amalgamation of valued fields, each point of the spectrum of a simple transcendental
+extension is joined by a path of Gauss valuations to a point that does not depend on it, so the
+spectrum is connected (`Spectrum/TypeTwoPath.lean`).
+Valued fields amalgamate, through a point of the tensor spectrum of complete fields over the
+completion of the base (`Spectrum/Amalgamation.lean`).
+A compact set is connected when the paths in its image that end at one point lift to it, and
+a continuous map injective on a compact set sends the points outside an open set away from the
+image of a point inside (`Spectrum/PathLifting.lean`).
 
 ## Source
 

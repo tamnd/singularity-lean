@@ -606,6 +606,7 @@ import Singularity.Frames.ClassCorrectionDS
 import Singularity.Frames.SliceIdealControl
 import Singularity.Frames.SliceGluingAssembly
 import Singularity.Frames.SliceGluingDischarge
+import Singularity.Frames.SliceStep
 import Singularity.Frames.WallTranslationDichotomy
 import Singularity.Control.ChartEquivLifting
 import Singularity.Frames.WallTranslationCentre
@@ -620,6 +621,7 @@ import Singularity.Scheme.NormalizedBlowupFactor
 import Singularity.Frames.WallFracModel
 import Singularity.Frames.FlowGauss
 import Singularity.Frames.ChainGauss
+import Singularity.Frames.ValuativeChartsCodim
 import Singularity.Frames.MaxGauss
 import Singularity.Frames.MaxGaussKernel
 import Singularity.Frames.VisibleClosed
@@ -667,6 +669,7 @@ import Singularity.Frames.CubeAuxFunctionField
 import Singularity.Frames.CubeSkeletonModel
 import Singularity.Frames.CubeSkeletonRefine
 import Singularity.Frames.StratumClosure
+import Singularity.Frames.StratumDatum
 import Singularity.Frames.CubeGaussValue
 import Singularity.Frames.CubeKernelValue
 import Singularity.Frames.CubeGaussContinuity
@@ -740,6 +743,7 @@ import Singularity.Frames.NormalizationWeightGerm
 import Singularity.Frames.NormalizationBoundary
 import Singularity.Frames.NormalizationRegular
 import Singularity.Frames.NormalizationFlowWeight
+import Singularity.Frames.ClosureFrameNormalization
 import Singularity.Frames.BallTube
 import Singularity.Frames.BallTubeReduction
 import Singularity.Frames.BallBoundary
@@ -776,6 +780,7 @@ import Singularity.Frames.BallFlowCommute
 import Singularity.Frames.BallCoeffStable
 import Singularity.Frames.GaussReduction
 import Singularity.Frames.GaussReductionCodim
+import Singularity.Frames.GaussReductionCodimFlat
 import Singularity.Frames.CubeConclusionBoxes
 
 /-!

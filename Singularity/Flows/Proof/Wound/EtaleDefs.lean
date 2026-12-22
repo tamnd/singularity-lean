@@ -177,10 +177,10 @@ def ExistsLimitFrame : Prop :=
     ∃ B, IsLowerTriangularOver ⊤ c B ∧
       ∀ r, 1 < r → ∃ n₀, ∀ n, n₀ ≤ n → MatrixDistLe w (A n) B r
 
-/-- **ET3: maximal immediate extensions.** Every valued field has an isometric immediate
-extension that is spherically complete. -/
+/-- **ET3: maximal immediate extensions.** Every valued field of characteristic `p` has an
+isometric immediate extension that is spherically complete. -/
 def ExistsMaximalImmediateExtension : Prop :=
-  ∀ (C : Type u) [Field C] (v : Valuation C ℝ≥0), ∃ (M : Type u) (_ : Field M)
+  ∀ (C : Type u) [Field C] [CharP C p] (v : Valuation C ℝ≥0), ∃ (M : Type u) (_ : Field M)
     (w : Valuation M ℝ≥0) (f : C →+* M), (∀ x, w (f x) = v x) ∧ IsSphericallyComplete w ∧
     ∀ x : M, x ≠ 0 → ∃ c, w (x - f c) < w x
 
