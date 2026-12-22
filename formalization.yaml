@@ -139060,3 +139060,15 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the values at the flag vectors of the points of the curve that are bounded, close to the inclusion on K prime and close to the inclusion on the image of K are, up to less than 1, taken from a countable set.'
+    - name: Singularity.LargeField.valuation_eval_sub_eval_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, the separable subextension step, Newton root: a polynomial over the valuation ring of w is 1-Lipschitz on the valuation ring: |g(x) - g(y)| is at most |x - y|. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.newton_step
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, the separable subextension step, Newton root: for g over the valuation ring and x of value at most 1 with |g(x)| < 1 and |g''(x)| = 1, the Newton step x - g(x)/g''(x) has value at most 1, moves x by |g(x)|, squares the value of g and keeps |g''| = 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.exists_root_of_valuation_eval_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, the separable subextension step, Newton root: for w sequentially complete and K1 a closed subfield, a polynomial g with coefficients in K1 of value at most 1 and a point a of K1 of value at most 1 with |g(a)| < 1 and |g''(a)| = 1, g has a root t in K1 with |t - a| < 1 and |g''(t)| = 1. By Newton''s method. The axioms are propext, Classical.choice and Quot.sound.'
