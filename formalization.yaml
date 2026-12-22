@@ -12529,6 +12529,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). On level 2, the flow move in the opposite direction undoes the flow move. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.extendToHensel_flowPt_eq_flowStage
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6b1: the twist word of the level moves, Singularity/Charts/Tower/LevelTwistWord.lean). For a regular local chart C2 and a centred point of the product chart of C2 and a, the chosen extension to H(C2, a) of the flow point of the point along a flow of an isometric family is the flow stage of that flow at the chosen extension of the point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.extendToHensel_movedPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6b1: the twist word of the level moves, Singularity/Charts/Tower/LevelTwistWord.lean). For an action lift T of a Henselian point action and a centred point of the product chart of C2 and a, the chosen extension of the moved point at an input s is the Theta stage of T at the chosen extension of the point and the input given by the value of the point at nu times s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.levelPsi
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6b1: the twist word of the level moves, Singularity/Charts/Tower/LevelTwistWord.lean). The pushed twist relation of a family t at a point of the product chart of C1 over level data: the point lies on level 6, and (s, s2) is a zero of the twist system of t with its coefficients read at the lift of the point to D 6. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.psi_def_of_levels
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6b1: the twist word of the level moves, Singularity/Charts/Tower/LevelTwistWord.lean). The psi_def field of the chart tower at D 7: for a centred point of D 7 and a map that agrees with its chosen extension on H(D 7, a), a zero of the twist system read by the map gives the pushed twist relation at the restriction of the point, and a zero of the system with the coefficients flowed in the direction false gives it at the flow move of the restriction. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.levelWord_eq_twistWord
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6b1: the twist word of the level moves, Singularity/Charts/Tower/LevelTwistWord.lean). Over level data, start at a centred point of D (m + 4) and take the flow point in the direction true, the moved point of T (m + 2) true, the flow point in the direction false and the moved point of T m false. The chosen extension of the last point is the twist word at the chosen extension of the start point, with the unit factors of the flows on nu (m + 2) and nu m and of T (m + 2) true on nu m. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.exists_absVal_act_add_sub_le
       kind: theorem
       status: proved
