@@ -109,6 +109,7 @@ import Singularity.Frames.CubeModelExists
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
 import Singularity.Frames.WeightedChart
+import Singularity.Frames.WeightedChartCut
 import Singularity.Frames.FlowIntegralClosure
 import Singularity.Frames.NormalizedBlowupTrans
 import Singularity.Frames.CubeCells
@@ -212,6 +213,7 @@ import Singularity.Frames.OneBlowupMain
 import Singularity.Frames.ReductionMain
 import Singularity.Frames.PropertyRCases
 import Singularity.Frames.ChartBlowup
+import Singularity.Frames.WeightedChartRadical
 import Singularity.Frames.LocalMonomialCharts
 import Singularity.Frames.GaussChartIdeal
 import Singularity.Frames.TorusReduction
@@ -864,6 +866,7 @@ import Singularity.Valuation.OpenCaseDimFour
 import Singularity.Valuation.TargetT
 import Singularity.Valuation.TargetTProof
 import Singularity.Valuation.ToricStepRegular
+import Singularity.Frames.ChartRegularityCriterion
 import Singularity.Valuation.InertiaField
 import Singularity.Valuation.DecompositionField
 import Singularity.Valuation.Extension
@@ -1678,3 +1681,5 @@ import Singularity.Frames.RegionRoundTube
 import Singularity.Frames.RegionRoundBall
 import Singularity.Frames.BallCoeffStable
 import Singularity.Frames.GradedAssociated
+import Singularity.Frames.StrictTransformPow
+import Singularity.Frames.ClosureGoodThreshold

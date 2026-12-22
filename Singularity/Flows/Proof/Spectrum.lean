@@ -16,8 +16,11 @@ import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.ImmediateClosed
 import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
+import Singularity.Flows.Proof.Spectrum.LiftRoots
 import Singularity.Flows.Proof.Spectrum.PathLifting
+import Singularity.Flows.Proof.Spectrum.Orthonormal
 import Singularity.Flows.Proof.Spectrum.PointField
+import Singularity.Flows.Proof.Spectrum.ProjectiveNorm
 import Singularity.Flows.Proof.Spectrum.RootApproximation
 import Singularity.Flows.Proof.Spectrum.RootCoefficients
 import Singularity.Flows.Proof.Spectrum.Tower
@@ -68,6 +71,12 @@ completion of the base (`Spectrum/Amalgamation.lean`).
 A compact set is connected when the paths in its image that end at one point lift to it, and
 a continuous map injective on a compact set sends the points outside an open set away from the
 image of a point inside (`Spectrum/PathLifting.lean`).
+Over a spherically complete field, an orthonormal family extends to one whose span holds a
+given finite set (`Spectrum/Orthonormal.lean`). The projective norm on a tensor product
+of valued fields is ultrametric, submultiplicative and definite, with value `wE x * wN n` on a
+pure tensor (`Spectrum/ProjectiveNorm.lean`).
+A ring map on an extension of `ρ(F)` that undoes `ρ` sends each element `l` to an element whose
+minimal polynomial over `F`, mapped by `ρ`, has `l` as a root (`Spectrum/LiftRoots.lean`).
 
 ## Source
 
