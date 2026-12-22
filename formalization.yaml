@@ -140252,6 +140252,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L8b (Singularity/Frames/ClosureFrameGlobalR.lean): let m be maximal in its level fibre and not valuative, b the bad ideal of the closure of its kernel point, w a point of the link of A_V over m and nu a normalization of the closure of the kernel point of w. Under the induction hypothesis CodimSmallerR at (A, d), the closure frame of step L6 built from these data has global property (R). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isIntegral_of_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: a ring map from an algebraic extension L of ρ(F) into P that undoes ρ on ρ(F) takes values integral over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Spectrum.isRoot_map_minpoly_of_lift
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: for a ring map τ from an extension L of ρ(F) into P that undoes ρ on ρ(F), every l in L is a root of the image under ρ of the minimal polynomial of τ(l) over F. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Monomialization.IsRegularLocalChart.exists_isEtaleCoordModel
       kind: theorem
       status: proved

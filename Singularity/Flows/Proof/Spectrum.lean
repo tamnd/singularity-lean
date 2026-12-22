@@ -16,6 +16,7 @@ import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.ImmediateClosed
 import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
+import Singularity.Flows.Proof.Spectrum.LiftRoots
 import Singularity.Flows.Proof.Spectrum.PathLifting
 import Singularity.Flows.Proof.Spectrum.Orthonormal
 import Singularity.Flows.Proof.Spectrum.OpenRestriction
@@ -77,6 +78,8 @@ Over a spherically complete field, an orthonormal family extends to one whose sp
 given finite set (`Spectrum/Orthonormal.lean`). The projective norm on a tensor product
 of valued fields is ultrametric, submultiplicative and definite, with value `wE x * wN n` on a
 pure tensor (`Spectrum/ProjectiveNorm.lean`).
+A ring map on an extension of `ρ(F)` that undoes `ρ` sends each element `l` to an element whose
+minimal polynomial over `F`, mapped by `ρ`, has `l` as a root (`Spectrum/LiftRoots.lean`).
 
 ## Source
 
