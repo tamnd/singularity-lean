@@ -138260,6 +138260,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-B4 A-6a: the twist coefficients, Singularity/Charts/Tower/TwistCoeff.lean). For pushed-action data P of isometric families over (K, a) and a monomial chart C of K, the twist data of P give a top p-degree D and coefficients c that lie in K(a) with absolute value at most 1, are top-normalized and carry the conjugation of the moves on the small zero locus; for every monomial chart E far enough up over C they lie in the ring of the product chart of E and a, with their backward flows in H(E, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.twistWord_subtype_eq_act
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6b2a1: the twist word at the inclusion, Singularity/Charts/Tower/TwistWordGauss.lean). Read at the inclusion of H(D4, a), the twist word of the flows of an isometric family, a lift of a point action Theta and a lift of its inverse Thetai is the action of Thetai at the second moved point, when the family moves the inclusion of K to the first point and moves the Theta action at the first point back to the second. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.topPt
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6b2a1: the twist word at the inclusion, Singularity/Charts/Tower/TwistWordGauss.lean). The top point of a point of the ring of the product chart of D4 and a: its extension to H(D4, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.isHenselFamily_topPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6b2a1: the twist word at the inclusion, Singularity/Charts/Tower/TwistWordGauss.lean). The top points of a Henselian family for the small elements of the ring of the product chart of D4 and a form a Henselian family for the open unit ball of H(D4, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.topPt_subtype
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-6b2a1: the twist word at the inclusion, Singularity/Charts/Tower/TwistWordGauss.lean). The top point of the inclusion of the ring of the product chart of D4 and a is the inclusion of H(D4, a). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.additivePolyEval_eq_sum_range
       kind: theorem
       status: proved
