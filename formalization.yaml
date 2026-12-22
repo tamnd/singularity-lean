@@ -952,6 +952,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. With K and H as above, two ring maps from K to K[[Y]] with the same constant terms that agree on elements whose images under H have linear coefficients of unit determinant are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Polydisc.HasConstantNorm.valuation_coeff_inv_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. If the constant term c of a series f is nonzero and dominates all its coefficients, every coefficient of the inverse of f has absolute value at most the inverse of the absolute value of c. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_isTaylorInBaseCoords_of_subring
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. If a subring R of the series in j variables is closed under the divided derivatives and contains the base coordinates and an inverse of their Jacobian, some Taylor map in these coordinates sends R into the series with coefficients in R. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_isTaylorInBaseCoords
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. For base coordinates bounded on the closed unit polydisc with a Jacobian of constant absolute value, some Taylor map in these coordinates sends bounded series to series with bounded coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.exists_isTaylorInBaseCoords_integral
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. For integral base coordinates whose Jacobian has constant term of absolute value 1, some Taylor map in these coordinates sends integral series to series with integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsTaylorInBaseCoords.eq_of_isTaylorInBaseCoords
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a perfect field of characteristic p, two Taylor maps in base coordinates whose Jacobian has nonzero constant term are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsTaylorInBaseCoords.isUnitBounded_coeff_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a perfect field, a Taylor map in bounded base coordinates with a Jacobian of constant absolute value sends bounded series to series with bounded coefficients. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.IsTaylorInBaseCoords.hasIntegralCoeffs_coeff_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Over a perfect field, a Taylor map in integral base coordinates whose Jacobian has constant term of absolute value 1 sends integral series to series with integral coefficients. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.PBasis.basisMonomial
       kind: definition
       status: proved
