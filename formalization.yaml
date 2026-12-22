@@ -17300,6 +17300,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Volume 10, Proposition 12.2.6 (node SG0V101209) in the form of the book: for a pair (X, B) over a field, the normalization nu, and the normalized blowup W of the normalization along J over the support of pi = B O, which factors through X1 = Bl^nu_pi, is regular and has an snc preimage of B, there is an ideal a on X with support B such that W is a strong resolution of (X, B) with center a. Lemma 12.2.2 on the normalization, the invertibility of pi on W and the power of pi in the conductor discharge the hypotheses of strongResolution_of_resolution_X1.'
+    - name: Singularity.radical_span_singleton_eq_of_weights
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step c5 (Lemma 11.13 of Volume 10, chart assembly): The radical identity of Step 3: in a local ring, if u phi0 = j, v j = phi0^n0, x_i = j^(3e) y_i, phi0^t2 = a + j^(2e) f'' with f'' in the maximal ideal and t2 at most 2e, a x_1 ... x_r lies in the radical of p, and p is a multiple of phi0 and of every y_i, then the radicals of p and of phi0 y_1 ... y_r agree. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.OneBlowup.ne_zero_of_le_radical
       kind: theorem
       status: proved
