@@ -4093,6 +4093,34 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. The step TaylorDataPointConjugate holds with no hypothesis, from the extension of isometric maps of small subfields to automorphisms of a big extension.'
+    - name: Singularity.Model.eq_of_valueAt_subst_eq_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Flat part of TaylorDataPreservesState: if sigma and sigma'' are integral without constant terms and substituting sigma into sigma'' gives the variables, then a maps to sigma(a) injectively on the open unit polydisc, over a spherically complete field.'
+    - name: Singularity.Model.PowerSeriesModel.subst_castLE_baseMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Flat part of TaylorDataPreservesState: if tau without constant terms turns S1.Phi(h) into S2.Phi(h) for two power series models, then the base components of tau turn the base map of S1 into extendVars of the base map of S2.'
+    - name: Singularity.Model.PowerSeriesModel.valueAt_baseMap_of_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Flat part of TaylorDataPreservesState: if sigma is integral without constant terms and turns the base map of S1 into that of S2, then the base values of S2 at a are the base values of S1 at sigma(a), over a spherically complete field.'
+    - name: Singularity.Model.PowerSeriesModel.subst_subst_eq_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Flat part of TaylorDataPreservesState: if tau turns S1.Phi into S2.Phi and tau'' turns S2.Phi back into S1.Phi, then substituting tau into tau'' gives the variables, since the composite fixes the virtual coordinates S2.Phi.'
+    - name: Singularity.Model.PowerSeriesModel.exists_subst_Φ_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Flat part of TaylorDataPreservesState: over a state frame, if the subfield of S1 lies in that of S2 and the two embeddings agree on it, an integral family tau without constant terms turns S1.Phi(h) into S2.Phi(h) for every h, by uniqueness of virtual coordinates.'
+    - name: Singularity.Model.PowerSeriesModel.exists_baseConjugate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Flat part of TaylorDataPreservesState: over a state frame, for two power series models with the same subfield over embeddings that agree on it, a unit polydisc automorphism sigma of the base variables without constant terms turns the base map of S1 into that of S2, and sigma is injective on the open unit polydisc.'
+    - name: Singularity.Model.PowerSeriesModel.exists_baseConjugate_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F26 of the plan for the proof of Statement F. Flat part of TaylorDataPreservesState: the same base conjugation for the model S.map chi along an isometric chi with chi o eta = eta'' on the common subfield.'
     - name: Singularity.Model.IsGradedPBasis.prod_mem_baseField
       kind: theorem
       status: proved

@@ -9,6 +9,7 @@ import Singularity.Flows.Proof.Level.Isometric.AutomorphismIntegral
 import Singularity.Flows.Proof.Level.Isometric.BaseChange
 import Singularity.Flows.Proof.Level.Isometric.CoordinateChange
 import Singularity.Flows.Proof.Level.Isometric.CountableCover
+import Singularity.Flows.Proof.Level.Isometric.BaseConjugate
 import Singularity.Flows.Proof.Level.Isometric.BaseDescent
 import Singularity.Flows.Proof.Level.Isometric.BaseDescentFibre
 import Singularity.Flows.Proof.Level.Isometric.BaseDescentRel
