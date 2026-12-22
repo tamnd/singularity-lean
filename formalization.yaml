@@ -140328,6 +140328,62 @@ status:
       kind: structure
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F31, deck groups of a frame setting: an infinite frame deck group with an increasing chain of finite normal subgroups covering it, each intertwined by contracting lifts along an induced pair of every isometry fixing the image of K.'
+    - name: Singularity.Arc.TensorTaylorData
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: virtual coordinates of a field over an embedding, a subfield containing its image and a Taylor map of that subfield in the same variables that restricts to the virtual coordinates.'
+    - name: Singularity.Arc.TensorTaylorData.HasTensorNormAll
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the tensor norm condition of the Taylor data at every Frobenius level.'
+    - name: Singularity.Hull.TangentSetting.dropInr
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the substitution that keeps the first n variables and sets the last n prime variables to 0.'
+    - name: Singularity.Hull.TangentSetting.constantCoeff_dropInr
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the substituted series have constant term 0.'
+    - name: Singularity.Hull.TangentSetting.hasSubst_dropInr
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the substitution is admissible.'
+    - name: Singularity.Hull.TangentSetting.tayFin
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the Taylor map of a tangent setting in the first n variables, with the last n prime variables set to 0.'
+    - name: Singularity.Hull.TangentSetting.tayFin_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the Taylor map in the first n variables is the substitution applied to the Taylor map.'
+    - name: Singularity.Hull.TangentSetting.constantCoeff_tayFin
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the Taylor map in the first n variables has constant terms the identity.'
+    - name: Singularity.Hull.TangentSetting.valuation_coeff_tayFin_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the coefficients of the Taylor map in the first n variables are bounded by the absolute value.'
+    - name: Singularity.Hull.TangentSetting.tayFin_η
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: on the image of K the Taylor map in the first n variables is the expansion of the tangent setting.'
+    - name: Singularity.Hull.TangentSetting.toTensorTaylorData
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the Taylor data of a tangent setting whose expansion is a system of virtual coordinates.'
+    - name: Singularity.Model.LevelData.toTensorTaylorData
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the Taylor data of a level, from the virtual coordinates of its model and the Taylor map of KKj.'
+    - name: Singularity.Model.LevelData.fieldRange_comp_val
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the image of the subfield of the model of a level is the model field.'
+    - name: Singularity.Model.LevelData.hasTensorNorm_of_tensorTaylorData
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the tensor norm condition for the Taylor data of a level gives the tensor norm input of the approximation condition of the level.'
     - name: Singularity.LinkFrame.trdeg_gaussBase
       kind: theorem
       status: proved
