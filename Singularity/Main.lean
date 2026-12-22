@@ -736,6 +736,8 @@ import Singularity.Frames.ClosureKernelLocal
 import Singularity.Frames.ClosureUniformLift
 import Singularity.Frames.ClosureUniform
 import Singularity.Frames.ClosureUniformStrict
+import Singularity.Frames.ClosureUniformThreshold
+import Singularity.Frames.ClosureUniformStrictThreshold
 import Singularity.Frames.ClosureFrameClass
 import Singularity.Frames.ClosureFrameGlobalR
 import Singularity.Frames.NormalizationWeight

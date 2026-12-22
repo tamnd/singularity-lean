@@ -138976,6 +138976,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c (Singularity/Frames/ClosureUniformStrict.lean): if m is maximal in its level fibre, b is the bad ideal of the closure of its kernel point, e^-M < |b|_m, J is stable and sigma is a stable ideal of A_V good at every link point of A_V where |I_{closure y} + pi_V| < 1, then a stable ideal of X controls J on an open neighbourhood of the level fibre of m in the link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.uniformNbhdLt
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13b with a threshold (Singularity/Frames/ClosureUniformThreshold.lean): the uniform neighbourhood with threshold theta of a level fibre for a stable log resolution of J(b + pi^M): the link points u of X with e^-M < |b + pi^M|_u and |K_d(c)|_u < theta |I|_u^d, where K_d(c) is the composite ideal of the maximal extension of an ideal c of the local frame A_V.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isOpen_uniformNbhdLt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13b with a threshold (Singularity/Frames/ClosureUniformThreshold.lean): the uniform neighbourhood with threshold theta is open in the link, since norms of ideal sheaves are continuous on the link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.idealNorm_lt_iff_of_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13b with a threshold (Singularity/Frames/ClosureUniformThreshold.lean): if the pull-back of K_d(c) along the resolution is (I O_Y)^d times the maximal extension of c, then for a link point v of A_V over a link point u of X, |c|_v < theta exactly when |K_d(c)|_u < theta |I|_u^d. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.levelFibre_subset_uniformNbhdLt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13b with a threshold (Singularity/Frames/ClosureUniformThreshold.lean): if J and b + pi^M are stable, e^-M < |b|_m, K_d(c) is stable with the pull-back property, and |c| < theta at every link point of A_V over m, then the level fibre of m lies in the uniform neighbourhood with threshold theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.exists_controlsAt_nhds_levelFibre_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13b with a threshold (Singularity/Frames/ClosureUniformThreshold.lean): if J and b + pi^M are stable, e^-M < |b|_m, sigma and c are stable ideals of A_V with |c| < theta at every link point of A_V over m, and sigma is good at every link point of A_V where |c| < theta, then a stable ideal of X controls J on an open neighbourhood of the level fibre of m in the link. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.coeffsIn_rescale_componentIdeal_singleton_sup_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c with a threshold (Singularity/Frames/ClosureUniformStrictThreshold.lean): if the flows keep the maximal ideal at xi, a flow integral of level N, rescaled by g^N where pi = (g) at x, keeps the stalk at x of the ideal of the closure of xi plus pi^n. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.isStable_componentIdeal_singleton_sup_boundary_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c with a threshold (Singularity/Frames/ClosureUniformStrictThreshold.lean): if every flow is integral, the ideal of the closure of xi is invariant and the flows keep the maximal ideal at xi, then the ideal of the closure of xi plus pi^n is stable. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isStable_componentIdeal_sup_boundary_pow_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c with a threshold (Singularity/Frames/ClosureUniformStrictThreshold.lean): if m is maximal in its level fibre and y is a point of V over its kernel point, the ideal of the closure of y plus pi_V^n is stable on A_V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.idealNorm_componentIdeal_sup_pow_of_liesOver
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c with a threshold (Singularity/Frames/ClosureUniformStrictThreshold.lean): if y is a point of V over the kernel point of m, then |I_{closure y} + pi_V^n|_u = e^-n at every link point u of A_V over m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.exists_controlsAt_nhds_levelFibre_of_isMaximalInFibre_of_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L13c with a threshold (Singularity/Frames/ClosureUniformStrictThreshold.lean): if m is maximal in its level fibre, b is the bad ideal of the closure of its kernel point, e^-M < |b|_m, J is stable and sigma is a stable ideal of A_V such that for some L, sigma is good at every link point of A_V where |I_{closure y} + pi_V^(L+1)| < e^-L, then a stable ideal of X controls J on an open neighbourhood of the level fibre of m in the link. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.ClosureFrame.L6Constraints.chainConditions
       kind: theorem
       status: proved
