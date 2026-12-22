@@ -138576,6 +138576,14 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part N6c: the tuple (a, c) over the image of K(u, b), Singularity/Charts/Proof/DescentGaussQb.lean). On a descent push with later Gauss variables b, the tuple (a, c) is Gauss of radius 1 over the image of the extension Qb of the push embedding to K(u, b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.isLetterMove_iff_mA
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N2a: letter moves through a centred point of the second chart, Singularity/Charts/Proof/DescentLetterMove.lean). Given a centred point of the product chart of C2 that a point induces, its letter moves are the extra letter moves mA of the restriction of that centred point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.exists_centredPt_C₂_of_ballPoint
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, part N2a, Singularity/Charts/Proof/DescentLetterMove.lean). A ball point of H(C, a) restricts to a centred point of the product chart of C2 when each |a j| is 1, the ring of C2 lies in that of C and the coordinates of C2 are monomials of C. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ballNearSubring
       kind: definition
       status: proved
