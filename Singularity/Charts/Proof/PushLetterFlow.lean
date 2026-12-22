@@ -20,6 +20,7 @@ Local monomialization of `K` and of `Q(K(u))`, the Gauss property of `a` over `K
 
 ## Main statements
 
+* `Charts.Descent.PushView.IsPushCoreView.absVal_c_div_u_le`: the bound `|c_i / u| ≤ ρ`.
 * `Charts.Descent.PushView.IsPushCoreView.exists_gΘ`: the pushed letter flow.
 
 ## The proofs
@@ -119,7 +120,7 @@ private theorem exists_shift (hk : IsLarge k κ)
     fun i => hja (Sum.inr i), fun i => by simpa using hja (Sum.inl i.succ)⟩
 
 /-- On a push, `|c_i / u| ≤ ρ`. -/
-private theorem absVal_c_div_u_le (i : Fin R.e) : absVal (P.c i / P.u) ≤ R.ρ := by
+theorem absVal_c_div_u_le (i : Fin R.e) : absVal (P.c i / P.u) ≤ R.ρ := by
   have h1 : absVal (P.c i) = 1 := by
     simpa using (isGaussTuple_cons_append_split (u := P.u) (s := P.s') (c := P.c)
       hP.gauss).absVal_eq (Sum.inr i)

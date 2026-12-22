@@ -7,12 +7,14 @@ import Singularity.Charts.ValuedFieldHahn
 import Singularity.Charts.Proof.TightFlat
 
 /-!
-# Clauses (3b) and (3c) of a solution read on an abstract field
+# Clauses (3a), (3b) and (3c) of a solution read on an abstract field
 
 This file is step FG-3 of item PC.7g of the plan for Statement P (issue #1432). Let `S` be a candidate solution of a datum `D` of Statement C, with field `K(u) ⊆ Ω`, and let `ι' : K' → Ω` be a `k`-embedding of a field `K'` onto `K(u)` with `|ι' a| = v(a)` for an absolute value `v` of `K'`. Each translation `α'_l` of `S` is read on `K'` through `ι'` (`pullbackα`), and its rescaling by the new variable `u_{ℓ(l)}` is read as the rescaling by `pullbackU`.
 
 * `IsFlatSolution.isPushCarried_pullbackα`: clause (3b) of a solution of `C♭` gives `ValuedField.IsPushCarried` at the chart `S.C` read through `ι'`.
 * `IsTightFlatSolution.isPushVisible_pullbackα`: clause (3c) of a tight-flat solution, at a marked translation below its cap, gives `ValuedField.IsPushVisible` there.
+* `IsSolution.isPushVisible_pullbackα`: the same for a solution of Statement C, at any translation below its cap.
+* `IsSolution.c_lt_of_not_isNormNonincreasingAt`: the strict bound of clause (3a) of a solution of Statement C, with the translation `α_l` read on an abstract field `K₀` through an isometric embedding `ι₀` onto `K`. The two notions of norm-nonincreasing agree through `ι₀` (`Charts.isNormNonincreasingAt_iff_of_coeff`).
 
 The rescaled map is `rescale (pullbackU l) ∘ pullbackα l`, the shape of `β` in `PushVisibleAt` (`Frames/PushVisible.lean`). Both proofs move each coefficient through `ι'` (`apply_coeff_rescale_pullbackα`) and the ring of the chart through `mem_chartRing_toValuedField_iff`.
 
@@ -25,6 +27,33 @@ Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See `NOTI
 -/
 
 universe u
+
+open NNReal
+
+namespace Singularity.Charts
+
+variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ] {K₀ : Type u} [Field K₀]
+  [Algebra k K₀] {v₀ : ValuedField.AbsValue k K₀}
+
+/-- Norm-nonincreasing read on an abstract field: let `ι₀ : K₀ → Ω` be a `k`-embedding onto `L ⊆ Ω` with `|ι₀ a| = v₀(a)`, and let `β : K₀ → K₀⟦X⟧` have the coefficients of `α : L → L⟦X⟧` through `ι₀`. Then `β` is norm-nonincreasing at `s` for `v₀` if and only if `α` is norm-nonincreasing at `s`. -/
+theorem isNormNonincreasingAt_iff_of_coeff {L : IntermediateField k (HahnSeries ℝ κ)}
+    (ι₀ : K₀ →ₐ[k] HahnSeries ℝ κ) (hrange₀ : ι₀.fieldRange = L)
+    (hι₀ : ∀ a, absVal (ι₀ a) = v₀.val a) {α : L → PowerSeries L} {β : K₀ → PowerSeries K₀}
+    (hβ : ∀ f e, ι₀ (PowerSeries.coeff e (β f)) = seriesCoeff L α e (ι₀ f)) (s : ℝ≥0) :
+    ValuedField.IsNormNonincreasingAt v₀ β s ↔ IsNormNonincreasingAt L α s := by
+  have hmem : ∀ a, ι₀ a ∈ L := fun a => by
+    rw [← hrange₀]
+    exact AlgHom.mem_fieldRange.2 ⟨a, rfl⟩
+  refine ⟨fun h f e => ?_, fun h a e => ?_⟩
+  · obtain ⟨a, ha⟩ := AlgHom.mem_fieldRange.1
+      (by rw [hrange₀]; exact f.2 : (f : HahnSeries ℝ κ) ∈ ι₀.fieldRange)
+    rw [← ha, ← hβ, hι₀, hι₀]
+    exact h a e
+  · have := h ⟨ι₀ a, hmem a⟩ e
+    change absVal (seriesCoeff L α e (ι₀ a)) * s ^ e ≤ absVal (ι₀ a) at this
+    rwa [← hβ, hι₀, hι₀] at this
+
+end Singularity.Charts
 
 namespace Singularity.Charts.Datum.Solution
 
@@ -114,5 +143,38 @@ theorem IsTightFlatSolution.isPushVisible_pullbackα
     · rw [← hι, apply_coeff_rescale_pullbackα, h1]
   · refine ⟨e, he, Or.inr ⟨i, ?_⟩⟩
     rw [← hι, map_div₀, apply_coeff_rescale_pullbackα, (apply_toValuedField_coord hC).1 i, h1]
+
+/-- Clause (3c) read on `K'`: for a solution of Statement C and a translation `α_l` below its cap, the translation `α'_l`, rescaled by its new variable and read on `K'`, is visible at the chart `S.C` read through `ι'`. -/
+theorem IsSolution.isPushVisible_pullbackα {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop}
+    (hS : S.IsSolution G) {l : Fin D.m} (hc : S.c (S.ℓ l) < D.cap l) :
+    ValuedField.IsPushVisible v (S.C.toValuedField ι')
+      ((PowerSeries.rescale (S.pullbackU ι' hrange l)).comp (S.pullbackα ι' hrange l)) := by
+  have hC : IsRegularLocalChart ι'.fieldRange S.C := by
+    rw [hrange]
+    exact hS.chart.toIsRegularLocalChart
+  obtain ⟨e, he, ⟨f', hf', h1⟩ | ⟨i, h1⟩⟩ := hS.visible l hc
+  · obtain ⟨f, rfl⟩ := AlgHom.mem_fieldRange.1 (localRing_le_fieldRange hC.model.2.1 hf')
+    refine ⟨e, he, Or.inl ⟨f, ?_, ?_⟩⟩
+    · exact (mem_chartRing_toValuedField_iff hι hC.model.2.1 hC.model.2.2.2).2 hf'
+    · rw [← hι, apply_coeff_rescale_pullbackα, h1]
+  · refine ⟨e, he, Or.inr ⟨i, ?_⟩⟩
+    rw [← hι, map_div₀, apply_coeff_rescale_pullbackα, (apply_toValuedField_coord hC).1 i, h1]
+
+end Singularity.Charts.Datum.Solution
+
+namespace Singularity.Charts.Datum.Solution
+
+variable {k : Type u} [Field k] {κ : Type u} [Field κ] [Algebra k κ] {K₀ : Type u} [Field K₀]
+  [Algebra k K₀] {v₀ : ValuedField.AbsValue k K₀} {D : Datum k κ} {S : D.Solution}
+
+/-- Clause (3a) read on an abstract field: for a solution of Statement C, let `ι₀ : K₀ → Ω` be a `k`-embedding onto `K` with `|ι₀ a| = v₀(a)` and `β` the translation `α_l` read on `K₀` through `ι₀`. If `β` is not norm-nonincreasing at `s > 0` for `v₀`, the radius `c_{ℓ(l)}` is less than `γ s`. -/
+theorem IsSolution.c_lt_of_not_isNormNonincreasingAt
+    {G : (HahnSeries ℝ κ ≃+* HahnSeries ℝ κ) → Prop} (hS : S.IsSolution G)
+    (ι₀ : K₀ →ₐ[k] HahnSeries ℝ κ) (hrange₀ : ι₀.fieldRange = D.field)
+    (hι₀ : ∀ a, absVal (ι₀ a) = v₀.val a) {l : Fin D.m} {β : K₀ → PowerSeries K₀}
+    (hβ : ∀ f e, ι₀ (PowerSeries.coeff e (β f)) = seriesCoeff D.field (D.α l) e (ι₀ f))
+    {s : ℝ≥0} (hs : 0 < s) (hn : ¬ ValuedField.IsNormNonincreasingAt v₀ β s) :
+    S.c (S.ℓ l) < D.γ * s :=
+  hS.radius l s hs fun h => hn ((isNormNonincreasingAt_iff_of_coeff ι₀ hrange₀ hι₀ hβ s).2 h)
 
 end Singularity.Charts.Datum.Solution
