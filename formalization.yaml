@@ -138860,6 +138860,54 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part W: moves of the descent disc up to an isometry, Singularity/Charts/Proof/DescentDiscMoveIso.lean). If h moves the disc at a regular local chart C up to an isometry, then at every ball point pi of H(C, a) each monomial mu of C in that algebra has |pi(h mu)| = |mu|, and |pi(h m)| <= |mu| when m / mu lies in the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.torusMult_of_eq_none
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, parts E3, E4 and E5: the torus transfer of the descent chart, Singularity/Charts/Proof/DescentTorusTransfer.lean). The multiplier of a torus pattern is 1 at an entry the pattern leaves out. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.torusMult_true_of_eq_some
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, parts E3, E4 and E5: the torus transfer of the descent chart, Singularity/Charts/Proof/DescentTorusTransfer.lean). The forward multiplier of a torus pattern at an entry sent to l is 1 + a l. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.map_torusMult
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, parts E3, E4 and E5: the torus transfer of the descent chart, Singularity/Charts/Proof/DescentTorusTransfer.lean). An automorphism that fixes a fixes every multiplier of a torus pattern. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.torusMult_mul_torusMult_not
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, parts E3, E4 and E5: the torus transfer of the descent chart, Singularity/Charts/Proof/DescentTorusTransfer.lean). When each 1 + a l has absolute value 1, the forward and backward multipliers of a torus pattern are inverse. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.TransfersBalls
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, parts E3, E4 and E5: the torus transfer of the descent chart, Singularity/Charts/Proof/DescentTorusTransfer.lean). g transfers the ball points of H(C, a) to those of Hens(C) on the ring of C₁ with (u, b) adjoined: every ball point π of H(C, a) has a ball point ρ of Hens(C) with π ∘ g = g ∘ ρ there. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.HasTorusTransfer
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, parts E3, E4 and E5: the torus transfer of the descent chart, Singularity/Charts/Proof/DescentTorusTransfer.lean). Every torus pattern on (u, b) has a forward lift that, together with its inverse, transfers ball points at C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.IsTorusLift.symm
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, parts E3, E4 and E5: the torus transfer of the descent chart, Singularity/Charts/Proof/DescentTorusTransfer.lean). The inverse of a forward lift of a torus pattern is a backward lift of it. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.absVal_map_monomial_of_transfersBalls
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, parts E3, E4 and E5: the torus transfer of the descent chart, Singularity/Charts/Proof/DescentTorusTransfer.lean). An isometry g that transfers ball points keeps, at every ball point of H(C, a), the absolute value of each monomial of C in the ring of C₁ with (u, b) adjoined, met with the ring of C, and bounds by |μ| each m of that ring with m / μ in the ring of C. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.torusPattern
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, parts E3, E4 and E5: the torus transfer of the descent chart, Singularity/Charts/Proof/DescentTorusTransfer.lean). The pattern of a torus move along (u, b): none where it fixes an entry, else an l with g (ub i) = ub i * (1 + a l). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.map_ub_eq_of_isTorusLift
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, parts E3, E4 and E5: the torus transfer of the descent chart, Singularity/Charts/Proof/DescentTorusTransfer.lean). A torus move along (u, b) and a forward lift of its pattern agree on each entry of (u, b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.eqOn_adjoinTuple_of_isTorusLift
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, parts E3, E4 and E5: the torus transfer of the descent chart, Singularity/Charts/Proof/DescentTorusTransfer.lean). A torus move along (u, b) and a forward lift of its pattern agree on K(u, b)(a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.isStableAt_of_isTorusMove_of_lifts
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S11, parts E3, E4 and E5: the torus transfer of the descent chart, Singularity/Charts/Proof/DescentTorusTransfer.lean). If every torus pattern has a forward lift stable at a monomial chart C of K(u, b), every torus move along (u, b) is stable at C. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.eq_of_subst_towerSubst_eq
       kind: theorem
       status: proved
