@@ -380,6 +380,7 @@ import Singularity.Charts.Proof.TightAxisHensel
 import Singularity.Charts.Proof.TightAxisHenselTail
 import Singularity.Charts.Proof.PoleDivisibleCore
 import Singularity.Charts.Proof.PoleDivisibleProof
+import Singularity.Charts.Proof.TightAxisIntegral
 
 /-!
 # The proof of Statement C
@@ -743,4 +744,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.TightAxisHenselTail`: the tails of a Hensel generator (item C-S12-2c-2). For an isometric axis family `Φ` of `β` at `v a_{i₀}` with `0 < |v| < 1` and `|a_{i₀}| ≤ 1`, a polynomial model `(t, θ, P)` of `β`, and a Hensel closed subring `H` holding `v`, `a_{i₀}` and the local ring of `k[t, θ]`, every tail `(Φ(θ) - Σ_{e < E} coeff_e β(θ) (v a_{i₀})^e) / v^E` lies in `H`, by Newton's lemma over `H` (`Charts.IsAxisFamily.tail_div_mem_of_isPolynomialModel`); for axis data, with `H = H(C, a)`.
 * `Singularity.Charts.Proof.PoleDivisibleCore`: poles at the coordinates of a regular local chart. If a series `s` in `v a_{i₀}` with coefficients `d_e` has all its tails in `H(C, a)` and `s / ∏_j z_j^{n_j} ∈ H(C, a)`, then `v^e d_e / ∏_j z_j^{n_j} ∈ R` for every `e`, one factor `z_i` at a time by points of `R` that kill `z_i` (`Charts.IsRegularLocalChart.div_z_mem_of_pole`, `Charts.IsRegularLocalChart.pole_core`).
 * `Singularity.Charts.Proof.PoleDivisibleProof`: pole divisibility of regular local charts. For a regular local chart `C` of `L` and a Gauss tuple `a` of radius `1` over `L`, when the transcendence degree of `κ` over `k` exceeds `ℵ₀` and `#k`, the pair `(C, a)` is pole divisible; a general monomial is brought to a monomial in the coordinates by clearing its negative exponents and its unit (`Charts.IsRegularLocalChart.isPoleDivisible`).
+* `Singularity.Charts.Proof.TightAxisIntegral`: the integral clauses at a tight axis (item C-S12-2). For a regular local chart `C` of `K(u)` with `(C, a)` pole divisible and `g'_{fam l}` isometric and stable at `C`, the scaled coefficients `v^e coeff_e α'_l(f)` at `v = T_{var l}` lie in `R` for `f ∈ R`, and so do `v^e coeff_e α'_l(z_i) / z_i`, given generators `G₀ ⊆ R_l ∩ L` and `Z ⊆ K` of a ring over which `C` has monomial denominators, with coefficients in `R` and tails in `H(C, a)`.
 -/
