@@ -13,7 +13,7 @@ import Singularity.Flows.Proof.Polydisc.IntegralSeries
 /-!
 # Taylor maps in base coordinates
 
-This file constructs the Taylor maps in base coordinates of items F25 and F34 of the plan for
+This file constructs the Taylor maps in base coordinates of item F36 (Vis) of the plan for
 Statement F (issue #1434), and shows that they keep bounded and integral series.
 
 Let `β_1, …, β_j` be series in `j` variables over a field `P` whose Jacobian determinant `J` is a

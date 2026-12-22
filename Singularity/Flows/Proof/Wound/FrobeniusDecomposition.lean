@@ -8,8 +8,8 @@ import Singularity.Flows.Proof.Level.Isometric.TaylorMap
 /-!
 # Ring maps into series that agree on coordinates
 
-This file is the algebraic part of the Taylor map in base coordinates, imported by items F25 and
-F34 of the plan for Statement F (issue #1434).
+This file is the algebraic part of the Taylor map in base coordinates, imported by item F36 (Vis)
+of the plan for Statement F (issue #1434).
 
 Let `K` be a ring of characteristic `p` with `K = K^p[x]` for elements `x_1, …, x_j`, and let
 `H : K → K[[Y]]` be a ring map with constant terms the identity and `H(x_m) = x_m + Y_m`, for

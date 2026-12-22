@@ -11,7 +11,8 @@ import Singularity.Flows.Proof.Level.Isometric.BaseChange
 /-!
 # Coefficient bounds for Taylor maps in base coordinates
 
-This file proves the coefficient bound of item F34 of the plan for Statement F (issue #1434):
+This file proves the coefficient bound of item F36 (Vis) of the plan for Statement F
+(issue #1434):
 over a large field, if the base map `β` is homogeneous and a bound on the constant terms of one
 coefficient of a Taylor map in the coordinates `β` holds for all integral series killed at a set of
 indices, the same bound holds for all coefficients.
