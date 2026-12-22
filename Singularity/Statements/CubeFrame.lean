@@ -71,17 +71,18 @@ end BethPoint
 
 namespace LinkFrame
 
-variable {k : Type u} [Field k]
+variable {k : Type u} [Field k] {md : DomMode}
 
 /-- A cube frame `A_S` of the link frame `A` for the finite set `S` of patching variables (Definition 11.1.7).
 
 * The variety is `X × 𝔸^S`: the projection `pr` and the coordinates `t_v` give an isomorphism with `𝔸(S; X)` over `X`.
 * The boundary is the pullback `π 𝒪` of the boundary of `A`.
 * The torus is `T × 𝔾_m^S`. Its stable affine open sets are the `U_x × 𝔸^S`, and `(K_S)_{(ℓ, a)} = K_ℓ t^a`.
-* The chain is the chain `c` of `A`, extended by fixing the `t_v`, followed by the translations `t_v ↦ t_v + T` of radius `e^(-N_v)`. -/
-structure CubeFrame (A : LinkFrame.{u} k) (S : Finset Patching.Var) where
+* The chain is the chain `c` of `A`, extended by fixing the `t_v`, followed by the translations `t_v ↦ t_v + T` of radius `e^(-N_v)`.
+* The frame `A_S` has the mode of `A`. In the mode `real` an old flow is read over the domain of `A`, and a translation is read everywhere. -/
+structure CubeFrame (A : LinkFrame.{u} k md) (S : Finset Patching.Var) where
   /-- The link frame `A_S`. -/
-  frame : LinkFrame.{u} k
+  frame : LinkFrame.{u} k md
   /-- The projection `X × 𝔸^S ⟶ X`. -/
   proj : frame.X ⟶ A.X
   /-- The coordinates `t_v`. -/
@@ -125,10 +126,18 @@ structure CubeFrame (A : LinkFrame.{u} k) (S : Finset Patching.Var) where
   closure_eq_top : Subfield.closure (Set.range ι ∪
     Set.range fun v => (frame.X.presheaf.germ ⊤ (genericPoint frame.X) trivial (coord v) :
       frame.X.functionField)) = ⊤
+  /-- In the mode `real`, the old flow `θ_i` of `A_S` has domain the preimage of the domain of `θ_i`. -/
+  domain_map : md = .real → ∀ i,
+    frame.flowDomain (Fin.cast chainLength_eq.symm (Fin.castAdd S.card i)) = proj ⁻¹' A.flowDomain i := by
+    intro h; cases h
+  /-- In the mode `real`, the translations have domain all of `X × 𝔸^S`. -/
+  domain_new : md = .real → ∀ v : S,
+    frame.flowDomain (Fin.cast chainLength_eq.symm (Fin.natAdd A.chainLength (order v))) = Set.univ := by
+    intro h; cases h
 
 namespace CubeFrame
 
-variable {A : LinkFrame.{u} k} {S : Finset Patching.Var}
+variable {A : LinkFrame.{u} k md} {S : Finset Patching.Var}
 
 /-- The absolute value `|t_v|_z` of the coordinate `t_v` at a point `z` of the link of `A_S`. -/
 noncomputable def coordNorm (C : A.CubeFrame S) (v : S) (z : C.frame.Link) : ℝ :=
@@ -223,11 +232,11 @@ def TaylorRadiusAt (p : ℕ) {X : Scheme.{u}} (π Ξ W : X.IdealSheafData) (P : 
 
 namespace LinkFrame
 
-variable {k : Type u} [Field k]
+variable {k : Type u} [Field k] {md : DomMode}
 
 namespace CubeFrame
 
-variable {A : LinkFrame.{u} k} {S : Finset Patching.Var}
+variable {A : LinkFrame.{u} k md} {S : Finset Patching.Var}
 
 /-- The stable chart relation `ρ(Ξ, W; z)` for ideal sheaves `Ξ` and `W` on `X_S` and a point `z` of the link of the cube frame `A_S` (Definition 11.1.8): the Taylor radius relation for the boundary `π_S` at the rescaled point `ẑ`, over the rescaled points of the link that lie in the link of `(X_S, π_S)`, that is with `|π_S| > 0` (see the module docstring). -/
 def StableChartRel (p : ℕ) (C : A.CubeFrame S) (Ξ W : C.frame.X.IdealSheafData)

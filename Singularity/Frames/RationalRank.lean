@@ -115,7 +115,7 @@ theorem card_le_of_linearIndependent_mem_span {T : Set ℝ} {D : ℕ}
 
 namespace LinkFrame
 
-variable {k : Type u} [Field k] (A : LinkFrame.{u} k)
+variable {k : Type u} [Field k] {md : DomMode} (A : LinkFrame.{u} k md)
 
 /-- The map `k → 𝒪_{X,z} → K` is the map `k → K` of the frame. -/
 theorem algebraMap_comp_toStalk (z : A.X) :

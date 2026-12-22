@@ -66,7 +66,7 @@ noncomputable def iterCoeff {K : Type*} [CommRing K] :
   | 0, _, _, f => f
   | _ + 1, θ, α, f => PowerSeries.coeff (α 0) (θ 0 (iterCoeff (Fin.tail θ) (Fin.tail α) f))
 
-variable {k : Type u} [Field k] (A : LinkFrame.{u} k)
+variable {k : Type u} [Field k] {md : DomMode} (A : LinkFrame.{u} k md)
 
 /-- The ring map `τ` is the expansion along the torus: `τ(f) = f ∏ (1 + X_i)^(ℓ_i)` for every `f ∈ K_ℓ`, stated without negative powers as `τ(f) ∏ (1 + X_i)^(ℓ_i⁻) = f ∏ (1 + X_i)^(ℓ_i⁺)`. -/
 def IsTorusExpansion (τ : A.X.functionField →+* MvPowerSeries (Fin A.rank) A.X.functionField) :

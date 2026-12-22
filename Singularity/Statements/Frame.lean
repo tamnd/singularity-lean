@@ -15,11 +15,12 @@ This file states the frames of Chapter 11: graded pairs (Definition 11.1.1), lin
 ## Main definitions
 
 * `toFunctionField f`: the map from `k` to the function field of an integral scheme `X` over `k`.
-* `LinkFrame k`: a link frame `A = (X, π, c)` over `k`: a normal integral variety with an action of a split torus, an invertible invariant boundary ideal `π` outside of which `X` is regular, and a chain `c` of flows with radii.
+* `LinkFrame k md`: a link frame `A = (X, π, c)` over `k` of mode `md` (`inert` if not given): a normal integral variety with an action of a split torus, an invertible invariant boundary ideal `π` outside of which `X` is regular, and a chain `c` of flows with radii.
 * `LinkFrame.n A` and `LinkFrame.j A`: the effective dimension `n(A) = trdeg_k K^T` and the torus rank `j(A) = rk M_X`.
 * `LinkFrame.IsInvariant A J`: the ideal sheaf `J` is stable under the torus.
 * `LinkFrame.IsStable A J`: `J` is a stable ideal of `A`.
-* `InDom D i z` and `OnDomain D P`: the flow `θ_i` is read at `z`, and a condition holds at every point of the link where it is read. `LinkFrame.Dom A i` and `LinkFrame.AllDom A`: the points where `θ_i` is read, and every flow is read everywhere.
+* `DomMode`: the domain mode of a frame. A frame of mode `inert`, the default, reads every flow at every point. A frame of mode `real` reads the flow `θ_i` only on its domain.
+* `InDom D i z md` and `OnDomain D P md`: the flow `θ_i` is read at `z`, and a condition holds at every point of the link where it is read, in the mode `md`. `LinkFrame.Dom A i` and `LinkFrame.AllDom A`: the points where `θ_i` is read, and every flow is read everywhere.
 * `LinkFrame.chainAt A z`: the chain as the frame reads it at `z`. `LinkFrame.flowAt A z` and `LinkFrame.HasGlobalChain A`: the flows seen through their domains, and every domain is all of `X`.
 * `LinkFrame.levelFibre A w`: the level fibre `Fib(w)`.
 * `LinkFrame.IsTrivial A`: `A` has the trivial torus and the trivial chain.
@@ -72,24 +73,38 @@ def IsGradedBy {Λ K : Type*} [AddCommGroup K] (weight : Λ → AddSubgroup K) (
 
 end FunctionField
 
-/-- The flow `θ_i` of a chain with domains `D` is read at the point `z`. Every point is read. -/
-@[reducible] def InDom {X : Type*} {n : ℕ} (_D : Fin n → Set X) (_i : Fin n) (_z : X) : Prop :=
-  True
+/-- The domain mode of a frame. In the mode `inert` the frame reads every flow at every point and
+the domains play no role. In the mode `real` the frame reads the flow `θ_i` only on its domain. -/
+inductive DomMode
+  /-- Every flow is read at every point. -/
+  | inert
+  /-- The flow `θ_i` is read only on its domain. -/
+  | real
+
+/-- The flow `θ_i` of a chain with domains `D` is read at the point `z`, in the mode `md`. In the
+mode `inert` every point is read. In the mode `real` the points of `D i` are read. -/
+@[reducible] def InDom {X : Type*} {n : ℕ} (D : Fin n → Set X) (i : Fin n) (z : X)
+    (md : DomMode := .inert) : Prop :=
+  match md with
+  | .inert => True
+  | .real => z ∈ D i
 
 /-- The condition `P i w` holds for every flow `θ_i` of a chain with domains `D` and every point `w`
-of the link at which `θ_i` is read (`InDom`). -/
-@[reducible] def OnDomain {X : Scheme.{u}} {π : X.IdealSheafData} {n : ℕ} (_D : Fin n → Set X)
-    (P : Fin n → LinkPoint X π → Prop) : Prop :=
-  ∀ i w, P i w
+of the link at which `θ_i` is read (`InDom`), in the mode `md`. -/
+@[reducible] def OnDomain {X : Scheme.{u}} {π : X.IdealSheafData} {n : ℕ} (D : Fin n → Set X)
+    (P : Fin n → LinkPoint X π → Prop) (md : DomMode := .inert) : Prop :=
+  match md with
+  | .inert => ∀ i w, P i w
+  | .real => ∀ i w, InDom D i w.centre .real → P i w
 
-/-- A link frame `A = (X, π, c)` over `k` (Definitions 11.1.1 and 11.1.4).
+/-- A link frame `A = (X, π, c)` over `k` of mode `md` (Definitions 11.1.1 and 11.1.4).
 
 * `X` is a normal integral variety over `k` with an action of the split torus `T = Spec k[ℤ^r]`, given by the weight decomposition `K_ℓ` of the function field `K` and by a cover of `X` by affine open sets `U_x ∋ x` whose rings of sections are graded.
 * The boundary `π` is an invertible ideal sheaf, stable under the torus, and `X` is regular outside its support.
-* The chain `c` is a family of ring maps `θ_i : K → K⟦T⟧` with radii `Λ_i > 0`. Each `θ_i` has constant term the identity, maps `K_ℓ` into `K_{ℓ + m χ_i}` in degree `m` for a character `χ_i` (C1), and satisfies, for every point `w` of the link `L(X, π)` at which `θ_i` is read and every `m ≥ 1`, `|θ_{i,m}(g)|_w Λ_i^m ≤ |π|_w` for every germ `g` of `π` at the centre of `w` (C3). Condition (C2), `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` for every `g` in the local ring at the centre of `w`, follows from (C3) and is not a field. Each flow `θ_i` carries an open domain, all of `X` by default; condition (C3) is read on it (`OnDomain`).
+* The chain `c` is a family of ring maps `θ_i : K → K⟦T⟧` with radii `Λ_i > 0`. Each `θ_i` has constant term the identity, maps `K_ℓ` into `K_{ℓ + m χ_i}` in degree `m` for a character `χ_i` (C1), and satisfies, for every point `w` of the link `L(X, π)` at which `θ_i` is read and every `m ≥ 1`, `|θ_{i,m}(g)|_w Λ_i^m ≤ |π|_w` for every germ `g` of `π` at the centre of `w` (C3). Condition (C2), `|θ_{i,m}(g)|_w Λ_i^m ≤ 1` for every `g` in the local ring at the centre of `w`, follows from (C3) and is not a field. Each flow `θ_i` carries an open domain, all of `X` by default; condition (C3) is read on it (`OnDomain`) in the mode `md`. In the default mode `inert` it is read at every point.
 
 The condition of the book that `θ_i` normalizes the later flows is not part of the structure (see the module docstring). -/
-structure LinkFrame (k : Type u) [Field k] where
+structure LinkFrame (k : Type u) [Field k] (md : DomMode := .inert) where
   /-- The variety. -/
   X : Scheme.{u}
   /-- The structure morphism to `Spec k`. -/
@@ -131,13 +146,13 @@ structure LinkFrame (k : Type u) [Field k] where
   constantCoeff_flow : ∀ i g, constantCoeff (flow i g) = g
   flow_weight : ∀ i, ∃ χ : Fin rank → ℤ, ∀ ℓ g (m : ℕ), g ∈ weight ℓ →
     coeff m (flow i g) ∈ weight (ℓ + (m : ℤ) • χ)
-  flow_boundary : OnDomain flowDomain fun i (w : LinkPoint X boundary) =>
+  flow_boundary : OnDomain flowDomain (fun i (w : LinkPoint X boundary) =>
     ∀ g ∈ stalkIdeal boundary w.centre, ∀ m : ℕ, 0 < m →
-      w.NormLE (coeff m (flow i (algebraMap _ _ g))) (w.idealNorm boundary / radius i ^ m)
+      w.NormLE (coeff m (flow i (algebraMap _ _ g))) (w.idealNorm boundary / radius i ^ m)) md
 
 namespace LinkFrame
 
-variable {k : Type u} [Field k] (A : LinkFrame k)
+variable {k : Type u} [Field k] {md : DomMode} (A : LinkFrame k md)
 
 attribute [instance] LinkFrame.isVariety LinkFrame.isIntegral
 
@@ -175,27 +190,30 @@ def IsInvariant (J : A.X.IdealSheafData) : Prop :=
 /-- The ideal sheaf `J` on `X` is a stable ideal of `A` (Definition 11.1.4): it is invariant under the torus, its support is contained in the support of `π`, and `|θ_{i,m}(f)|_w Λ_i^m ≤ |J|_w` for every flow `θ_i` of the chain, every point `w` of the link at which `θ_i` is read, every germ `f` of `J` at the centre of `w` and every `m ≥ 1`. -/
 def IsStable (J : A.X.IdealSheafData) : Prop :=
   A.IsInvariant J ∧ (J.support : Set A.X) ⊆ A.boundary.support ∧
-    OnDomain A.flowDomain fun i (w : A.Link) => ∀ f ∈ stalkIdeal J w.centre, ∀ m : ℕ, 0 < m →
-      w.NormLE (coeff m (A.flow i (algebraMap _ _ f))) (w.idealNorm J / A.radius i ^ m)
+    OnDomain A.flowDomain (fun i (w : A.Link) => ∀ f ∈ stalkIdeal J w.centre, ∀ m : ℕ, 0 < m →
+      w.NormLE (coeff m (A.flow i (algebraMap _ _ f))) (w.idealNorm J / A.radius i ^ m)) md
 
 /-- The set of points at which the frame reads its flow `θ_i` (`InDom`). -/
 def Dom (i : Fin A.chainLength) : Set A.X :=
-  {z | InDom A.flowDomain i z}
+  {z | InDom A.flowDomain i z md}
 
 /-- The frame reads every flow at every point. -/
 def AllDom : Prop :=
   ∀ i, A.Dom i = Set.univ
-
-/-- The flows of the chain as the frame reads them at the point `z`. -/
-@[reducible] noncomputable def chainAt (_z : A.X) :
-    Fin A.chainLength → (A.X.functionField →+* PowerSeries A.X.functionField) :=
-  A.flow
 
 /-- The flow `θ_i` seen at `z`: the flow `θ_i` if `z` lies in its domain `flowDomain i`, and the
 constant embedding `K → K⟦T⟧` otherwise. It reads the domain `flowDomain i` itself, not `Dom i`. -/
 noncomputable def flowAt (z : A.X) (i : Fin A.chainLength) :
     A.X.functionField →+* PowerSeries A.X.functionField :=
   open Classical in if z ∈ A.flowDomain i then A.flow i else PowerSeries.C
+
+/-- The flows of the chain as the frame reads them at the point `z`: the flows themselves in the
+mode `inert`, and the flows seen through their domains (`flowAt`) in the mode `real`. -/
+noncomputable def chainAt (z : A.X) :
+    Fin A.chainLength → (A.X.functionField →+* PowerSeries A.X.functionField) :=
+  match md with
+  | .inert => A.flow
+  | .real => A.flowAt z
 
 /-- The frame has a global chain: every flow `θ_i` has domain all of `X`. -/
 def HasGlobalChain : Prop :=

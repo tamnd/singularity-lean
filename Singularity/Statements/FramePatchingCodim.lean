@@ -40,19 +40,19 @@ namespace Singularity
 
 namespace LinkFrame
 
-variable {k : Type u} [Field k]
+variable {k : Type u} [Field k] {md : DomMode}
 
 /-- The induction hypothesis of the triple induction at the frame `A` with codimension bound `m`, for the class `𝒜`: every frame `B` of `𝒜` with `n(B) < n(A)`, or with `n(B) = n(A)`, `m ≥ 1` and codimension at most `m - 1` at every point of its link, or with `n(B) = n(A)`, `j(B) < j(A)` and codimension at most `m` at every point of its link, has global property (R). -/
-def CodimSmallerR (p : ℕ) (𝒜 : LinkFrame.{u} k → Prop) (A : LinkFrame.{u} k) (m : ℕ) : Prop :=
+def CodimSmallerR (p : ℕ) (𝒜 : LinkFrame.{u} k md → Prop) (A : LinkFrame.{u} k md) (m : ℕ) : Prop :=
   ∀ B, 𝒜 B → (B.n < A.n ∨ (B.n = A.n ∧ 1 ≤ m ∧ B.CodimLE (m - 1)) ∨
     (B.n = A.n ∧ B.j < A.j ∧ B.CodimLE m)) → B.HasGlobalR p
 
 namespace FrameSystem
 
-variable {p : ℕ} {A : LinkFrame.{u} k} (G : A.FrameSystem p)
+variable {p : ℕ} {A : LinkFrame.{u} k md} (G : A.FrameSystem p)
 
 /-- The clauses of the restated Statement P for the bound `m`. If `A` has codimension at most `m` at every point of its link and every frame of `𝒜` before `(A, m)` in the triple induction has global property (R) (`CodimSmallerR`), then P5 (extension), P6 (thickening) and P7 (family principalization) hold, and P4 (local boxes) and P8 (charts near the level fibre) hold at every point of `L_∅`. -/
-def CodimClauses (𝒜 : LinkFrame.{u} k → Prop) (m : ℕ) : Prop :=
+def CodimClauses (𝒜 : LinkFrame.{u} k md → Prop) (m : ℕ) : Prop :=
   A.CodimLE m → A.CodimSmallerR p 𝒜 m →
     G.sys.Extension ∧ G.sys.Thickening ∧ G.sys.FamilyPrincipalization ∧
       ∀ w, G.sys.LocalBoxAt w ∧ G.sys.ChartsNearFibreAt w
@@ -61,9 +61,11 @@ end FrameSystem
 
 end LinkFrame
 
-/-- The restated Statement `P_n(k)` (frame patching, map node SG0V10110G), over a field `k` of characteristic `p`. Assume that `k` is F-finite and assume Statements `M_n(k)`, `F_n(k)` and `C_n(k)`. Then there is a class `𝒜` of link frames over `k` that contains the trivial frames, in which every frame has codimension at most some `m` at every point of its link, and such that every frame `A` of `𝒜` with `n(A) ≤ n` has a patching system `G` (`LinkFrame.FrameSystem`, whose field `vis_res` is (V5)) with gluing P1, slice gluing P2, and the clauses `CodimClauses` for every bound `m`. -/
+/-- The restated Statement `P_n(k)` (frame patching, map node SG0V10110G), over a field `k` of characteristic `p`. Assume that `k` is F-finite and assume Statements `M_n(k)`, `F_n(k)` and `C_n(k)`. Then there is a class `𝒜` of link frames over `k` that contains the trivial frames, in which every frame has codimension at most some `m` at every point of its link, and such that every frame `A` of `𝒜` with `n(A) ≤ n` has a patching system `G` (`LinkFrame.FrameSystem`, whose field `vis_res` is (V5)) with gluing P1, slice gluing P2, and the clauses `CodimClauses` for every bound `m`.
+
+The frames of `𝒜` have the mode `real`: each flow is read only on its domain. A frame of the mode `inert`, which reads every flow everywhere, is a frame of the mode `real` with every domain all of `X`. So this hypothesis is weaker than the same statement over the frames of the mode `inert`, which implies it (`framePatchingCodimOver_of_inert`), and the theorems that assume it are stronger. -/
 def FramePatchingCodimOver (p n : ℕ) [Fact p.Prime] (k : Type u) [Field k] [CharP k p] : Prop :=
-  IsFFiniteField k p → LinkInputsOver p k n → ∃ 𝒜 : LinkFrame.{u} k → Prop, (∀ A, A.IsTrivial → 𝒜 A) ∧
+  IsFFiniteField k p → LinkInputsOver p k n → ∃ 𝒜 : LinkFrame.{u} k .real → Prop, (∀ A, A.IsTrivial → 𝒜 A) ∧
     (∀ A, 𝒜 A → ∃ m, A.CodimLE m) ∧
     ∀ A, 𝒜 A → A.n ≤ n → ∃ G : A.FrameSystem p,
       G.sys.Gluing ∧ G.sys.SliceGluing ∧ ∀ m, G.CodimClauses 𝒜 m

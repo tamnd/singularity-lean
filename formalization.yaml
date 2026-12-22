@@ -14384,7 +14384,7 @@ status:
     - name: Singularity.InDom
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): the flow theta_i of a chain with domains D is read at the point z. Today every point is read. AXIOMS_S1_InDom'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), domain switches of a link frame (step S1, reading every flow everywhere): the flow theta_i of a chain with domains D is read at the point z: every point in the mode inert, the default, and the points of the domain in the mode real. AXIOMS_S1_InDom'
     - name: Singularity.OnDomain
       kind: definition
       status: proved
@@ -109735,6 +109735,94 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Theorem 11.2.4 for the trivial frames from the restated Statement P (node SG0V10110G), item PC.0: the hypothesis of Theorem 12.3.1.'
+    - name: Singularity.DomMode
+      kind: definition
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), domain modes of a link frame (step F3): a frame of the mode inert, the default, reads every flow at every point, and a frame of the mode real reads the flow theta_i only on its domain.
+    - name: Singularity.LinkFrame.toReal
+      kind: definition
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): a frame of the mode inert as a frame of the mode real with every flow domain all of X.
+    - name: Singularity.LinkFrame.ofReal
+      kind: definition
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): a frame of the mode real that satisfies (C3) at every point as a frame of the mode inert.
+    - name: Singularity.LinkFrame.toReal_ofReal
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): a frame of the mode real with every flow domain all of X comes from a frame of the mode inert.
+    - name: Singularity.LinkFrame.false_of_isTrivial
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): a trivial frame has no flows.
+    - name: Singularity.LinkFrame.n_toReal
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): A and A.toReal have the same effective dimension.
+    - name: Singularity.LinkFrame.j_toReal
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): A and A.toReal have the same torus rank.
+    - name: Singularity.LinkFrame.isStable_toReal
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): A and A.toReal have the same stable ideals.
+    - name: Singularity.LinkFrame.chainAt_toReal
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): A.toReal reads the chain of A at every point.
+    - name: Singularity.LinkFrame.codimLE_toReal
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): A and A.toReal have the same codimension bounds at points of the link.
+    - name: Singularity.LinkFrame.hasGlobalR_of_toReal
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): global property (R) of A.toReal gives global property (R) of A.
+    - name: Singularity.LinkFrame.linkFrame_eq_inert
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): the default mode of a frame is inert.
+    - name: Singularity.LinkFrame.isStable_iff_of_inert
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): in the mode inert, a stable ideal satisfies its bound for every flow at every point.
+    - name: Singularity.LinkFrame.chainAt_eq_of_inert
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): in the mode inert, the chain read at a point is the chain.
+    - name: Singularity.LinkFrame.CubeFrame.toReal
+      kind: definition
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): a cube frame of A read over A.toReal.
+    - name: Singularity.LinkFrame.FrameSystem.toReal
+      kind: definition
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): the patching system of A read over A.toReal.
+    - name: Singularity.LinkFrame.exists_real_class
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): a class of frames of the mode inert with the clauses of the restated Statement P gives a class of frames of the mode real with the same clauses.
+    - name: Singularity.FramePatchingCodimInertOver
+      kind: definition
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): the restated Statement P over the frames of the mode inert.
+    - name: Singularity.FramePatchingCodimFlatInertOver
+      kind: definition
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): the restated Statement P with Statement C flat over the frames of the mode inert.
+    - name: Singularity.framePatchingCodimOver_of_inert
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): the restated Statement P over the frames of the mode inert implies the restated Statement P.
+    - name: Singularity.framePatchingCodimFlatOver_of_inert
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), frames of the mode real (step F3): the restated Statement P with Statement C flat over the frames of the mode inert implies the restated Statement P with Statement C flat.
+    - name: Singularity.hasGlobalR_of_framePatchingCodimOver_mode
+      kind: theorem
+      status: proved
+      note: Milestone M2, issue #1432. Statement P (node SG0V10110G), Theorem 11.2.4 for the class of the restated Statement P over the frames of either mode (step F3), item PC.0, by the triple induction on n, the codimension bound at points of the link and j.
     - name: Singularity.resolution_of_framePatchingCodimOver_charP
       kind: theorem
       status: proved

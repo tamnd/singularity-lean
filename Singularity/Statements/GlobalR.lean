@@ -26,10 +26,10 @@ namespace Singularity
 
 namespace LinkFrame
 
-variable {k : Type u} [Field k]
+variable {k : Type u} [Field k] {md : DomMode}
 
 /-- The link frame `A` has global property (R) (Definition 11.1.9). Let `J`, `a`, `b`, `I₀` be stable ideals of `A` and `0 < x' < x`, and assume that every point `w` of the link with `|a|_w ≤ x |b|_w` has a neighbourhood on which `I₀` controls `J`, `a` and `b`. Then there is a stable ideal `I` that controls `J` at every point of the link, and an open set `N` containing every point `w` with `|a|_w ≤ x' |b|_w` such that `I ∼_w I₀` for every `w ∈ N`. -/
-def HasGlobalR (p : ℕ) (A : LinkFrame k) : Prop :=
+def HasGlobalR (p : ℕ) (A : LinkFrame k md) : Prop :=
   ∀ J a b I₀ : A.X.IdealSheafData, A.IsStable J → A.IsStable a → A.IsStable b → A.IsStable I₀ →
     ∀ x' x : ℝ, 0 < x' → x' < x →
       (∀ w : A.Link, w.idealNorm a ≤ x * w.idealNorm b → ∀ᶠ w' in 𝓝 w,

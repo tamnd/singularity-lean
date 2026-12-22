@@ -55,7 +55,7 @@ end BethPoint
 
 namespace LinkFrame
 
-variable {k : Type u} [Field k] {A : LinkFrame.{u} k}
+variable {k : Type u} [Field k] {md : DomMode} {A : LinkFrame.{u} k md}
 
 /-- The boundary lies in the radical of a stable ideal, at every point: the support of a stable ideal lies in the support of the boundary. -/
 theorem stalkIdeal_boundary_le_radical {J : A.X.IdealSheafData} (hJ : A.IsStable J) (z : A.X) :
@@ -181,15 +181,19 @@ variable {S : Finset Patching.Var}
 
 /-- The cube frame reads an old flow at `z` only if `A` reads it at the projection of `z`. -/
 theorem inDom_old (C : A.CubeFrame S) (i : Fin A.chainLength) {z : C.frame.X}
-    (_h : InDom C.frame.flowDomain (Fin.cast C.chainLength_eq.symm (Fin.castAdd S.card i)) z) :
-    InDom A.flowDomain i (C.proj z) :=
-  trivial
+    (h : InDom C.frame.flowDomain (Fin.cast C.chainLength_eq.symm (Fin.castAdd S.card i)) z md) :
+    InDom A.flowDomain i (C.proj z) md := by
+  cases md
+  · trivial
+  · exact (Set.ext_iff.1 (C.domain_map rfl i) z).1 h
 
 /-- The cube frame reads an old flow at `z` if `A` reads it at the projection of `z`. -/
 theorem inDom_old' (C : A.CubeFrame S) (i : Fin A.chainLength) {z : C.frame.X}
-    (_h : InDom A.flowDomain i (C.proj z)) :
-    InDom C.frame.flowDomain (Fin.cast C.chainLength_eq.symm (Fin.castAdd S.card i)) z :=
-  trivial
+    (h : InDom A.flowDomain i (C.proj z) md) :
+    InDom C.frame.flowDomain (Fin.cast C.chainLength_eq.symm (Fin.castAdd S.card i)) z md := by
+  cases md
+  · trivial
+  · exact (Set.ext_iff.1 (C.domain_map rfl i) z).2 h
 
 end CubeFrame
 

@@ -57,7 +57,7 @@ theorem framePatchingCodimFlatOver_of_codimClauses {p n : ℕ} [Fact p.Prime] {k
       A.ChainConditions → A.n ≤ n → ∀ m, A.CodimLE m →
         A.CodimSmallerR p LinkFrame.ChainConditions m →
           ∀ w, (A.gaussFrameSystem hk).sys.ChartsNearFibreAt w) :
-    FramePatchingCodimFlatOver p n k := by
+    FramePatchingCodimFlatOver p n k := framePatchingCodimFlatOver_of_inert <| by
   intro hk hL
   refine ⟨LinkFrame.ChainConditions, fun A h => LinkFrame.chainConditions_of_isTrivial (A := A) h,
     fun A h => h.exists_codimLE, fun A hA hn => ⟨A.gaussFrameSystem hk, ?_, ?_, fun m hm hR => ?_⟩⟩

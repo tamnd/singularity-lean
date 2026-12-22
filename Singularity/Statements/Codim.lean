@@ -43,7 +43,7 @@ namespace Singularity
 
 namespace LinkFrame
 
-variable {k : Type u} [Field k] (A : LinkFrame.{u} k)
+variable {k : Type u} [Field k] {md : DomMode} (A : LinkFrame.{u} k md)
 
 /-- The map from `k` to the local ring of `X` at `z`. -/
 noncomputable def toStalk (z : A.X) : k →+* A.X.presheaf.stalk z :=

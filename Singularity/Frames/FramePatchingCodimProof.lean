@@ -5,6 +5,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Singularity.Frames.ChainConditions
 import Singularity.Frames.CubeControlBaseChange
 import Singularity.Frames.FrameSliceControl
+import Singularity.Frames.RealFrame
 import Singularity.Frames.WallTranslationDischarge
 import Singularity.Statements.FramePatchingCodim
 
@@ -81,7 +82,7 @@ theorem framePatchingCodimOver_of_codimClauses {p n : ℕ} [Fact p.Prime] {k : T
       A.ChainConditions → A.n ≤ n → ∀ m, A.CodimLE m →
         A.CodimSmallerR p LinkFrame.ChainConditions m →
           ∀ w, (A.gaussFrameSystem hk).sys.ChartsNearFibreAt w) :
-    FramePatchingCodimOver p n k := by
+    FramePatchingCodimOver p n k := framePatchingCodimOver_of_inert <| by
   intro hk hL
   refine ⟨LinkFrame.ChainConditions, fun A h => LinkFrame.chainConditions_of_isTrivial (A := A) h,
     fun A h => h.exists_codimLE, fun A hA hn => ⟨A.gaussFrameSystem hk, ?_, ?_, fun m hm hR => ?_⟩⟩

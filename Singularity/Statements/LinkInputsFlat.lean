@@ -99,10 +99,10 @@ def ChartsOverBoxesOfLinkInputsFlatFFiniteInDim (p n : ℕ) [Fact p.Prime] : Pro
 def NewFlowOfLinkInputsFlatFFiniteInDim (p n : ℕ) [Fact p.Prime] : Prop :=
   ∀ (k : Type u) [Field k] [CharP k p], IsFFiniteField k p → NewFlowOfLinkInputsFlatOver p n k
 
-/-- The restated Statement `P_n(k)` from Statement C♭. The body is that of `FramePatchingCodimOver`, with Statement C♭ in place of Statement C, so this statement is stronger than the old one (issue #1435, comment 7616726726). -/
+/-- The restated Statement `P_n(k)` from Statement C♭. The body is that of `FramePatchingCodimOver`, with Statement C♭ in place of Statement C, so this statement is stronger than the old one (issue #1435, comment 7616726726). The frames of `𝒜` have the mode `real`, as in `FramePatchingCodimOver`: this hypothesis is weaker than the same statement over the frames of the mode `inert`, which implies it (`framePatchingCodimFlatOver_of_inert`). -/
 def FramePatchingCodimFlatOver (p n : ℕ) [Fact p.Prime] (k : Type u) [Field k] [CharP k p] :
     Prop :=
-  IsFFiniteField k p → LinkInputsFlatOver p k n → ∃ 𝒜 : LinkFrame.{u} k → Prop,
+  IsFFiniteField k p → LinkInputsFlatOver p k n → ∃ 𝒜 : LinkFrame.{u} k .real → Prop,
     (∀ A, A.IsTrivial → 𝒜 A) ∧
     (∀ A, 𝒜 A → ∃ m, A.CodimLE m) ∧
     ∀ A, 𝒜 A → A.n ≤ n → ∃ G : A.FrameSystem p,
