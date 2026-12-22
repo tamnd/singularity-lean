@@ -53,6 +53,7 @@ import Singularity.Flows.Proof.Wound.HasseKernel
 import Singularity.Flows.Proof.Wound.HasseKernelChain
 import Singularity.Flows.Proof.Wound.HasseKernelSetting
 import Singularity.Flows.Proof.Wound.HasseKernelSubst
+import Singularity.Flows.Proof.Wound.FlowOfAction
 import Singularity.Flows.Proof.Wound.HomogeneousPderiv
 import Singularity.Flows.Proof.Wound.ImmediateTransfer
 import Singularity.Flows.Proof.Wound.InitialTransition
@@ -255,6 +256,8 @@ Lines through an arc and injectivity on flat level data are in `Proof/Wound/ArcL
 The algebraic part of the Taylor map in base coordinates for item F36 (Vis), that substitution into a tuple of series with an invertible linear part can be cancelled and that a ring map into series over a ring `K = K^p[x]` is fixed by its constant terms and its values on elements whose divided derivatives of order one have a unit determinant, is in `Proof/Wound/FrobeniusDecomposition.lean`.
 
 Taylor maps in base coordinates for item F36 (Vis), with their existence for bounded and integral base coordinates and their uniqueness over a perfect field, are in `Proof/Wound/TaylorExpansion.lean`.
+
+The reduction of item F41 without a good coordinate (`FlowOfNotWoundNoGood`) to two open hypotheses on the curve setting of a level, small lifts on the unit ball (`SmallLiftsAtLevel`) and the approximation condition (`ApproxAtLevel`), through the canonical lift of the frame, the moved bound of the action at frame settings and restricted series lifts, is in `Proof/Wound/FlowOfAction.lean`.
 
 ## Source
 
