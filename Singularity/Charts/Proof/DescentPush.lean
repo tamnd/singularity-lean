@@ -25,7 +25,7 @@ later Gauss variables `b` over the push together with a chart `R₁` of their im
 * `Charts.Descent.LaterGauss`, `Charts.Descent.LaterGauss.IsLater`: later Gauss variables `b` of
   radii `rb`, the extension `Qb` of `Q` to `K(u)(b)` and a monomial chart `R₁` of its image.
 * `Charts.Descent.LaterGauss.IsOver`, `Charts.Descent.LaterGauss.HasBallLifting`: a point of
-  `R₁` over a point of `C₁`, and the lifting of close points.
+  `R₁` over a point of `C₁`, and the lifting of close points into a unit ball.
 
 ## Source
 
@@ -179,12 +179,16 @@ def IsOver (π : ChartPt G.R₁ a) (Q₀ : ChartPt R.C₁ a) : Prop :=
     ∀ i (f₀ : (productChart R.C₁ a).ring) (f₁ : (productChart G.R₁ a).ring),
       (f₀ : Ω) = a i → (f₁ : Ω) = a i → Q₀ f₀ = π f₁
 
-/-- Ball lifting: a centred point of the product chart of `R₁` over `Q₀` lifts, for every `Q₁`
-close to `Q₀`, to a point over `Q₁` in its unit ball that keeps `u` and `b`. -/
+/-- Ball lifting: a centred point `π` of the product chart of `R₁` over `Q₀` lifts, for every `Q₁`
+close to `Q₀`, to a point `π'` over `Q₁` in the unit ball of `π` that keeps `u` and `b`. In the
+unit ball `π'` moves every element by less than `1`, and each coordinate `z i` of `R₁` by less
+than the value of `π` at it. -/
 def HasBallLifting (hG : G.IsLater) : Prop :=
   ∀ (π : ChartPt G.R₁ a) (Q₀ Q₁ : ChartPt R.C₁ a),
     IsCentredPt (ptTuple hG.chart.toIsRegularLocalChart a) π → G.IsOver π Q₀ → R.Close Q₀ Q₁ →
-      ∃ π' : ChartPt G.R₁ a, (∀ f, absVal (π' f - π f) < 1) ∧ G.IsOver π' Q₁ ∧
+      ∃ π' : ChartPt G.R₁ a, (∀ f, absVal (π' f - π f) < 1) ∧
+        (∀ i (f : (productChart G.R₁ a).ring), (f : Ω) = G.R₁.z i →
+          absVal (π' f - π f) < absVal (π f)) ∧ G.IsOver π' Q₁ ∧
         ∀ f : (productChart G.R₁ a).ring, (f : Ω) ∈ Set.range G.ub → π' f = π f
 
 end LaterGauss
