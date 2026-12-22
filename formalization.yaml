@@ -132299,7 +132299,7 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.DirectionData.PushVisibleAt
       kind: definition
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the visibility at the pushed point: the hand-off V from the radii to the descent at one Gauss extension for a ball, a boundary generator and an exponent, clauses (W1) to (W5); (W1) also bounds a against the ball denominator h0 through an exponent c0 with (pi0 prod t_v)^c0 in h0 R0; (W2) makes w-eta multiplicative and ultrametric; (W3) reads the flows scaled by pi0 to their level. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G19), the visibility at the pushed point: the hand-off V from the radii to the descent at one Gauss extension for a ball, a boundary generator and an exponent, clauses (W1) to (W5); (W1) also bounds a against the ball denominator h0 through an exponent c0 with (pi0 prod t_v)^c0 in h0 R0; (W2) makes w-eta multiplicative and ultrametric on a subring O holding R0 and the coefficients of the rescaled ball, positive at h0; (W3) reads the flows scaled by pi0 to their level. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.IsPushBall
       kind: definition
       status: proved
