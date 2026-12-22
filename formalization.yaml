@@ -14233,6 +14233,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M1, issue #1431. The source of a normalized blowup is locally Noetherian, since the blowup has a locally Noetherian source and the normalization is finite, hence of finite type.'
+    - name: Singularity.mem_support_mul_left
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' row T3a (strict transform of the closure of a point under a normalized blowup): A point in the support of an ideal sheaf I lies in the support of the product I K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.mem_support_mul_right
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' row T3a (strict transform of the closure of a point under a normalized blowup): A point in the support of an ideal sheaf K lies in the support of the product I K. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.exists_mem_closure_of_notMem_support
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' row T3a (strict transform of the closure of a point under a normalized blowup): Let X be an integral locally Noetherian scheme with integrally closed local rings, g : Y -> X a normalized blowup along sigma, and y a point off the support of sigma. Then some point xi of Y lies over y, and every point z of Y with g z in the closure of y and off the support of sigma lies in the closure of xi. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.IsNormalizedBlowup.exists_pow_le_comap_componentIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' row T3a (strict transform of the closure of a point under a normalized blowup): With the same hypotheses and X quasi-compact, some point xi of Y lies over y, and for T the ideal of the closure of xi and I_y the ideal of the closure of y, a power of (sigma O_Y) T lies in I_y O_Y. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.IsNormalization.isLocallyNoetherian
       kind: theorem
       status: proved

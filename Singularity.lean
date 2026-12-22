@@ -1681,3 +1681,4 @@ import Singularity.Frames.RegionRoundTube
 import Singularity.Frames.RegionRoundBall
 import Singularity.Frames.BallCoeffStable
 import Singularity.Frames.GradedAssociated
+import Singularity.Frames.StrictTransformPow
