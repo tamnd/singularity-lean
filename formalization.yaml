@@ -4953,6 +4953,26 @@ status:
       kind: statement
       status: open
       note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (second half, the inputs of the descent). Input F23: the model S of level data of the kind top has the deck properties. Restated (R0): over perfect k and for s < n, with a separating flow as a first alternative, which every call site in the descent provides; true over perfect k whenever Statement F is. This is a definition of a proposition.'
+    - name: Singularity.Model.PowerSeriesModel.DecksAreTransitive
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the deck transformations of the model are transitive from the origin: every point with the same fibre norms as the origin is the value at the origin of a deck transformation.'
+    - name: Singularity.Model.PowerSeriesModel.TransitiveDeckProperties
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the deck properties together with transitivity of the deck transformations from the origin.'
+    - name: Singularity.Model.PowerSeriesModel.TransitiveDeckProperties.existsUnique
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: with the transitive deck properties, exactly one deck transformation takes the origin to a given point with the same fibre norms, by freeness at the origin. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.DeckTransitiveAtLevels
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23, open hypothesis stated as a definition: over perfect k and for s < n, if the model S of level data of the kind top has the deck properties, there is a separating flow or the deck transformations of S are transitive from the origin. This is a definition of a proposition.'
+    - name: Singularity.Model.transitiveDeckProperties_of_atLevels
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: from DeckTransitiveAtLevels and the deck properties of the model S of level data of the kind top, a separating flow or the transitive deck properties of S. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Model.FlowOfInfiniteDecks
       kind: statement
       status: open
