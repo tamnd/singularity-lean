@@ -940,6 +940,18 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. If a tuple of series has linear part M and M N = 1, its substitution inverse built from N has linear part N. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.eq_of_subst_eq_of_isUnit_det
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. Substitution into a tuple E of series without constant terms whose linear coefficients form a matrix with unit determinant can be cancelled: two tuples d and e without constant terms with E(d) = E(e) are equal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ringHom_eq_subst_comp_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. For a ring K of characteristic p with K = K^p[x] and a ring map H from K to K[[Y]] with constant terms the identity and H(x_m) = x_m + Y_m, every ring map from K to K[[Y]] is H followed by its constant terms on coefficients and a substitution. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.ringHom_mvPowerSeries_ext_of_coords
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, power-series layer of the proof of Statement F. With K and H as above, two ring maps from K to K[[Y]] with the same constant terms that agree on elements whose images under H have linear coefficients of unit determinant are equal. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.PBasis.basisMonomial
       kind: definition
       status: proved
