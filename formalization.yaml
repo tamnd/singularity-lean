@@ -140020,3 +140020,7 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L8b (Singularity/Frames/ClosureFrameGlobalR.lean): let m be maximal in its level fibre and not valuative, b the bad ideal of the closure of its kernel point, w a point of the link of A_V over m and nu a normalization of the closure of the kernel point of w. Under the induction hypothesis CodimSmallerR at (A, d), the closure frame of step L6 built from these data has global property (R). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Monomialization.IsRegularLocalChart.exists_isEtaleCoordModel
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4 (G11, the datum at the pushed point; Singularity/Charts/Proof/EtaleCoordModel.lean): a regular local chart C of L, with its coordinates ξ listed by a bijection from Fin d, gives an étale coordinate model of L on ξ: an element θ of the ring of C and a monic P over k[T_1, ..., T_d] with L = k(ξ, θ), every element of L separable over k(ξ), |ξ_i| ≤ 1, |θ| ≤ 1, P(ξ, θ) = 0 and |∂_Y P(ξ, θ)| = 1; moreover ∂_Y P(ξ, θ) lies in the ring of C and is a unit there. The axioms are propext, Classical.choice and Quot.sound.'

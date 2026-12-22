@@ -388,6 +388,7 @@ import Singularity.Charts.Proof.TightAxisHenselTail
 import Singularity.Charts.Proof.PoleDivisibleCore
 import Singularity.Charts.Proof.PoleDivisibleProof
 import Singularity.Charts.Proof.TightAxisIntegral
+import Singularity.Charts.Proof.EtaleCoordModel
 
 /-!
 # The proof of Statement C
@@ -759,4 +760,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PoleDivisibleCore`: poles at the coordinates of a regular local chart. If a series `s` in `v a_{i₀}` with coefficients `d_e` has all its tails in `H(C, a)` and `s / ∏_j z_j^{n_j} ∈ H(C, a)`, then `v^e d_e / ∏_j z_j^{n_j} ∈ R` for every `e`, one factor `z_i` at a time by points of `R` that kill `z_i` (`Charts.IsRegularLocalChart.div_z_mem_of_pole`, `Charts.IsRegularLocalChart.pole_core`).
 * `Singularity.Charts.Proof.PoleDivisibleProof`: pole divisibility of regular local charts. For a regular local chart `C` of `L` and a Gauss tuple `a` of radius `1` over `L`, when the transcendence degree of `κ` over `k` exceeds `ℵ₀` and `#k`, the pair `(C, a)` is pole divisible; a general monomial is brought to a monomial in the coordinates by clearing its negative exponents and its unit (`Charts.IsRegularLocalChart.isPoleDivisible`).
 * `Singularity.Charts.Proof.TightAxisIntegral`: the integral clauses at a tight axis (item C-S12-2). For a regular local chart `C` of `K(u)` with `(C, a)` pole divisible and `g'_{fam l}` isometric and stable at `C`, the scaled coefficients `v^e coeff_e α'_l(f)` at `v = T_{var l}` lie in `R` for `f ∈ R`, and so do `v^e coeff_e α'_l(z_i) / z_i`, given generators `G₀ ⊆ R_l ∩ L` and `Z ⊆ K` of a ring over which `C` has monomial denominators, with coefficients in `R` and tails in `H(C, a)`.
+* `Singularity.Charts.Proof.EtaleCoordModel`: an étale coordinate model from a regular local chart (item B4 of Statement P, G11). A regular local chart `C` of `L`, with its coordinates `ξ` listed in any order, gives a primitive element `θ` of its ring and a monic `P` over `k[T]` with `L = k(ξ, θ)` separable over `k(ξ)`, `P(ξ, θ) = 0` and `∂_Y P(ξ, θ)` a unit of the ring (`Monomialization.IsRegularLocalChart.exists_isEtaleCoordModel`).
 -/
