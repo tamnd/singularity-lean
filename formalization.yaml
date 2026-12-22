@@ -140260,3 +140260,55 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: for a ring map τ from an extension L of ρ(F) into P that undoes ρ on ρ(F), every l in L is a root of the image under ρ of the minimal polynomial of τ(l) over F. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.radius
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: the radius π_i in P₀ with |π_i| = (i + 1) / (i + 2).'
+    - name: Singularity.Model.LevelData.radius_mem_P₀
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: the radius π_i lies in P₀. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: the radius π_i has absolute value (i + 1) / (i + 2). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.radius_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: the radius π_i is not zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_radius_lt_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: the radius π_i has absolute value less than 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_le_valuation_radius
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: a point of the open unit polydisc lies in the closed polydisc of radius |π_i| for some i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.flagResidues
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: the residue tuples of a branch datum (π, γ) at the flag vectors, whose a-th entries are the roots of the minimal polynomial over KK of σ_{π,γ}(x_a).'
+    - name: Singularity.Model.LevelData.finite_flagResidues
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: a branch datum has finitely many residue tuples at the flag vectors. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.gapZeros
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: the common zeros of the G_m(π X) in the closed unit polydisc.'
+    - name: Singularity.Model.LevelData.residueSet
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: the residue set, the union of the residue tuples of the branch data (π_i, γ) with γ a common zero of the G_m(π_i X).'
+    - name: Singularity.Model.LevelData.countable_residueSet
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: over a state frame the residue set is countable. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.exists_mem_flagResidues
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: a good point with point data and gap |δ| ≤ |π| has its values at the flag vectors within less than 1 of a residue tuple of (π, γ) for its branch point γ. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.residuePointsCountable
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 8: the body of FrameSetting.ResiduePointsCountable for the ring of the level and the flag vectors of a frame: given point data for every good point, the values of the good points at the flag vectors lie within less than 1 of a countable set. The axioms are propext, Classical.choice and Quot.sound.'

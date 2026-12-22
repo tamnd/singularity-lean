@@ -11,6 +11,7 @@ import Singularity.Flows.Proof.Action.AxSenTate
 import Singularity.Flows.Proof.Action.AxSenTateLarge
 import Singularity.Flows.Proof.Action.BranchMap
 import Singularity.Flows.Proof.Action.BranchPoint
+import Singularity.Flows.Proof.Action.BranchResidues
 import Singularity.Flows.Proof.Action.CanonicalLift
 import Singularity.Flows.Proof.Action.Closeness
 import Singularity.Flows.Proof.Action.CurveFlow
@@ -92,6 +93,10 @@ are in `Action/BranchPoint.lean`.
 The field `E'(a)` is closed and contains the image of the good point `y`, and `τ ∘ y` is the
 branch map `σ_{π,γ}`, which depends only on `π` and the branch point `γ`; both are in
 `Action/BranchMap.lean`.
+
+The values of the good points at the flag vectors lie within less than `1` of a countable set of
+residue tuples, built from the roots of the minimal polynomials over `KK` of the branch maps at
+the flag vectors; this is in `Action/BranchResidues.lean`.
 
 ## Source
 
