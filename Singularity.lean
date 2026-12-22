@@ -1684,3 +1684,4 @@ import Singularity.Frames.BallCoeffStable
 import Singularity.Frames.GradedAssociated
 import Singularity.Frames.StrictTransformPow
 import Singularity.Frames.ClosureGoodThreshold
+import Singularity.Frames.ClosureStratumDatum

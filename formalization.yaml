@@ -137300,6 +137300,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6r): the normalization of that closure is regular off the inverse image of the boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.notMem_boundary_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step b1 (the stratum datum of the closure of a point over the kernel point): a point of the open set V of a stable log resolution whose image in the variety of the frame is off the boundary is off the boundary of the frame A_V on V. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.stratumDatum_localFrame
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step b1 (the stratum datum of the closure of a point over the kernel point): the stratum datum of the closure of a point y of the frame A_V: no boundary components, the cut ideal the boundary of A_V, the snc ideal the unit ideal, and c x the height of the stalk at x of the ideal of the closure. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isTransverseCut_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step b1 (the stratum datum of the closure of a point over the kernel point): for y over the kernel point of a point m of the link, at a point of the closure of y off the boundary of A_V the ideal of the closure is a transverse cut with no boundary parameters and c x further parameters. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.IsStableLogResolution.isStratum_stratumDatum_localFrame
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' step b1 (the stratum datum of the closure of a point over the kernel point): for y over the kernel point of a point m of the link that is maximal in its fibre and not valuative, the stratum datum of the closure of y is a stratum of A_V. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.IsIntegralFlow.coeff_mem_awayOfField
       kind: theorem
       status: proved

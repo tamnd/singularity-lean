@@ -790,6 +790,7 @@ import Singularity.Frames.CubeConclusionBoxes
 import Singularity.Frames.ChartRegularityCriterion
 import Singularity.Frames.StrictTransformPow
 import Singularity.Frames.ClosureGoodThreshold
+import Singularity.Frames.ClosureStratumDatum
 
 /-!
 # The main line
