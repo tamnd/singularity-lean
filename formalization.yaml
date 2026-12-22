@@ -133300,6 +133300,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step G2 (unit denominators at a Gauss point): The field generated over the residues of K'' by the residues of the s_i lies in the residue field of K''(s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_lift_mvPolynomial
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step G2r (reduction at a Gauss point): A polynomial over the residue field of K'' is, coefficient by coefficient, the residue of a polynomial over K'' with integral coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.IsGaussPoint.reduce
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step G2r (reduction at a Gauss point): The reduction of the integral elements of K''(s) to rational functions over the residue field of K'', the residue map followed by the inverse of evaluation at the algebraically independent residues of s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.IsGaussPoint.aevalEquivField_reduce
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step G2r (reduction at a Gauss point): Evaluating the reduction of x at the residues of s gives the residue of x. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.IsGaussPoint.reduce_eq_zero_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step G2r (reduction at a Gauss point): The reduction of an integral x is zero exactly when |x| < 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.IsGaussPoint.reduce_eq_reduce_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step G2r (reduction at a Gauss point): Two integral elements have the same reduction exactly when their distance is less than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.IsGaussPoint.reduce_of_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step G2r (reduction at a Gauss point): An integral element of K'' reduces to the constant given by its residue. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.IsGaussPoint.reduce_aeval
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step G2r (reduction at a Gauss point): For a polynomial G over K'' with integral coefficients, G(s) reduces to the polynomial of residues of the coefficients of G. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.IsGaussPoint.reduce_surjective
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step G2r (reduction at a Gauss point): The reduction is onto: a / b is the reduction of A(s) / B(s) for lifts A and B, where |B(s)| = 1 since b is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.valuation_sum_mul_eq_rowNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step BA (best approximation): A family of units whose residues are linearly independent over the residue field of K'' is orthonormal over K'': the absolute value of a combination is the largest absolute value of its coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_best_approx_of_linearIndependent_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step BA (best approximation): Over a spherically complete K'', every element has a nearest point in the K''-span of a family of units with linearly independent residues. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LargeField.exists_best_approx_of_linearIndependent_res_div
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, track T-D, step BA (best approximation): The same best approximation for nonzero b_i and c_i in K'' with |c_i| = |b_i|, when the units b_i / c_i have linearly independent residues. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LargeField.HasSmallMonicValue
       kind: definition
       status: proved
