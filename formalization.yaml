@@ -136272,6 +136272,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: the clause h8 (P8) of framePatchingCodimFlatOver_of_codimClauses from property (R) at the valuative points (PropertyRAtInDim) and GaussNonValuativeCodimFlatOver. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.chartsNearFibreAt_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: P8 at every point of L_empty from clause (R1) alone, at the valuative points of the link and at the maximal points of the level fibres that are not valuative; the (R1) half of localBoxAt_and_chartsNearFibreAt_of_maximal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.FrameSystem.localBoxAt_of_maximal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.8: P4 at every point of L_empty from clause (R2) alone, at the valuative points of the link and at the maximal points of the level fibres that are not valuative; the (R2) half of localBoxAt_and_chartsNearFibreAt_of_maximal. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.isClosed_visibleSet
       kind: theorem
       status: proved
