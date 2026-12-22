@@ -138764,3 +138764,27 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the norm of the split substitution. The split substitution of a kernel chart is injective on bounded series.'
+    - name: Singularity.Model.mvCoeff_nsmul_pow_expChar_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 3 of the model from a kernel chart, powers lift. In exponential characteristic p, the coefficient of a p^N-th power at p^N times e is the p^N-th power of the coefficient at e.'
+    - name: Singularity.Model.mvCoeff_pow_expChar_pow_of_not_dvd
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 3 of the model from a kernel chart, powers lift. The coefficient of a p^N-th power vanishes at an exponent with an entry not divisible by p^N.'
+    - name: Singularity.Model.isKilledAlong_pow_char_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 3 of the model from a kernel chart, powers lift. A p^N-th power is killed along every direction up to p^N.'
+    - name: Singularity.Model.frameCoeff_pow_char_pow_nsmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 3 of the model from a kernel chart, powers lift. The frame coefficient of f^(p^N) at p^N times I is the p^N-th power of the frame coefficient at I.'
+    - name: Singularity.Model.frameCoeff_pow_char_pow_of_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 3 of the model from a kernel chart, powers lift. The frame coefficients of f^(p^N) off the multiples of p^N vanish.'
+    - name: Singularity.Model.IsKernelChart.exists_pow_eq_subst_kernelSplitSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 3 of the model from a kernel chart, powers lift. For a kernel chart of level N, the p^N-th power of a bounded series in n variables is the split substitution of a bounded series.'
