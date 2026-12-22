@@ -2256,6 +2256,66 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, row B-2b of route B of the stability step (the residue degree bound). For a finite extension l of the rational function field F of kappa[X_1, ..., X_e] spanned over F by a finite family b, there is a constant C such that every root in l of a monic polynomial with degree weights m is a combination of the b_i with coefficients of total degree at most C + m over a common denominator. FiniteDimensional F l is derived from the spanning family inside the proof. The consumer is step S7, with F the residue field kappa''(s-bar). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.HasWeightBound
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the weighted degree bound in the stability step. A polynomial f over kappa[X_1, ..., X_e] has weight bound d with slope m when deg f <= d and the coefficient of X^k has total degree at most (d - k) m. This is the hypothesis shape of the residue degree bound exists_residueDegreeBound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. The zero polynomial has every weight bound. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. A constant of total degree at most d m has weight bound d with slope m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. The constant 1 has weight bound 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_X
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. The variable X has weight bound 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_mono
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. A weight bound can be raised. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_add
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. Weight bounds are closed under sums. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_zsmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. Weight bounds are closed under integer multiples. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_neg
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. Weight bounds are closed under negation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_sub
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. Weight bounds are closed under differences. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. Weights add under products: weight bounds d and e give weight bound d + e for the product. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_prod
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. Weights add under finite products. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. Weight bounds are closed under finite sums. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.hasWeightBound_charpoly
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. If the entries of a square matrix of size n over kappa[X_1, ..., X_e] have total degree at most m, its characteristic polynomial has weight bound n with slope m, by the determinant expansion of X - M. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.charpoly_coeff_degree_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. If the entries of a square matrix have total degree at most m, the coefficients of its characteristic polynomial chi satisfy deg chi_k <= (deg chi - k) m, the hypothesis of the residue degree bound exists_residueDegreeBound for the multiplication matrices of the stability step. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
