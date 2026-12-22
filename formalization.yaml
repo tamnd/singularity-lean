@@ -8925,6 +8925,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, part of item F23: under the same hypotheses, the point map of the isometry g keeps the open unit polydisc, moves the values of Phi by g and sends points with the same base coordinates to points with the same base coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.exists_symm_point
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the inverse of an isometry that moves the generic point to a point of the open unit polydisc also moves it to such a point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.hasValueAt_sum_smul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the value of a combination of the Phi(h_s) at a point of the open unit polydisc is the combination of the values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.fibreNorm_le_of_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: one inequality of fibre norms: if e is an isometry, theta'' a point map of the inverse of e that keeps base coordinates together and theta''(b'') = b, the fibre norm of e(x) over b'' is at most the fibre norm of x over b. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.sameBase_iff_of_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: if g(Phi(h)(b)) = Phi(h)(b'') and g(Phi(h)(c)) = Phi(h)(c'') for every h, then b and c have the same base coordinates exactly when b'' and c'' do. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.fibreNorm_of_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: if g(Phi(h)(b)) = Phi(h)(b'') for every h, the fibre norm over b'' of the images under g is the fibre norm over b. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.powVarSubst
       kind: definition
       status: proved

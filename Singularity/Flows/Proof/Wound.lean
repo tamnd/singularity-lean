@@ -124,6 +124,7 @@ import Singularity.Flows.Proof.Wound.RecentredFibre
 import Singularity.Flows.Proof.Wound.FibreHomogeneity
 import Singularity.Flows.Proof.Wound.FibrePermuteRecentre
 import Singularity.Flows.Proof.Wound.FibrePermuteBase
+import Singularity.Flows.Proof.Wound.FibrePermuteNorm
 import Singularity.Flows.Proof.Wound.ReducedCoeff
 import Singularity.Flows.Proof.Wound.ResidueTaylor
 import Singularity.Flows.Proof.Wound.RootStabilizer
