@@ -133,6 +133,8 @@ structure Enrichment (G : (Ω ≃+* Ω) → Prop) (X : Configuration k κ) where
   ax_fix : ∀ l l', gAx l (b l') = b l'
   model : ∀ l, IsAffineModelIn X.field (A l)
   model_le : ∀ l, A l ≤ R l
+  /-- The sets `R_l` lie in `K`. -/
+  R_le : ∀ l, (R l : Set Ω) ⊆ X.field
   tor_flow : ∀ l, IsGenericFlow G (adjoinTuple X.field b) X.a (gTor l)
   tor_law : ∀ l, HasGroupLaw (adjoinTuple X.field b) X.a (gTor l)
   tor_torus : ∀ l, IsTorusFlow X.field b l X.a (gTor l)

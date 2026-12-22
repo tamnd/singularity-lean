@@ -127,6 +127,7 @@ theorem exists_enrichment {p : ℕ} [Fact p.Prime] [CharP k p] [IsAlgClosed κ]
     ax_fix := hAfix
     model := hAmodel
     model_le := fun _ _ hf => Monomialization.mem_localRing_of_mem hf
+    R_le := fun l => (hAmodel l).localRing_subset
     tor_flow := hTflow
     tor_law := fun l => (hTtor l).hasGroupLaw
     tor_torus := hTtor }⟩
