@@ -137304,6 +137304,10 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part A.2: the descent chart, Singularity/Charts/Proof/DescentChart.lean). A descent chart is stable at its chart C: under every isometry fixing the ground field that acts on K(a) as a family and fixes u and b, and under every torus move over K along (u, b). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.sameBall_torusAct
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S12-PD, route (a) unit A2-2: the torus action keeps unit balls, Singularity/Charts/Proof/DescentTorusBall.lean). Let G be later Gauss variables (u, b) over a descent push P. Suppose every torus move over the image field Q(K) along (u, b) and a is stable at the chart R1, and every pattern assigning to each entry of (u, b) either nothing or an index l has a torus move sending ub i to ub i times 1 or times 1 + a_l. Then for every pattern and either direction, the torus action on descent points sends two points in the same unit ball of R1 to two points in the same unit ball. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Descent.PushView.IsPushCoreView.absVal_Q_sub_lt_one
       kind: theorem
       status: proved
