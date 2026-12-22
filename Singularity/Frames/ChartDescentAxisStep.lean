@@ -69,7 +69,8 @@ noncomputable def axisFlow (ψ : L →ₐ[k] PowerSeries L) {A : Subring L}
   map_add' f g := map_subtype_inj (by
     rw [map_add, map_seriesOver, map_seriesOver, map_seriesOver, AddMemClass.coe_add, map_add])
 
-private theorem coeff_axisFlow {ψ : L →ₐ[k] PowerSeries L} {A : Subring L}
+/-- The coefficients of `axisFlow ψ hψA f` are those of `ψ f`. -/
+theorem coeff_axisFlow {ψ : L →ₐ[k] PowerSeries L} {A : Subring L}
     (hψA : ∀ f ∈ A, ∀ n, coeff n (ψ f) ∈ A) (f : A) (n : ℕ) :
     ((coeff n (axisFlow ψ hψA f) : A) : L) = coeff n (ψ f) := by
   change (coeff n (PowerSeries.mk fun n => (⟨coeff n (ψ f), hψA f f.2 n⟩ : A)) : L) = _

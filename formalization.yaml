@@ -121395,6 +121395,10 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). A flow in one variable that keeps a subring A of the field, read as a ring map from A to power series over A. A proof-side definition; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.coeff_axisFlow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-2 (principality descends along the axis chain, Singularity/Frames/ChartDescentAxisStep.lean): The coefficients of the one-variable flow read on a subring A are those of the flow on the field. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ValuedField.axisTranslate
       kind: definition
       status: proved
@@ -121419,6 +121423,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.7g step (G18c′). Snc descends along one axis: for an F-finite Noetherian local subring W in characteristic p, a flow in one variable that keeps W, and a nonzero a in W sent to a times a series over W, if the radical of (a) is snc in the generic translate then it is snc in W. A proof-side lemma; nothing under Statements uses it. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.ValuedField.axisChain
+      kind: definition
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-2 (principality descends along the axis chain, Singularity/Frames/ChartDescentAxisChain.lean): The chain of one-axis translates of a local subring z along a list of axes, applied right to left, together with the fact that every axis flow keeps the result. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.le_axisChain
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-2 (principality descends along the axis chain, Singularity/Frames/ChartDescentAxisChain.lean): The local subring z lies in every member of its axis chain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.isNoetherianRing_and_isFFinite_axisChain
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-2 (principality descends along the axis chain, Singularity/Frames/ChartDescentAxisChain.lean): Every member of the axis chain of an F-finite Noetherian local subring of a field of characteristic p is again Noetherian and F-finite. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.axisChain_finRange_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-2 (principality descends along the axis chain, Singularity/Frames/ChartDescentAxisChain.lean): The axis chain along all d axes is the generic translate of z by a flow whose coefficients are the nested coefficients of its axes. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ValuedField.isSncAt_radical_of_genericTranslate_axes
       kind: theorem
       status: proved
@@ -130384,6 +130404,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-1 (principality descends from the generic translate, Singularity/Algebra/GenericTranslatePrincipal.lean): Lemma 4.11(b) of Volume 10 of the handbook: for an F-finite Noetherian local ring R of characteristic p with a flow theta, an invariant ideal that is principal at the generic translate is principal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.IsFlowInvariant.map
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-2 (principality descends along the axis chain, Singularity/Algebra/GenericTranslateChain.lean): An ideal invariant under a flow stays invariant after extension along a ring map that intertwines the two flows. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Algebra.eq_span_of_isIntegralOverIdeal
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-2 (principality descends along the axis chain, Singularity/Algebra/GenericTranslateChain.lean): In a local domain, an ideal J inside (g) with g integral over J equals (g). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.axisFlow_inclusion
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-2 (principality descends along the axis chain, Singularity/Algebra/GenericTranslateChain.lean): The one-variable flow commutes with the inclusion of a subring A into a larger subring B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.isPrincipal_of_axisTranslate
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-2 (principality descends along the axis chain, Singularity/Algebra/GenericTranslateChain.lean): For an F-finite Noetherian local subring W of characteristic p and an ideal invariant under the axis flow, principality in the one-axis translate of W gives principality in W. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.isFlowInvariant_map_axisChain
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-2 (principality descends along the axis chain, Singularity/Algebra/GenericTranslateChain.lean): An ideal of z invariant under every axis flow extends to an ideal invariant under every axis flow on each member of the axis chain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.isPrincipal_of_isPrincipal_map_axisChain
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-2 (principality descends along the axis chain, Singularity/Algebra/GenericTranslateChain.lean): For z F-finite Noetherian local of characteristic p and an ideal invariant under every axis flow, principality in a member of the axis chain gives principality in z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.ValuedField.isPrincipal_of_genericTranslate_axes
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P7 (family principalization), GC-2 (principality descends along the axis chain, Singularity/Algebra/GenericTranslateChain.lean): Lemma 4.11(b) of Volume 10 of the handbook along the axes: an ideal of z invariant under every axis flow that is principal in the generic translate of z is principal in z. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.exists_logFanData_isRegular_cone
       kind: theorem
       status: proved
