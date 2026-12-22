@@ -129696,6 +129696,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 step 3 (local p-basis and tube): the fresh variable lemma. If (F_i, G_i) is residue independent, every coefficient of F_i and G_i at a monomial involving a variable in V lies in the maximal ideal, and h has a unit coefficient at such a monomial, then the family with (h, 1) added in front is residue independent. Over the residue field h = h_0 + g with h_0 free of V and g a nonzero series all of whose monomials involve V, and a nonzero polynomial over the series free of V does not vanish at h, by induction on the degree; power series over a field form a domain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.residueForm_mul_prod_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W2 (cross multiplication for the codimension drop): if F_i B_i = G_i A_i for every i and q has degree at most D in each variable, then the form of q for (F, G) times the product of the B_i ^ D is the form of q for (A, B) times the product of the G_i ^ D, term by term since alpha_i is at most D. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.MvPowerSeries.HomResidueIndep.of_mul_eq_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.10, step W2 (cross multiplication for the codimension drop): residue independence passes along cross multiplication: if (A_i, B_i) is residue independent, F_i B_i = G_i A_i and every G_i has a unit coefficient, then (F_i, G_i) is residue independent. Over the residue field the power series ring is a domain, so the identity of forms with the factors G_i ^ D keeps the form nonzero. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.ring_le_chartHenselSubring
       kind: theorem
       status: proved

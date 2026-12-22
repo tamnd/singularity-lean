@@ -1608,6 +1608,7 @@ import Singularity.Frames.CubeGaussSeriesNorm
 import Singularity.Algebra.Dimension
 import Singularity.Frames.CubeCriterionB
 import Singularity.Algebra.HomResidueIndep
+import Singularity.Algebra.HomResidueIndepCross
 import Singularity.Algebra.HomResidueIndepMap
 import Singularity.Algebra.HomResidueIndepEliminate
 import Singularity.Frames.PBasisAdjoin
