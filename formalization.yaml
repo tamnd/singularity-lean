@@ -8897,6 +8897,34 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, part of item F23: the point map of an isometric k-automorphism g of a large valued field with g(eta(h)) = Phi(h)(a): an automorphism tau of the closed unit polydisc with constant terms a and Phi(h)(tau) = g(Phi(h)), whose values move the values of Phi by g. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.mul_prod_congr_of_mem_varsIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: a term of a series in the variables of S only sees the factors at the variables of S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.comp_congr_of_mem_varsIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the composition with a series in the variables of S only sees the members at S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.valueAt_congr_of_mem_varsIn
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the value of a series in the variables of S only depends on the coordinates at S. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.comp_pointShift_eq_extendVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the translate by a point a of a series in the base variables is extendVars of the translate of its base part by the base part of a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.comp_pointShift_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the translate of Phi(t_m), m < j, is extendVars of the translate of the base map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.exists_pointMap_base
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: if the Jacobian of the base map has constant absolute value, the automorphism tau of the point map of an isometry can be taken with base components in the base variables. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.exists_fibrePointMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: under the same hypotheses, the point map of the isometry g keeps the open unit polydisc, moves the values of Phi by g and sends points with the same base coordinates to points with the same base coordinates. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Polydisc.powVarSubst
       kind: definition
       status: proved
