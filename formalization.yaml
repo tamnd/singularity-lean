@@ -4605,6 +4605,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F26-6 of the plan for the proof of Statement F. If the coefficients of every polynomial G over P are bounded by those of G(y), the same holds over an isometric extension of P for the image of y.'
+    - name: Singularity.Model.frameCoeff_extendVars_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the coefficient at a fibre exponent I of extendVars c * G is c times the coefficient of G at I. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.frameCoeff_finsetSum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the coefficient at a fibre exponent of a finite sum is the sum of the coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.restrictFibreAt_sum_extendVars_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: over a spherically complete field, the restriction of the sum of c_s(X) G_s to the fibre over a point a of the open unit polydisc is the sum of c_s(a) times the restriction of G_s. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.fibrePoint_eta
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: a point of the polydisc is the fibre point of its first j coordinates and its fibre coordinates. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.isUnitBounded_combination
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the combination of bounded coefficients c_s(X) with the images Phi(h_s) is bounded. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.fibreNorm_valueAt_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the fibre norm at a of the values c_s(a) is the sup norm of the restriction of the combination to the fibre over a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.fibreNorm_valueAt_le_tensorNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: the fibre norm at a of the values c_s(a) is at most the sup norm of the combination of the c_s(X) with the Phi(h_s). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.tensorNorm_le_of_forall_fibreNorm_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: over a large valued field, a bound on the fibre norms of the values at every point of the open unit polydisc bounds the sup norm of the combination. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.PowerSeriesModel.isDeckTransformation_of_hasSameFibreNorms
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, part of item F23: over a large valued field, an automorphism of the closed unit polydisc that fixes the base map of the model and moves every point of the open unit polydisc to a point with the same fibre norms is a deck transformation. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Model.PowerSeriesModel.IsBaseChange.trans
       kind: theorem
       status: proved
