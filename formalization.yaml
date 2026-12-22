@@ -138804,6 +138804,42 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item R-W, overconvergence of arcs (the spectrum of the variable in a quotient of the Tate algebra, Singularity/Flows/Proof/Tate/FibreSpectrum.lean): for x in the closed unit polydisc and an admissible restricted family tau of radius 1, the value at x of the composition of f with tau is the value of f at the point tau(x). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Spectrum.tensorGen
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), for a power basis of K over B with generator a, the element a tensor 1 of K tensor N'' over C.'
+    - name: Singularity.Spectrum.exists_eq_sum_towerMap_mul_tensorGen_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), every element of K tensor N'' is a sum of images of elements of B tensor N'' times the powers of the generator below the degree. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.tensorMulMatrix
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a matrix over B tensor N'' of multiplication by an element y of K tensor N'' in the powers of the generator.'
+    - name: Singularity.Spectrum.mul_tensorGen_pow_eq_sum
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), y times a power of the generator expands along the columns of the multiplication matrix. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.charpoly_tensorMulMatrix_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if ring maps phi j to a field extend psi and send the generator to distinct elements rho j, the characteristic polynomial of the multiplication matrix of y carried along psi is the product of X minus phi j y. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.valuation_coeff_zero_prod_X_sub_C
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the constant coefficient of a product of X minus s i has value the product of the values of the s i. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.valuation_coeff_mul_pow_le_coeff_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if every s i has value at least d, the coefficient of X to the k of the product of X minus s i, times d to the k, has value at most that of the constant coefficient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_valuation_coeff_zero_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), if some s i has value below d > 0, some coefficient of the product of X minus s i, times d to its index, has value above that of the constant coefficient. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.eq_of_comap_eq_of_isAlgebraic
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), over a field whose real valuation is not trivial and has every Cauchy sequence convergent, two real valuations of an algebraic extension that both extend it are equal. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.IsOrthonormalPBasis.map_ringEquiv
       kind: theorem
       status: proved
