@@ -252,9 +252,9 @@ When an extension keeps linear independence over the `p`-th powers, a relation `
 The invariant of the construction of leaf discs along the tower, a leaf at every point of the open unit disc after recentring, with the leaf disc at the origin and the factor clause for discs in one variable, is in `Proof/Wound/LeafEverywhere.lean`.
 Lines through an arc and injectivity on flat level data are in `Proof/Wound/ArcLine.lean`. Overconvergence of a line flow from a moving arc, through the coefficient bound on the Tate algebra side, is in `Proof/Wound/ArcBound.lean`.
 
-The algebraic part of the Taylor map in base coordinates for items F25 and F34, that substitution into a tuple of series with an invertible linear part can be cancelled and that a ring map into series over a ring `K = K^p[x]` is fixed by its constant terms and its values on elements whose divided derivatives of order one have a unit determinant, is in `Proof/Wound/FrobeniusDecomposition.lean`.
+The algebraic part of the Taylor map in base coordinates for item F36 (Vis), that substitution into a tuple of series with an invertible linear part can be cancelled and that a ring map into series over a ring `K = K^p[x]` is fixed by its constant terms and its values on elements whose divided derivatives of order one have a unit determinant, is in `Proof/Wound/FrobeniusDecomposition.lean`.
 
-Taylor maps in base coordinates for items F25 and F34, with their existence for bounded and integral base coordinates and their uniqueness over a perfect field, are in `Proof/Wound/TaylorExpansion.lean`.
+Taylor maps in base coordinates for item F36 (Vis), with their existence for bounded and integral base coordinates and their uniqueness over a perfect field, are in `Proof/Wound/TaylorExpansion.lean`.
 
 ## Source
 
