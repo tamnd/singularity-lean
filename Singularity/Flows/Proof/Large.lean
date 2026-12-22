@@ -14,6 +14,7 @@ import Singularity.Flows.Proof.Large.Hahn
 import Singularity.Flows.Proof.Large.IntegralPoly
 import Singularity.Flows.Proof.Large.Kaplansky
 import Singularity.Flows.Proof.Large.KrasnerDense
+import Singularity.Flows.Proof.Large.KrasnerGenerator
 import Singularity.Flows.Proof.Large.MonicValues
 import Singularity.Flows.Proof.Large.Norm
 import Singularity.Flows.Proof.Large.PowerSpan

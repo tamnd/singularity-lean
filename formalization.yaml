@@ -139060,3 +139060,15 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F31, the frame setting adapter: the values at the flag vectors of the points of the curve that are bounded, close to the inclusion on K prime and close to the inclusion on the image of K are, up to less than 1, taken from a countable set.'
+    - name: Singularity.LargeField.valuedClosure_image_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, the separable subextension step, Krasner generator: for a map j that keeps the values of a sequentially complete valuation w, the closure of the image of a set is the image of its closure. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.coe_topologicalClosure_eq_valuedClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, the separable subextension step, Krasner generator: in a field valued in the nonnegative reals with a nontrivial valuation, the topological closure of a subfield is its closure for the valuation. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.exists_separable_generator_coeff_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, the separable subextension step, Krasner generator: for w sequentially complete, L a subfield on which w is not trivial, Kc its closure and theta separable over Kc, some monic G with coefficients in L is the minimal polynomial over Kc of a root t, separable over L, with Kc(t) = Kc(theta). By Krasner''s lemma in a complete algebraically closed extension. The axioms are propext, Classical.choice and Quot.sound.'
