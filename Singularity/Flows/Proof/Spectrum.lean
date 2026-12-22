@@ -17,6 +17,7 @@ import Singularity.Flows.Proof.Spectrum.ImmediateClosed
 import Singularity.Flows.Proof.Spectrum.Inseparable
 import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.PathLifting
+import Singularity.Flows.Proof.Spectrum.PerturbedRoots
 import Singularity.Flows.Proof.Spectrum.PointField
 import Singularity.Flows.Proof.Spectrum.RootApproximation
 import Singularity.Flows.Proof.Spectrum.RootCoefficients
