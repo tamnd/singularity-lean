@@ -25,6 +25,7 @@ import Singularity.Flows.Proof.Action.GaussTwist
 import Singularity.Flows.Proof.Action.GaussResidue
 import Singularity.Flows.Proof.Action.GenericFrame
 import Singularity.Flows.Proof.Action.GenericPBasis
+import Singularity.Flows.Proof.Action.GoodPointGap
 import Singularity.Flows.Proof.Action.GroupLaw
 import Singularity.Flows.Proof.Action.LevelCurve
 import Singularity.Flows.Proof.Action.LevelApprox
