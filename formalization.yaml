@@ -2316,6 +2316,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F. If the entries of a square matrix have total degree at most m, the coefficients of its characteristic polynomial chi satisfy deg chi_k <= (deg chi - k) m, the hypothesis of the residue degree bound exists_residueDegreeBound for the multiplication matrices of the stability step. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.equivSubfieldMap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the transport step of the dense orthonormal family. For a field embedding j of P into Omega and a subfield K prime of P, the ring isomorphism of K prime with its image under j.'
+    - name: Singularity.LargeField.Stab.coe_equivSubfieldMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. The isomorphism equivSubfieldMap is j on elements. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.aeval_map_equivSubfieldMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. For a polynomial F over K prime, the image of F over the image of K prime evaluated at j of s is j of F(s). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.isGaussPoint_comp_isometry
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the transport step of the dense orthonormal family. If j is an embedding with v(j a) = w(a) and s is a Gauss point over K prime, then j of s is a Gauss point over the image of K prime. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.valuation_equivSubfieldMap_symm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. The inverse of equivSubfieldMap keeps the values when j is isometric. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.isSphericallyComplete_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the transport step of the dense orthonormal family. Spherical completeness of a subfield passes to its image under an isometric embedding. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.exists_valuation_eq_map
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. If every value r is the value of an element of K prime with all p^n-th roots in K prime, the same holds for the image of K prime under an isometric embedding. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.isSeparable_map_subfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. If theta is separable over a subfield E, then j theta is separable over the image of E under the field embedding j. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.isSeparable_of_le_subfield
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. Separability over a subfield passes to every larger subfield. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.isHenselianIn_closure_of_isSequentiallyComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the transport step of the dense orthonormal family. If the valuation of Omega is sequentially complete and not trivial on a subfield L, then conjugates over the closure of L have the same value. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved

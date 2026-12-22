@@ -22,6 +22,7 @@ import Singularity.Flows.Proof.Large.SolutionLattice
 import Singularity.Flows.Proof.Large.StabRees
 import Singularity.Flows.Proof.Large.StabReesFinite
 import Singularity.Flows.Proof.Large.StabResidueBound
+import Singularity.Flows.Proof.Large.StabTransport
 import Singularity.Flows.Proof.Large.StabWeightedDegree
 import Singularity.Flows.Proof.Large.Realize
 import Singularity.Flows.Proof.Large.RescaledMatrix
@@ -38,6 +39,9 @@ The big valued field in which the proof of Statement F takes place: the definiti
 The characteristic polynomial of a square matrix of size `n` whose entries have total degree at most `m` has
 coefficients `χ_k` of total degree at most `(n - k) m`, which is the shape of these monic polynomials
 (`Large/StabWeightedDegree.lean`).
+Gauss points, spherical completeness, values with all `p ^ n`-th roots and separability over a subfield move
+along an isometric embedding into a sequentially complete algebraically closed field, where the closure of a
+subfield with a nontrivial valuation is henselian (`Large/StabTransport.lean`).
 
 ## Source
 
