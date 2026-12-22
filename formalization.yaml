@@ -140424,6 +140424,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor data for the tensor norm condition: the tensor norm condition for the Taylor data of a level gives the tensor norm input of the approximation condition of the level.'
+    - name: Singularity.Arc.TensorTaylorData.coe_sum_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor lower bound for tensor Taylor data: the sum of the images of the box elements times p to the D-th powers, seen in the ambient field.'
+    - name: Singularity.Arc.TensorTaylorData.coeff_tay_sum_mul_pow
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor lower bound for tensor Taylor data: below the box, the coefficients of the Taylor image of such a sum are the sums of the p to the D-th powers times the coefficients of the coordinates.'
+    - name: Singularity.Arc.TensorTaylorData.exists_lowerBound
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor lower bound for tensor Taylor data: for every constant above 1 there are box elements with nonzero image whose sums against p to the D-th powers satisfy the lower bound.'
+    - name: Singularity.Arc.TensorTaylorData.eq_zero_of_sum_mul_pow_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, Taylor lower bound for tensor Taylor data: under the lower bound, a vanishing sum has vanishing terms.'
     - name: Singularity.LinkFrame.trdeg_gaussBase
       kind: theorem
       status: proved
