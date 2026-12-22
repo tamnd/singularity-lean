@@ -12293,6 +12293,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.8, tower over a chart). A tower record with group-law data, a middle chart with the three clauses on the automorphisms, and a monomial at which the coordinate quotients lie in the Hensel ring is compatible with the group laws. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.existsTowerOverChart_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.8, tower over a chart). The tower over a monomial chart, compatible with the group laws of the families, follows from the chart tower over a chart with its eventual clauses. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.PushAxioms.exists_moves_update
       kind: theorem
       status: proved

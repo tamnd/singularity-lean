@@ -59,6 +59,7 @@ import Singularity.Charts.Tower.TwistCoeff
 import Singularity.Charts.Tower.LevelData
 import Singularity.Charts.Tower.LevelTop
 import Singularity.Charts.Tower.LevelInv
+import Singularity.Charts.Tower.TowerOverChartOf
 
 /-!
 # The tower over monomial charts
@@ -120,4 +121,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.LevelData`: level data over a chart, the flow point of an isometric family, and the moves at the working level of a point, which map level `m + 1` into level `m` and keep the values at `a`.
 * `Singularity.Charts.Tower.LevelTop`: the level moves at any level that holds the point, and on the top chart the moves of a restricted point as the lifts of the last step.
 * `Singularity.Charts.Tower.LevelInv`: on level 2, the moves in the two directions of Θ and of a flow are inverse to each other.
+* `Singularity.Charts.Tower.TowerOverChartOf`: the tower over a chart, from the chart tower over a chart with its eventual clauses.
 -/
