@@ -788,6 +788,7 @@ import Singularity.Frames.GaussReductionCodimFlat
 import Singularity.Frames.CubeConclusionBoxes
 import Singularity.Frames.ChartRegularityCriterion
 import Singularity.Frames.StrictTransformPow
+import Singularity.Frames.ClosureGoodThreshold
 
 /-!
 # The main line

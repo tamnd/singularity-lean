@@ -17868,6 +17868,14 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Step 2 of the proof of Theorem 12.3.1: a normalized blowup of a locally Noetherian integral scheme along an ideal that is good at every point of the link is log regular for pi over V(pi) and regular elsewhere, from Proposition 6.2.5 and Appendix A.1.16 (exists_dominating_isDiscreteValuationRing).'
+    - name: Singularity.LinkFrame.exists_threshold_isGoodAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' row T3b (threshold form of the goodness hypothesis of Lemma L13c): Let B be a link frame over an F-finite field of characteristic p, y a point off the boundary, and sigma a stable ideal such that on each normalized blowup g along sigma every point in the closure of a point over y is an snc point of the pulled back boundary. Then for some L, sigma is good at every point u of the link with |I_y + boundary^(L+1)|_u < e^(-L). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_isStable_threshold_isGoodAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11'' row T3b (threshold form of the goodness hypothesis of Lemma L13c): Under the same setting, if some stable ideal W with support inside the support of the boundary has the snc property over y on its normalized blowups, then some stable ideal sigma and some L make sigma good at every point u of the link with |I_y + boundary^(L+1)|_u < e^(-L). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.exists_logRegular_model_of_trivialFrame
       kind: theorem
       status: proved
