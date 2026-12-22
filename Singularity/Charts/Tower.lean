@@ -53,6 +53,7 @@ import Singularity.Charts.Tower.LevelChain
 import Singularity.Charts.Tower.ChartTowerOf
 import Singularity.Charts.Tower.MovedPt
 import Singularity.Charts.Tower.TwistCoeff
+import Singularity.Charts.Tower.LevelData
 
 /-!
 # The tower over monomial charts
@@ -108,4 +109,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.ChartTowerOf`: the chart tower over a chart with its eventual clauses, from the chart tower with a lift of the extra letters to its second chart.
 * `Singularity.Charts.Tower.MovedPt`: the Θ stage of a lift at a local contraction, and the moved point of a lift, centred, `T` on the ring of `C` and `π'` on `a`.
 * `Singularity.Charts.Tower.TwistCoeff`: the flows of an isometric family keep the henselization of `K(a)`, an element of `K(a)` of absolute value at most `1` and its flow far enough up, and the twist coefficients of the chart tower with the clauses that hold far enough up.
+* `Singularity.Charts.Tower.LevelData`: level data over a chart, the flow point of an isometric family, and the moves at the working level of a point, which map level `m + 1` into level `m` and keep the values at `a`.
 -/
