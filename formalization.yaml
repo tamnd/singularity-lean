@@ -138456,6 +138456,42 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-B4 A-6b2a1: the twist word at the inclusion, Singularity/Charts/Tower/TwistWordGauss.lean). The top point of the inclusion of the ring of the product chart of D4 and a is the inclusion of H(D4, a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.unitFn
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-5b1: the words on the levels, Singularity/Charts/Tower/LevelWords.lean). The unit of a lift at a monomial of the lower chart, chosen from the unit clause. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.IsActionLift.unitFn_spec
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-5b1: the words on the levels, Singularity/Charts/Tower/LevelWords.lean). The chosen unit is a Henselian function of value 1, and the lift at an admissible point sends the monomial to the point at the monomial times the unit. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.twoMove_restrictPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-5b1: the words on the levels, Singularity/Charts/Tower/LevelWords.lean). Two moves at the restriction of a point P of K are the two actions: the action of the second lift at P, then the action of the first lift at that point. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.addWord_restrictPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-5b1: the words on the levels, Singularity/Charts/Tower/LevelWords.lean). The word of close_add at the restriction of a point P of K is the additivity defect of the first action after the second, at s and s''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.comWord_restrictPt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-5b1: the words on the levels, Singularity/Charts/Tower/LevelWords.lean). The word of close_A at the restriction of a point P of K is the commutation defect of the action and the extra letter. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.wordBase
+      kind: definition
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-5b1: the words on the levels, Singularity/Charts/Tower/LevelWords.lean). The base point of the words: the level 2 lift of a point, read on the ring of the chart at level 2. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.moveAt_moveAt_eq_twoMove
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-5b1: the words on the levels, Singularity/Charts/Tower/LevelWords.lean). Two level moves read at levels 1 and 0 are the two moves at the level 2 lift. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mΘ_mΘ_sub_eq_addWord
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-5b1: the words on the levels, Singularity/Charts/Tower/LevelWords.lean). The difference in the clause close_add of the level moves is the word of close_add at the level 2 lift. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.LevelData.mΘ_mA_sub_eq_comWord
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-B4 A-5b1: the words on the levels, Singularity/Charts/Tower/LevelWords.lean). The difference in the clause close_A of the level moves is the word of close_A at the level 2 lift. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Letter.additivePolyEval_eq_sum_range
       kind: theorem
       status: proved

@@ -63,6 +63,7 @@ import Singularity.Charts.Tower.LevelTop
 import Singularity.Charts.Tower.LevelInv
 import Singularity.Charts.Tower.LevelStep
 import Singularity.Charts.Tower.TowerOverChartOf
+import Singularity.Charts.Tower.LevelWords
 
 /-!
 # The tower over monomial charts
@@ -128,4 +129,5 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.LevelInv`: on level 2, the moves in the two directions of Θ and of a flow are inverse to each other.
 * `Singularity.Charts.Tower.LevelStep`: the inverse of an isometric family, both flows far enough up, the zero and not-null clauses of the tower, and one step of the level data, with one `ν` for all the letters.
 * `Singularity.Charts.Tower.TowerOverChartOf`: the tower over a chart, from the chart tower over a chart with its eventual clauses.
+* `Singularity.Charts.Tower.LevelWords`: the words of the closeness clauses at a point of `K`, as the defects of the actions, and on the levels, as the differences of the moves at the level `2` lift.
 -/
