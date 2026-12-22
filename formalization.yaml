@@ -114639,6 +114639,26 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: Statement C over a perfect field k, StableChartOver k n, holds for n at most 1, since over a perfect field the near-identity flows are the ground-fixing flows. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartOver_of_perfectInDim
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: Statement C over a perfect field k, StableChartOver k n, from the perfect form StableChartPerfectInDim p n, since over a perfect field the near-identity flows are the ground-fixing flows. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.GaussAdjoinFull
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3, Part 4 (hC table, row 2): a Gauss tuple of positive radii over a full subfield L of the model, finitely generated over k with local monomialization, generates a full extension L(b) (Definition 20.1.6). This is the fullness of K(b) for the axis variables of the enrichment (item SC14). This is a definition of a proposition.'
+    - name: Singularity.Charts.TowerRecordDescent
+      kind: statement
+      status: open
+      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3, Part 4, moves 1 to 5 (hC table, rows 5c, 6, 9 and 10): a configuration for ground-fixing flows with polynomial models and cork(K₀) > 0, with axis data whose sets R_l lie in K(a)^h, whose formal flows β_l have polynomial models and whose base field L gives K = L(w) for a Gauss tuple w of positive radii fixed by the axis flows, has a Hensel push X″ that is a configuration with polynomial models, with cork(K₀″) < cork(K₀), such that a conclusion of X″ gives a conclusion of the configuration at the axes. This is a definition of a proposition.'
+    - name: Singularity.Charts.polynomialPushStepK₀_groundFixing_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3, Part 4, moves 1 to 5: the corank step with polynomial models PolynomialPushStepK₀ k n for ground-fixing flows follows from GaussAdjoinFull and TowerRecordDescent, through the enrichment by axis variables, whose sets R_l lie in K (Enrichment.R_le), a Hensel push of the enriched configuration and the merge of conclusions at the axes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Charts.stableChartPerfectInDim_of_groundFixing_of
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC21). Volume 10, Section 21.3: the perfect form of Statement C, StableChartPerfectInDim p n, from the two open steps over every perfect field of characteristic p, by SC21. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.unitNorm_subst_of_isQuotientPolydisc
       kind: theorem
       status: proved

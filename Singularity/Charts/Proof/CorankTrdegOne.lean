@@ -18,6 +18,8 @@ So in transcendence degree at most `1` no configuration has `cork(K₀) > 0`, an
 * `Charts.polynomialPushStepK₀_of_le_one`: `Charts.PolynomialPushStepK₀ k n G` for `n ≤ 1`.
 * `Charts.stableChartPerfectInDim_of_le_one`: `StableChartPerfectInDim p n` for `n ≤ 1`.
 * `Charts.stableChartOver_of_perfectRing_of_le_one`: `StableChartOver k n` for a perfect field `k` and `n ≤ 1`.
+* `Charts.stableChartOver_of_perfectInDim`: `StableChartOver k n` for a perfect field `k` from
+  `StableChartPerfectInDim p n`.
 -/
 
 universe u
@@ -101,5 +103,13 @@ theorem stableChartOver_of_perfectRing_of_le_one (p : ℕ) [Fact p.Prime] [CharP
     [PerfectRing k p] {n : ℕ} (hn : n ≤ 1) : StableChartOver k n := by
   rw [StableChartOver, ← groundFixingFlows_eq_nearIdentityFlows k p]
   exact stableChartPerfectInDim_of_le_one (p := p) hn k
+
+/-- **Statement C over a perfect field.** Over a perfect field the generic flows near the identity
+on `k` are those that fix `k` (`groundFixingFlows_eq_nearIdentityFlows`), so Statement C over `k`
+is the perfect form `StableChartPerfectInDim p n` at `k`. -/
+theorem stableChartOver_of_perfectInDim (p : ℕ) [Fact p.Prime] [CharP k p] [PerfectRing k p]
+    {n : ℕ} (h : StableChartPerfectInDim.{u} p n) : StableChartOver k n := by
+  rw [StableChartOver, ← groundFixingFlows_eq_nearIdentityFlows k p]
+  exact h k
 
 end Singularity.Charts
