@@ -12336,11 +12336,31 @@ status:
     - name: Singularity.Charts.Tower.exists_levelStep
       kind: theorem
       status: proved
-      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The next chart of a chain. Over a monomial chart, for finitely many point actions with lift thresholds below 1, a finite set of non-zero elements, a property that holds far enough up and x < 1, there are an element nu of K with x < |nu| < 1 and a dominating monomial chart with the property, with nu in its ring and the elements as adapted monomials, on which every action lifts along nu. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The next chart of a chain. Over a monomial chart, for finitely many point actions with lift thresholds below 1, a finite set of non-zero elements, a property of an element and a chart that holds far enough up whenever x < |nu| < 1, and x < 1, there are an element nu of K with x < |nu| < 1 and a dominating monomial chart with the property at nu, with nu in its ring and nu and the elements as adapted monomials, on which every action lifts along nu. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.exists_levelChain
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). If every monomial chart is dominated by a monomial chart related to it by R, then over a monomial chart C1 there is a chain of charts with R C1 (D 0) and R (D m) (D (m + 1)) for every m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.symm
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). The inverse of an isometric family: the inverse automorphism, with the same tuple a. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Bridge.IsometricFamily.eventuallyDom_flowStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). Far enough up over a monomial chart C, both flows of an isometric family map the ring of C into the henselization H(C'', a) and move each coordinate z_i of C by a unit of H(C'', a). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.PushAxioms.isNear_act_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). For pushed-action data and a point Q of K, the actions of Theta and of its inverse direction at the parameter 0 are both near Q. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.PushAxioms.exists_not_pointNear
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). For pushed-action data there is a parameter s with entries of absolute value at most 1 such that, for every theta < 1, the action of Theta at s does not keep the inclusion of K near up to theta. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.exists_levelDataStep
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.5c, tower levels). One step of the level data. Over a monomial chart, given lift thresholds below 1 at every monomial chart, pushed-action data, extra letters, a finite set of non-zero elements, x < 1 and a property of an element and a chart that holds far enough up whenever x < |nu| < 1, there are one nu of K with x < |nu| < 1 and one dominating monomial chart with the property at nu, with nu and the elements as adapted monomials, lifts along nu of both directions of Theta and of every extra letter, the flow clauses and the twist coefficient clauses. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.thetaStage_spec
       kind: theorem
       status: proved
