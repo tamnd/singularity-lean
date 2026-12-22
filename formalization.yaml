@@ -12249,6 +12249,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (route R1, block B4.7, chart tower). The chart tower over a monomial chart with its eventual clauses follows from the chart tower with a lift of the extra letters to its second chart. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Tower.TowerData.ofChartTowerA
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (route R1, block B4.8, tower over a chart). The tower record of a chart tower with extra letters, a second chart with its clauses and lifts, and two upper charts at a radius at most that of the chart tower. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.IsGaussTuple.update
       kind: theorem
       status: proved
