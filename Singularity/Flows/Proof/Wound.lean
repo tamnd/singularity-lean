@@ -51,6 +51,7 @@ import Singularity.Flows.Proof.Wound.Kernel
 import Singularity.Flows.Proof.Wound.KernelChartDefs
 import Singularity.Flows.Proof.Wound.KernelCoordinates
 import Singularity.Flows.Proof.Wound.KernelLayer
+import Singularity.Flows.Proof.Wound.KernelSplit
 import Singularity.Flows.Proof.Wound.LeafAssembly
 import Singularity.Flows.Proof.Wound.LeafBasis
 import Singularity.Flows.Proof.Wound.LeafCompose

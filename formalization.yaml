@@ -138692,3 +138692,59 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, item R-W (universal Artin-Schreier solution, Singularity/Flows/Proof/Wound/ArtinSchreierUniversal.lean). Proof of ArtinSchreierUniversal: over a large valued field, for H integral without constant term and 0 < |pi| < 1, if only finitely many sets of splitting radii occur on the open unit disc, some (e, y) without constant terms is an Artin-Schreier leaf at every point of that disc. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.frameCoeff_extendVars_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. Multiplying by a series in the base variables multiplies every frame coefficient by that series.'
+    - name: Singularity.Model.frameCoeff_monomial_frameExp
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. The frame coefficients of a monomial in the fibre variables are 1 at its exponent and 0 elsewhere.'
+    - name: Singularity.Model.kernelSplitSubst
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. The split substitution: a base variable X_m goes to c_m read in all n variables, and a fibre variable goes to its q-th power.'
+    - name: Singularity.Model.kernelSplitSubst_castLE
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. The split substitution on a base variable is c_m read in all n variables.'
+    - name: Singularity.Model.kernelSplitSubst_fibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. The split substitution on a fibre variable is its q-th power.'
+    - name: Singularity.Model.constantCoeff_kernelSplitSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. The split substitution has constant terms 0 when c does and q is positive.'
+    - name: Singularity.Model.hasSubst_kernelSplitSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. The split substitution can be substituted when c has constant terms 0 and q is positive.'
+    - name: Singularity.Model.valuation_coeff_kernelSplitSubst_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. The split substitution of integral series is integral.'
+    - name: Singularity.Model.prod_pow_kernelSplitSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. The monomial X^d after the split substitution: the base part becomes a power product of the c_m and the fibre part is multiplied by q.'
+    - name: Singularity.Model.coeff_frameExp_prod_pow_kernelSplitSubst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. The coefficients of X^d after the split substitution, at an exponent split into its base and fibre parts.'
+    - name: Singularity.Model.frameCoeff_subst_kernelSplitSubst_nsmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. After the split substitution, the frame coefficient at q times I is c substituted into the frame coefficient at I.'
+    - name: Singularity.Model.frameCoeff_subst_kernelSplitSubst_of_ne
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. After the split substitution, the frame coefficients at fibre exponents that are not multiples of q vanish.'
+    - name: Singularity.Model.subst_kernelSplitSubst_extendVars
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. On a series in the base variables the split substitution is the substitution of c.'
+    - name: Singularity.Model.subst_kernelSplitSubst_X_fibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 2 of the model from a kernel chart, the split substitution. The split substitution sends a fibre variable to its q-th power.'
