@@ -392,6 +392,7 @@ import Singularity.Charts.Proof.PoleDivisibleCore
 import Singularity.Charts.Proof.PoleDivisibleProof
 import Singularity.Charts.Proof.TightAxisIntegral
 import Singularity.Charts.Proof.EtaleCoordModel
+import Singularity.Charts.Proof.DescentLetterMove
 
 /-!
 # The proof of Statement C
@@ -767,4 +768,5 @@ The files of `Singularity/Charts/Proof/` prove Statement C of Chapter 21 of Volu
 * `Singularity.Charts.Proof.PoleDivisibleProof`: pole divisibility of regular local charts. For a regular local chart `C` of `L` and a Gauss tuple `a` of radius `1` over `L`, when the transcendence degree of `κ` over `k` exceeds `ℵ₀` and `#k`, the pair `(C, a)` is pole divisible; a general monomial is brought to a monomial in the coordinates by clearing its negative exponents and its unit (`Charts.IsRegularLocalChart.isPoleDivisible`).
 * `Singularity.Charts.Proof.TightAxisIntegral`: the integral clauses at a tight axis (item C-S12-2). For a regular local chart `C` of `K(u)` with `(C, a)` pole divisible and `g'_{fam l}` isometric and stable at `C`, the scaled coefficients `v^e coeff_e α'_l(f)` at `v = T_{var l}` lie in `R` for `f ∈ R`, and so do `v^e coeff_e α'_l(z_i) / z_i`, given generators `G₀ ⊆ R_l ∩ L` and `Z ⊆ K` of a ring over which `C` has monomial denominators, with coefficients in `R` and tails in `H(C, a)`.
 * `Singularity.Charts.Proof.EtaleCoordModel`: an étale coordinate model from a regular local chart (item B4 of Statement P, G11). A regular local chart `C` of `L`, with its coordinates `ξ` listed in any order, gives a primitive element `θ` of its ring and a monic `P` over `k[T]` with `L = k(ξ, θ)` separable over `k(ξ)`, `P(ξ, θ) = 0` and `∂_Y P(ξ, θ)` a unit of the ring (`Monomialization.IsRegularLocalChart.exists_isEtaleCoordModel`).
+* `Singularity.Charts.Proof.DescentLetterMove`: letter moves through a centred point of `C₂` (item C-S11, part N2a). Given a centred point of the product chart of `C₂` that a point induces, the letter moves of the point are the extra letter moves `mA` of the restriction of that centred point (`Descent.isLetterMove_iff_mA`). A ball point of `H(C, a)` with each `|a j| = 1` restricts to such a centred point when the ring of `C₂` lies in that of `C` and the coordinates of `C₂` are monomials of `C` (`Descent.exists_centredPt_C₂_of_ballPoint`).
 -/
