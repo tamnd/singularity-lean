@@ -5045,6 +5045,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open hypotheses). The open hypotheses over every perfect field of characteristic p give Statement F over perfect fields in every dimension. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.NamedLeaves
+      kind: statement
+      status: open
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open leaves). The open leaves of the proof of Statement F over k, bundled: the fields of NamedInputs with CurveOfInvisible replaced by ActingCurveOfInvisible, and ExistsFibreSystem replaced by ArcOverconvergent and FibreExtendsToField. Each is open. This is a definition of a proposition.'
+    - name: Singularity.Model.NamedLeaves.namedInputs
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open leaves). The open leaves give the open hypotheses NamedInputs: CurveOfInvisible by curveOfInvisible_of_acting, and ExistsFibreSystem by existsFibreSystem_of_arc with the proved leaf discs, LeafFibreMovesLastBase and LeafFibreUniversal. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.approximateAdditiveFlowOver_of_namedLeaves
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open leaves). The open leaves over a perfect field k of characteristic p give Statement F over k in every dimension, in the form ApproximateAdditiveFlowOver p k n. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.approximateAdditiveFlowPerfectInDim_of_namedLeaves
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F42 of the plan for the proof of Statement F (Statement F from the named open leaves). The open leaves over every perfect field of characteristic p give Statement F over perfect fields in every dimension. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.HasseSchmidtMap.IsIsometricAt
       kind: definition
       status: proved
