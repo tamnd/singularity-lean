@@ -35,6 +35,12 @@ The letter moves keep the values at `a` (`TowerData.coord_eq`), so they commute 
 action. The forward letter move commutes with an isometry at a centred point
 (`TowerData.mΘ_comp_isometry_of_centred`). An algebra map fixing `K` and `a` fixes the identity
 point of the product chart of `C₁` (`Tower.chartPt_ext`).
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by
+Bhargav Bhatt and János Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See
+`NOTICE.md`.
 -/
 
 open NNReal
