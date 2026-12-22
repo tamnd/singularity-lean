@@ -2376,6 +2376,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, Statement F, the integrality step of the dense orthonormal family. For a finite extension S of such a subfield H and y in S of absolute value at most 1, every coefficient of the characteristic polynomial of the matrix of multiplication by y in a basis of S over H has absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.resSubfield_eq_of_forall_exists_valuation_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the residue field step of the dense orthonormal family. If every element of absolute value at most 1 of a subfield T is within distance less than 1 of a subfield S contained in T, then S and T have the same residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.exists_mem_sub_lt_one_of_mem_topologicalClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. An element of the topological closure of a subfield L of a valued field is within distance less than 1 of an element of L. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.resSubfield_topologicalClosure
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. A subfield of a valued field and its topological closure have the same residue field. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.resSubfield_closure_eq_adjoin
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the residue field step of the dense orthonormal family. At a Gauss point s over K'' with |s_i| at most 1, the residue field of the closure of K''(s) is the field generated over the residue field of K'' by the residues of the s_i. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.valuation_eq_one_of_res_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. Elements of absolute value at most 1 whose residues are linearly independent over the residue field of a subfield have absolute value 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.valuation_sum_eq_sup_of_res_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the orthonormality step of the dense orthonormal family. If |y_i| is at most 1 and the residues of the y_i are linearly independent over the residue field of a subfield K, then |sum c_i y_i| = max |c_i| for c_i in K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.linearIndependent_subfield_of_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. Elements of absolute value at most 1 whose residues are linearly independent over the residue field of a subfield K are linearly independent over K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.card_le_finrank_of_res_linearIndependent
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. At most [L : K] elements of a finite extension L of K of absolute value at most 1 have residues linearly independent over the residue field of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.resIntermediateField
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. The residue field of an intermediate field L of P over K, as an intermediate field of the residue field of P over the residue field of K. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.mem_resIntermediateField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F. Membership in the residue field of an intermediate field: being the residue of an element of absolute value at most 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.LargeField.Stab.finrank_res_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, Statement F, the residue degree step of the dense orthonormal family. For a finite extension L of K, the residue field of L is finite over the residue field of K, of degree at most [L : K]. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Arc.coeff_pow_char_pow_mul
       kind: theorem
       status: proved
