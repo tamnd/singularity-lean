@@ -37,6 +37,12 @@ ring and the coordinates of `C`, and it permutes `a`, which leaves `H(C, a)` unc
 `j θ j⁻¹` is stable when `θ` is. It sends `t` to `j(t (1 + a_m)) = t (1 + a_l)`. The composition
 is an induction over the entries of `T`: each new flow fixes `a` and the other entries, so it
 keeps the moves already made.
+
+## Source
+
+Parts of this file follow the anonymous Lean proof of resolution of singularities posted by
+Bhargav Bhatt and János Kollár (https://www.math.ias.edu/~bhatt/resolutions/, December 2026). See
+`NOTICE.md`.
 -/
 
 open NNReal

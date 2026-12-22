@@ -35,6 +35,7 @@ import Singularity.Charts.Tower.LiftMoveCore
 import Singularity.Charts.Tower.LiftMoveEq
 import Singularity.Charts.Tower.ExistsPush
 import Singularity.Charts.Tower.TowerData
+import Singularity.Charts.Tower.TowerOfChartTower
 import Singularity.Charts.Tower.ChartTower
 import Singularity.Charts.Tower.ChartTowerA
 import Singularity.Charts.Tower.CentredExtend
@@ -48,11 +49,20 @@ import Singularity.Charts.Tower.InclusionAgree
 import Singularity.Charts.Tower.ChartTowerEq
 import Singularity.Charts.Tower.ChartTowerTop
 import Singularity.Charts.Tower.ThetaError
+import Singularity.Charts.Tower.GroupLawPick
+import Singularity.Charts.Tower.OverChartEventual
 import Singularity.Charts.Tower.CorankDense
 import Singularity.Charts.Tower.LevelChain
 import Singularity.Charts.Tower.ChartTowerOf
 import Singularity.Charts.Tower.MovedPt
 import Singularity.Charts.Tower.TwistCoeff
+import Singularity.Charts.Tower.TwistWordGauss
+import Singularity.Charts.Tower.CloseWords
+import Singularity.Charts.Tower.LevelData
+import Singularity.Charts.Tower.LevelTop
+import Singularity.Charts.Tower.LevelInv
+import Singularity.Charts.Tower.LevelStep
+import Singularity.Charts.Tower.TowerOverChartOf
 
 /-!
 # The tower over monomial charts
@@ -92,6 +102,7 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.LiftMoveEq`: on a level, the moves are the lifts (`Tower.LevelMovesMatchLifts`), and the move at a centred point is the move at its restriction.
 * `Singularity.Charts.Tower.ExistsPush`: the pushed-action data with the fixing clause, from the equivariant flow letter.
 * `Singularity.Charts.Tower.TowerData`: the tower record, and the extension of a point of a product chart to `H(C, a)` that it reads.
+* `Singularity.Charts.Tower.TowerOfChartTower`: the tower record of a chart tower with extra letters, its second chart and two upper charts.
 * `Singularity.Charts.Tower.ChartTower`: the chart tower over a chart, before the upper charts and the extra letters are chosen.
 * `Singularity.Charts.Tower.CentredExtend`: a centred point of a product chart extends uniquely to a local contraction of `H(C, a)`.
 * `Singularity.Charts.Tower.MonicRelation`: powers and finite sums of Henselian functions, the monic relation of a Henselian function at a scaled Gauss point with coefficients of small absolute value, and its spread to every admissible point.
@@ -103,9 +114,18 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.ChartTowerEq`: the points and the flows for the clauses of a chart tower on a higher chart.
 * `Singularity.Charts.Tower.ChartTowerTop`: the clauses of a chart tower and the matching of its moves with lifts, on a higher chart.
 * `Singularity.Charts.Tower.ThetaError`: tools for the closeness clauses of a chart tower: moves by a tuple with one entry replaced, closeness from bounds on generators and coordinates, and the bound of a free word on a product chart.
+* `Singularity.Charts.Tower.GroupLawPick`: the group-law data of an isometric family: a Gauss pair, the three moves of the group law, their nearness and their values in a henselization.
+* `Singularity.Charts.Tower.OverChartEventual`: the group-law clauses of the tower over a chart far enough up: the images of a chart ring and the coordinate quotients in Hensel rings, and the compatibility of a tower record with the group laws.
 * `Singularity.Charts.Tower.CorankDense`: a full field with local monomialization and positive corank has a non-cyclic order group, so its values are dense.
 * `Singularity.Charts.Tower.LevelChain`: a chain of dominating monomial charts over a chart, its levels of restricted centred points, and the top level of a point.
 * `Singularity.Charts.Tower.ChartTowerOf`: the chart tower over a chart with its eventual clauses, from the chart tower with a lift of the extra letters to its second chart.
 * `Singularity.Charts.Tower.MovedPt`: the Θ stage of a lift at a local contraction, and the moved point of a lift, centred, `T` on the ring of `C` and `π'` on `a`.
 * `Singularity.Charts.Tower.TwistCoeff`: the flows of an isometric family keep the henselization of `K(a)`, an element of `K(a)` of absolute value at most `1` and its flow far enough up, and the twist coefficients of the chart tower with the clauses that hold far enough up.
+* `Singularity.Charts.Tower.TwistWordGauss`: the twist word at the inclusion of the Hensel ring of the top chart is the action of the inverse at the moved point, and the top points, the extensions of points of the product chart ring, form a Henselian family.
+* `Singularity.Charts.Tower.CloseWords`: the words of the clauses `close_add` and `close_A`, read through lifts to charts and Henselian in their base point and parameters, and one Gauss pair, Gauss element and constant `ϑ < 1` for their bounds.
+* `Singularity.Charts.Tower.LevelData`: level data over a chart, the flow point of an isometric family, and the moves at the working level of a point, which map level `m + 1` into level `m` and keep the values at `a`.
+* `Singularity.Charts.Tower.LevelTop`: the level moves at any level that holds the point, and on the top chart the moves of a restricted point as the lifts of the last step.
+* `Singularity.Charts.Tower.LevelInv`: on level 2, the moves in the two directions of Θ and of a flow are inverse to each other.
+* `Singularity.Charts.Tower.LevelStep`: the inverse of an isometric family, both flows far enough up, the zero and not-null clauses of the tower, and one step of the level data, with one `ν` for all the letters.
+* `Singularity.Charts.Tower.TowerOverChartOf`: the tower over a chart, from the chart tower over a chart with its eventual clauses.
 -/
