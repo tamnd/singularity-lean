@@ -190,6 +190,7 @@ import Singularity.Frames.PropertyRCases
 import Singularity.Frames.TorusReduction
 import Singularity.Frames.TrivialFrames
 import Singularity.Frames.ChartBlowup
+import Singularity.Frames.WeightedChartRadical
 import Singularity.Frames.LocalMonomialCharts
 import Singularity.Frames.GaussChartIdeal
 import Singularity.Frames.LogRegularModel
@@ -679,6 +680,8 @@ import Singularity.Frames.GaussExtTranslationFixed
 import Singularity.Frames.GaussFixed
 import Singularity.Frames.NormalizedChartNoetherian
 import Singularity.Frames.NormalizedChartStableCentre
+import Singularity.Frames.WeightedChart
+import Singularity.Frames.WeightedChartCut
 import Singularity.Frames.FlowIntegralClosure
 import Singularity.Frames.NormalizedBlowupTrans
 import Singularity.Frames.CubeCells
@@ -715,6 +718,7 @@ import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
 import Singularity.Frames.StableLogResolutionExists
 import Singularity.Frames.StableSncRefinement
+import Singularity.Frames.StableSncModelOfGlobalR
 import Singularity.Frames.BadLocus
 import Singularity.Frames.BadLocusInvariant
 import Singularity.Frames.BadLocusStable
@@ -782,6 +786,7 @@ import Singularity.Frames.GaussReduction
 import Singularity.Frames.GaussReductionCodim
 import Singularity.Frames.GaussReductionCodimFlat
 import Singularity.Frames.CubeConclusionBoxes
+import Singularity.Frames.ChartRegularityCriterion
 import Singularity.Frames.StrictTransformPow
 import Singularity.Frames.ClosureGoodThreshold
 

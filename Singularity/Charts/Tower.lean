@@ -56,9 +56,12 @@ import Singularity.Charts.Tower.LevelChain
 import Singularity.Charts.Tower.ChartTowerOf
 import Singularity.Charts.Tower.MovedPt
 import Singularity.Charts.Tower.TwistCoeff
+import Singularity.Charts.Tower.TwistWordGauss
+import Singularity.Charts.Tower.CloseWords
 import Singularity.Charts.Tower.LevelData
 import Singularity.Charts.Tower.LevelTop
 import Singularity.Charts.Tower.LevelInv
+import Singularity.Charts.Tower.LevelStep
 import Singularity.Charts.Tower.TowerOverChartOf
 
 /-!
@@ -118,8 +121,11 @@ This file imports the tower part of the proof of Statement C in `Singularity/Cha
 * `Singularity.Charts.Tower.ChartTowerOf`: the chart tower over a chart with its eventual clauses, from the chart tower with a lift of the extra letters to its second chart.
 * `Singularity.Charts.Tower.MovedPt`: the Θ stage of a lift at a local contraction, and the moved point of a lift, centred, `T` on the ring of `C` and `π'` on `a`.
 * `Singularity.Charts.Tower.TwistCoeff`: the flows of an isometric family keep the henselization of `K(a)`, an element of `K(a)` of absolute value at most `1` and its flow far enough up, and the twist coefficients of the chart tower with the clauses that hold far enough up.
+* `Singularity.Charts.Tower.TwistWordGauss`: the twist word at the inclusion of the Hensel ring of the top chart is the action of the inverse at the moved point, and the top points, the extensions of points of the product chart ring, form a Henselian family.
+* `Singularity.Charts.Tower.CloseWords`: the words of the clauses `close_add` and `close_A`, read through lifts to charts and Henselian in their base point and parameters, and one Gauss pair, Gauss element and constant `ϑ < 1` for their bounds.
 * `Singularity.Charts.Tower.LevelData`: level data over a chart, the flow point of an isometric family, and the moves at the working level of a point, which map level `m + 1` into level `m` and keep the values at `a`.
 * `Singularity.Charts.Tower.LevelTop`: the level moves at any level that holds the point, and on the top chart the moves of a restricted point as the lifts of the last step.
 * `Singularity.Charts.Tower.LevelInv`: on level 2, the moves in the two directions of Θ and of a flow are inverse to each other.
+* `Singularity.Charts.Tower.LevelStep`: the inverse of an isometric family, both flows far enough up, the zero and not-null clauses of the tower, and one step of the level data, with one `ν` for all the letters.
 * `Singularity.Charts.Tower.TowerOverChartOf`: the tower over a chart, from the chart tower over a chart with its eventual clauses.
 -/
