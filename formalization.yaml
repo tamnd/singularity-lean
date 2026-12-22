@@ -138184,6 +138184,22 @@ status:
       kind: theorem
       status: proved
       note: 'Statement C, issue #1435 (item C-S11, part A3: torus and isometry moves of descent points, Singularity/Charts/Proof/DescentTorusDisc.lean). A k-algebra map of Omega that fixes K and a and multiplies (u, b) by the multipliers of a torus pattern sends the identity descent point to its torus image. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.PushView.symm_QK_eq_extendToHensel
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S16, part N6d-3b: stable flows and descent points of the later chart, Singularity/Charts/Proof/DescentFamilyBall.lean). On a push, let Q2 be a push point of C2 with a local contraction extension to H(C2, a), and t a family such that the inverse of g1 t sends QK f to the extension of Q2 at f'' whenever f'' is the backward flow of f. If g is isometric and agrees with the isometric g1 t on P.field(a, c), then the inverse of g also sends QK f to the extension of Q2 at f'' for every f in the ring of C1 and f'' in H(C2, a) that is the backward flow of f. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.absVal_extendToHensel_append_sub_lt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S16, part N6d-3b: stable flows and descent points of the later chart, Singularity/Charts/Proof/DescentFamilyBall.lean). On a descent push with later Gauss variables (u, b), let sigma be a point of R1 at (a, c) that moves each element by less than 1 and has a local contraction extension to H(R1, (a, c)). Then the chosen extension of sigma moves each element of H(R1, (a, c)) by less than 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.isNear_of_isStableAt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S16, part N6d-3b: stable flows and descent points of the later chart, Singularity/Charts/Proof/DescentFamilyBall.lean). Let g be isometric and stable at R1 at (a, c), j1 an isometric k-automorphism of Omega, and phi a local contraction of H(R1, (a, c)) with |phi h - j1 h| < 1 for every h, and < |z i| when h is the coordinate z i. If the points rho and rho'' of R1 at a are j1 h and phi h at every f in the ring of the product chart of R1 at a with h = g f, then rho and rho'' are near. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Descent.LaterGauss.liesOver_mφ_of_isStableAt
+      kind: theorem
+      status: proved
+      note: 'Statement C, issue #1435 (item C-S16, part N6d-3b: stable flows and descent points of the later chart, Singularity/Charts/Proof/DescentFamilyBall.lean). Let g be stable at R1 at (a, c) and fix a and (u, b), let the point pi of R1 at a lie over a descent point D with D.1 of level 1, and let phi on H(R1, (a, c)) agree with pi on the ring of the product chart of R1 at a. If the move mphi t b D.1 of each element of the ring of C1 is phi of g of its image under Qb, then the point rho that is phi of g on the ring of the product chart lies over (mphi t b D.1, D.2). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Tower.flow_mem_henselization
       kind: theorem
       status: proved
