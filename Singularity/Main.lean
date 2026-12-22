@@ -715,6 +715,7 @@ import Singularity.Frames.StableLogResolution
 import Singularity.Frames.StableLogLocus
 import Singularity.Frames.StableLogResolutionExists
 import Singularity.Frames.StableSncRefinement
+import Singularity.Frames.StableSncModelOfGlobalR
 import Singularity.Frames.BadLocus
 import Singularity.Frames.BadLocusInvariant
 import Singularity.Frames.BadLocusStable

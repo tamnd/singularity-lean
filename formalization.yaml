@@ -131376,6 +131376,10 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item PC.9 (Step 3 of the proof of Theorem 7.12 of Volume 10, step T7): every stable ideal J of a link frame over an F-finite field of characteristic p with integral flows has a stable ideal t such that J t is stable and a log refinement of J for the boundary, and every normalized blowup g along J has a morphism q such that q followed by g is a normalized blowup along J t and every point over the log regular locus of g is an snc point of the boundary. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.LinkFrame.exists_stableSncModel_of_hasGlobalR
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), clause (d), item L11''a (Theorem 11.19 of Volume 10 at the trivial stratum): a link frame over an F-finite field of characteristic p that satisfies the chain conditions and has global property (R) has, for every stable ideal J, a stable ideal a and a normalized blowup along a on which every point is an snc point of the inverse image of the boundary and the inverse image of J is invertible. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Hartogs.PreservesSubring
       kind: definition
       status: proved
