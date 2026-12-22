@@ -139480,3 +139480,31 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item P8 step L8b (Singularity/Frames/ClosureFrameGlobalR.lean): let A be a frame with the chain conditions whose codimension is at most d at every point of its link, and g a stable log resolution of J (b + pi^M) along I with b invariant and nonzero at some point. Under the induction hypothesis CodimSmallerR at (A, d), a closure frame of the frame A_V on V with the constraints of step L6 has global property (R). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.subfieldPowHom
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 7 of the model from a kernel chart, the Frobenius root of a fibre. The ring map sending h to h^(p^N), from an intermediate field M to an intermediate field M'' that contains the p^N-th powers of M.'
+    - name: Singularity.Model.coe_subfieldPowHom
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 7 of the model from a kernel chart, the Frobenius root of a fibre. The power map sends h to h^(p^N).'
+    - name: Singularity.Model.frobeniusRootFibre
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 7 of the model from a kernel chart, the Frobenius root of a fibre. The k-algebra map on M sending h to the series Phi0(h^(p^N)) with the p^N-th root taken of every coefficient.'
+    - name: Singularity.Model.frobeniusRootFibre_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 7 of the model from a kernel chart, the Frobenius root of a fibre. The defining formula of the Frobenius root.'
+    - name: Singularity.Model.frobeniusRootFibre_inclusion
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 7 of the model from a kernel chart, the Frobenius root of a fibre. On M'' the Frobenius root of Phi0 is the expansion of Phi0 by p^N.'
+    - name: Singularity.Model.isContractiveFibre_frobeniusRootFibre
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 7 of the model from a kernel chart, the Frobenius root of a fibre. The Frobenius root of a contractive fibre over k is a contractive fibre over k.'
+    - name: Singularity.Model.exists_isContractiveFibre_expand_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for Statement F (Vis), step 7 of the model from a kernel chart, the Frobenius root of a fibre. There is a contractive fibre over k on M that is the expansion of Phi0 by p^N on M''.'

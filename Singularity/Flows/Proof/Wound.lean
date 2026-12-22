@@ -36,6 +36,7 @@ import Singularity.Flows.Proof.Wound.FlowKernel
 import Singularity.Flows.Proof.Wound.FlowMap
 import Singularity.Flows.Proof.Wound.FlowPoint
 import Singularity.Flows.Proof.Wound.FrobeniusBound
+import Singularity.Flows.Proof.Wound.FrobeniusRootFibre
 import Singularity.Flows.Proof.Wound.GenericPoint
 import Singularity.Flows.Proof.Wound.GenericTransporter
 import Singularity.Flows.Proof.Wound.LimitFrame
