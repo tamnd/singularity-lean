@@ -10,6 +10,7 @@ import Singularity.Flows.Proof.Spectrum.Connected
 import Singularity.Flows.Proof.Spectrum.Dense
 import Singularity.Flows.Proof.Spectrum.Evaluation
 import Singularity.Flows.Proof.Spectrum.FibreMatrix
+import Singularity.Flows.Proof.Spectrum.FibreRoots
 import Singularity.Flows.Proof.Spectrum.FiniteAdjoin
 import Singularity.Flows.Proof.Spectrum.Immediate
 import Singularity.Flows.Proof.Spectrum.ImmediateClosed
@@ -55,6 +56,8 @@ An immediate spherically complete extension of an algebraically closed field, wi
 that takes every value, is algebraically closed (`Spectrum/ImmediateClosed.lean`).
 Multiplication by a tensor over the generator of a finite extension (`Spectrum/FibreMatrix.lean`)
 and the values of the coefficients of a split polynomial (`Spectrum/RootCoefficients.lean`).
+They describe the fibre of the spectrum over a finite separable extension with a power basis
+(`Spectrum/FibreRoots.lean`).
 For a simple extension, the spectrum is not empty under amalgamation, tensors have base
 denominators, and the distance to the base is a limit of distances (`Spectrum/TypeTwo.lean`).
 Under amalgamation of valued fields, each point of the spectrum of a simple transcendental

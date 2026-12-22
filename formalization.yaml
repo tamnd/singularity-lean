@@ -139192,6 +139192,46 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), over a field whose real valuation is not trivial and has every Cauchy sequence convergent, two real valuations of an algebraic extension that both extend it are equal. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.liftAtRoot
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), for a power basis of K over B, a ring map b from B to a field and a root z of the minimal polynomial of the generator carried along b, the ring map from K over b sending the generator to z.'
+    - name: Singularity.Spectrum.liftAtRoot_algebraMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the ring map at a root agrees with b on B. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.liftAtRoot_gen
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the ring map at a root sends the generator to the root. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsFibreRoots
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), data for the fibre of the tensor spectrum over a point x of the spectrum of B and N'': a map psi from B tensor N'' to a valued field realising x, the distinct roots rho j of the minimal polynomial of the generator, and ring maps phi j from K tensor N'' extending psi, sending the generator tensor 1 to rho j and keeping the values of the valuation of K.'
+    - name: Singularity.Spectrum.exists_isFibreRoots
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), for K finite separable over B with a power basis, and a valuation of K over a valuation of B that is not trivial and has every Cauchy sequence convergent, every point of the spectrum of B and N'' has fibre roots in an algebraically closed valued field. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_lift_pointField
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a ring map from B tensor N'' to a valued field whose values are those of a point x factors through the field of x, keeping the values. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsFibreRoots.fibrePoint_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), for fibre roots over a point, each map t to v (phi j t) is a point of the spectrum of K and N''. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsFibreRoots.fibrePoint_towerMap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), for fibre roots over x, each point t to v (phi j t) restricts to x along the tower map. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsFibreRoots.exists_eq_fibrePoint
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields, every point of the spectrum of K and N'' that restricts to x is t to v (phi j t) for some j. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.IsFibreRoots.fibre_eq
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under amalgamation of valued fields, the fibre over x of the map of spectra along the tower map is the set of the points t to v (phi j t). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.IsOrthonormalPBasis.map_ringEquiv
       kind: theorem
       status: proved
