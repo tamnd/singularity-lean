@@ -15736,11 +15736,15 @@ status:
     - name: Singularity.LinkFrame.CubeFrame.Restricts.inDom
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere): step 3 of the proof of Proposition 11.3.2(2) read on the flow domains: each flow of A_T is a flow of A_S with the same radius, read at z exactly where that flow is read at q z, or the identity on the image of K_S, and then T has a variable outside S. AXIOMS_LinkFrame.CubeFrame.Restricts.inDom'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F2, reading every flow everywhere; proved directly from the domains in step F3): step 3 of the proof of Proposition 11.3.2(2) read on the flow domains: each flow of A_T is a flow of A_S with the same radius, read at z exactly where that flow is read at q z, or the identity on the image of K_S, and then T has a variable outside S. AXIOMS_LinkFrame.CubeFrame.Restricts.inDom'
     - name: Singularity.LinkFrame.CubeFrame.Restricts.isStable
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Proposition 11.3.2(2): if J is stable on A_S, then J O_{X_T} is stable on A_T.'
+    - name: Singularity.LinkFrame.CubeFrame.inDom_castAdd_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), flow domains of a link frame (step F3, the guard becomes real): the cube frame A_S reads the flow of A at z exactly where A reads it at the projection of z. AXIOMS_pF3_inDom_castAdd_iff'
     - name: Singularity.LinkFrame.CubeFrame.inDom_translation
       kind: theorem
       status: proved
@@ -136575,15 +136579,15 @@ status:
     - name: Singularity.LinkFrame.rescale_closureFlow_mem_range
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6d): for an integral flow, the rescaled induced flow sends germs of the normalization to series of germs. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6d): for an integral flow read at the image of z (step F3), the rescaled induced flow sends germs of the normalization to series of germs. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.exists_mem_span_coeff_closureFlow
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6d): for an integral flow, the rescaled coefficients of the induced flow at a generator of the boundary lie in the ideal it generates. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6d): for an integral flow read at the image of z (step F3), the rescaled coefficients of the induced flow at a generator of the boundary lie in the ideal it generates. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.closureFlow_boundary
       kind: theorem
       status: proved
-      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6d): condition (C3) for the induced flow on the normalization, at the radius of the flow of the frame. Axioms: propext, Classical.choice, Quot.sound.'
+      note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), leaf L6 of the closure frames, step (6d): condition (C3) for the induced flow on the normalization, at the radius of the flow of the frame, at the points of the link at whose image the flow is read (step F3). Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.IsNormalization.isIso_stalkMap_of_isIntegrallyClosed
       kind: theorem
       status: proved

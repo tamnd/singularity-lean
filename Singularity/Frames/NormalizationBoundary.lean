@@ -186,8 +186,9 @@ theorem coeff_closureFlow_of_eq (z : Y) {F g h : A.X.presheaf.stalk ((ν ≫ I.s
 
 variable {i} {N : ℕ}
 
-/-- Let `θ_i` be integral of level `N` and `a` a generator of `π` at `f z`. Then `θ^Ỹ` rescaled by the `N`-th power of the image of `a` sends germs at `z` to series of germs. -/
+/-- Let `θ_i` be integral of level `N` and read at `f z`, and `a` a generator of `π` at `f z`. Then `θ^Ỹ` rescaled by the `N`-th power of the image of `a` sends germs at `z` to series of germs. -/
 theorem rescale_closureFlow_mem_range (hN : A.IsIntegralFlow i N) (z : Y)
+    (hz : InDom A.flowDomain i ((ν ≫ I.subschemeι) z))
     {a : A.X.presheaf.stalk ((ν ≫ I.subschemeι) z)}
     (ha : stalkIdeal A.boundary ((ν ≫ I.subschemeι) z) = Ideal.span {a})
     (u : Y.presheaf.stalk z) :
@@ -200,13 +201,14 @@ theorem rescale_closureFlow_mem_range (hN : A.IsIntegralFlow i N) (z : Y)
   · rw [RingHom.comp_apply, ← coeff_zero_eq_constantCoeff_apply, coeff_rescale, pow_zero, one_mul,
       coeff_zero_eq_constantCoeff_apply, constantCoeff_closureFlow]
   · refine (mem_range_map_iff _ _).2 fun m => ?_
-    obtain ⟨r, hr⟩ := hN.2 _ trivial a ha g m
+    obtain ⟨r, hr⟩ := hN.2 _ hz a ha g m
     refine ⟨((ν ≫ I.subschemeι).stalkMap z).hom r, ?_⟩
     rw [RingHom.comp_apply, coeff_rescale, ← pow_mul]
     exact coeff_closureFlow_of_eq hν i htop hmax z hr
 
-/-- Let `θ_i` be integral of level `N`, `a` a generator of `π` at `f z` and `G` its image at `z`. Then `G^(N m) θ^Ỹ_m(G)` lies in `(G)` for every `m`: for `m ≥ 1`, `a^(N m) θ_{i,m}(a)` is integral over `(a)`, as the boundary is stable, so it lies in `(a)`, since `𝒪_{X, f z}` is normal. -/
+/-- Let `θ_i` be integral of level `N` and read at `f z`, `a` a generator of `π` at `f z` and `G` its image at `z`. Then `G^(N m) θ^Ỹ_m(G)` lies in `(G)` for every `m`: for `m ≥ 1`, `a^(N m) θ_{i,m}(a)` is integral over `(a)`, as the boundary is stable, so it lies in `(a)`, since `𝒪_{X, f z}` is normal. -/
 theorem exists_mem_span_coeff_closureFlow (hN : A.IsIntegralFlow i N) (z : Y)
+    (hz : InDom A.flowDomain i ((ν ≫ I.subschemeι) z))
     {a : A.X.presheaf.stalk ((ν ≫ I.subschemeι) z)}
     (ha : stalkIdeal A.boundary ((ν ≫ I.subschemeι) z) = Ideal.span {a}) (m : ℕ) :
     ∃ y ∈ Ideal.span {((ν ≫ I.subschemeι).stalkMap z).hom a}, algebraMap _ Y.functionField y =
@@ -224,7 +226,7 @@ theorem exists_mem_span_coeff_closureFlow (hN : A.IsIntegralFlow i N) (z : Y)
     rw [ha, Ideal.span_singleton_eq_bot.2 rfl] at hab
     exact nonZeroDivisors.ne_zero hb (Ideal.span_singleton_eq_bot.1 hab.symm)
   obtain ⟨y, hy, hyi⟩ := hN.exists_isIntegralOverIdeal_coeff A.isStable_boundary
-    (mem_dom_iff.2 trivial) ha (ha ▸ Ideal.mem_span_singleton_self a) hm
+    (mem_dom_iff.2 hz) ha (ha ▸ Ideal.mem_span_singleton_self a) hm
   have hmem := Algebra.isIntegralOverIdeal_iff_mem_integralClosurePow.1 hyi
   rw [ha, Algebra.integralClosurePow_span_singleton ha0, pow_one] at hmem
   obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton'.1 hmem
@@ -232,9 +234,10 @@ theorem exists_mem_span_coeff_closureFlow (hN : A.IsIntegralFlow i N) (z : Y)
     ⟨((ν ≫ I.subschemeι).stalkMap z).hom b, by rw [map_mul]⟩, ?_⟩
   exact coeff_closureFlow_of_eq hν i htop hmax z hy
 
-/-- **Condition (C3) for `θ^Ỹ`**, at the radius of `θ_i`, when `θ_i` is integral of level `N`: `|θ^Ỹ_m(G)|_w Λ_i^m ≤ |π|_w` for every point `w` of the link of `Ỹ` and every germ `G` of the boundary of `Ỹ` at the centre of `w`. Write `G = u a` with `a` the image of a generator of `π`. The coefficients of the rescaled `θ^Ỹ(a)` lie in `(a)` and those of the rescaled `θ^Ỹ(u)` in `𝒪_{Ỹ,z}`, so `a^(N m) θ^Ỹ_m(G)` lies in `(a)`. -/
+/-- **Condition (C3) for `θ^Ỹ`**, at the radius of `θ_i`, when `θ_i` is integral of level `N`: `|θ^Ỹ_m(G)|_w Λ_i^m ≤ |π|_w` for every point `w` of the link of `Ỹ` at whose image `θ_i` is read and every germ `G` of the boundary of `Ỹ` at the centre of `w`. Write `G = u a` with `a` the image of a generator of `π`. The coefficients of the rescaled `θ^Ỹ(a)` lie in `(a)` and those of the rescaled `θ^Ỹ(u)` in `𝒪_{Ỹ,z}`, so `a^(N m) θ^Ỹ_m(G)` lies in `(a)`. -/
 theorem closureFlow_boundary (hN : A.IsIntegralFlow i N)
-    (w : LinkPoint Y (A.boundary.comap (ν ≫ I.subschemeι))) (G : Y.presheaf.stalk w.centre)
+    (w : LinkPoint Y (A.boundary.comap (ν ≫ I.subschemeι)))
+    (hw : InDom A.flowDomain i ((ν ≫ I.subschemeι) w.centre)) (G : Y.presheaf.stalk w.centre)
     (hG : G ∈ stalkIdeal (A.boundary.comap (ν ≫ I.subschemeι)) w.centre) (m : ℕ) :
     w.NormLE (coeff m (closureFlow hν i htop hmax (algebraMap _ _ G)))
       (w.idealNorm (A.boundary.comap (ν ≫ I.subschemeι)) / A.radius i ^ m) := by
@@ -247,9 +250,9 @@ theorem closureFlow_boundary (hN : A.IsIntegralFlow i N)
   have hP : ∀ j, ∃ y ∈ Ideal.span {a'},
       algebraMap _ Y.functionField y = coeff j (rescale c (θ (algebraMap _ _ a'))) := by
     intro j
-    obtain ⟨y, hy, hyeq⟩ := exists_mem_span_coeff_closureFlow hν htop hmax hN w.centre ha j
+    obtain ⟨y, hy, hyeq⟩ := exists_mem_span_coeff_closureFlow hν htop hmax hN w.centre hw ha j
     exact ⟨y, hy, by rw [hyeq, coeff_rescale, pow_mul]⟩
-  have hQ := rescale_closureFlow_mem_range hν htop hmax hN w.centre ha u
+  have hQ := rescale_closureFlow_mem_range hν htop hmax hN w.centre hw ha u
   obtain ⟨y, hy, hyeq⟩ := exists_mem_coeff_mul_of_mem_ideal _ hP hQ m
   have hprod : rescale c (θ (algebraMap _ _ (u * a'))) =
       rescale c (θ (algebraMap _ _ a')) * rescale c (θ (algebraMap _ _ u)) := by

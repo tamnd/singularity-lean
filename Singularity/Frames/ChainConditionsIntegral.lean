@@ -403,10 +403,10 @@ theorem CubeFrame.integral (C : A.CubeFrame S) (hA : A.ChainConditions)
   | left i =>
     obtain ⟨N, hrad, hint⟩ := hA.integral i
     refine ⟨N, (C.radius_eq i).trans hrad,
-      fun z _ => isScaledIntegralAt_of_scaledSubring fun a ha => ?_⟩
+      fun z hz => isScaledIntegralAt_of_scaledSubring fun a ha => ?_⟩
     refine C.subring_eq_top z _ (fun r => mem_scaledSubring_stalkMap C.proj C.ι
       (C.ι_comp_algebraMap z) (C.stalkIdeal_boundary z).le (C.flow_map i)
-      (hint _ (mem_dom_iff.1 (mem_dom_iff.2 trivial))) ha r)
+      (hint _ ((C.inDom_castAdd_iff i z).1 hz)) ha r)
       (fun v => mem_scaledSubring_of_map ?_) (inv_mem_scaledSubring (C.frame.constantCoeff_flow _))
     refine ⟨PowerSeries.C (C.frame.X.presheaf.germ ⊤ z trivial (C.coord v)), ?_⟩
     rw [PowerSeries.map_C, hcoord, C.flow_coord]

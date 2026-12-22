@@ -125,8 +125,9 @@ noncomputable def normalizationFrame (hint : ∀ i, ∃ N, A.IsIntegralFlow i N)
   isOpen_flowDomain i := (A.isOpen_flowDomain i).preimage (ν ≫ I.subschemeι).continuous
   constantCoeff_flow i := constantCoeff_closureFlow hν i (htop i) (hmax i)
   flow_weight i := closureFlow_weight hν i (htop i) (hmax i)
-  flow_boundary := OnDomain.of_mem fun i w _ G hG m _ =>
-    closureFlow_boundary hν (htop i) (hmax i) (hint i).choose_spec w G hG m
+  flow_boundary := OnDomain.of_mem fun i w hw G hG m _ =>
+    closureFlow_boundary hν (htop i) (hmax i) (hint i).choose_spec w ((inDom_preimage rfl).1 hw)
+      G hG m
 
 end Normalization
 
