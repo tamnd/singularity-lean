@@ -124792,6 +124792,18 @@ status:
       kind: definition
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The axis data of the enriched configuration over the base field K: the variable of α_l is b_l, its flow is the l-th flow of the axis block, and the parameter is a_0. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.Conclusion.IsConclusionAt
+      kind: structure
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The conclusions (1) to (3) of Statement C for a candidate conclusion of a configuration, with the formal flow α_l rescaled by a chosen element w_l of radius r_l in place of the new variable u_ℓ(l) and its radius. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.Conclusion.IsConclusion.isConclusionAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A conclusion is a conclusion with the rescaling by the variables u_ℓ(l). Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Configuration.Conclusion.isConclusionAt_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). A conclusion is the special case of a conclusion with a chosen rescaling where α_l is rescaled by u_ℓ(l) of radius c_ℓ(l). Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Enrichment.b_mem_field_toConfiguration
       kind: theorem
       status: proved
@@ -124824,6 +124836,22 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M5, issue #1435 (item SC14). The new variables of the merge are (b, u). Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.mergeAt
+      kind: definition
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The merge at a set τ of formal flows: the merge, with α_l rescaled by its new variable b_l for l in τ and by the variable of S otherwise. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.mergeAt_u_ℓ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The merge at τ rescales α_l by b_l for l in τ and by the variable of S otherwise. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.mergeAt_c_ℓ
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The radius of the variable of α_l in the merge at τ is the radius of α_l for l in τ and the radius of the variable of S otherwise. Axioms: at most propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Charts.Enrichment.isConclusionAt_mergeAt
+      kind: theorem
+      status: proved
+      note: 'Milestone M5, issue #1435 (item SC14). The merge at τ of a conclusion of X⁺ is a conclusion of X when the conclusion of X⁺ has α_l rescaled by b_l of radius the radius of α_l for l in τ, and by its own variable otherwise. Axioms: at most propext, Classical.choice, Quot.sound.'
     - name: Singularity.Charts.Enrichment.isConclusion_merge
       kind: theorem
       status: proved
