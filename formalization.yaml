@@ -140064,3 +140064,19 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M2, issue #1432. Statement P (node SG0V10110G), item B4 (G11, the datum at the pushed point; Singularity/Charts/Proof/EtaleCoordModel.lean): a regular local chart C of L, with its coordinates ξ listed by a bijection from Fin d, gives an étale coordinate model of L on ξ: an element θ of the ring of C and a monic P over k[T_1, ..., T_d] with L = k(ξ, θ), every element of L separable over k(ξ), |ξ_i| ≤ 1, |θ| ≤ 1, P(ξ, θ) = 0 and |∂_Y P(ξ, θ)| = 1; moreover ∂_Y P(ξ, θ) lies in the ring of C and is a unit there. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Arc.FrameSetting.IsFrameDeckGroup
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, deck groups of a frame setting: a subgroup of the ring automorphisms of the ring of the frame whose elements keep absolute values, fix the image of K, map K prime into itself contracting it, and reach 1 up to less than 1 by bounded combinations of their differences.'
+    - name: Singularity.Arc.FrameSetting.IsContractingLift
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, deck groups of a frame setting: a ring automorphism of the bounded series in the Taylor variables lifts a ring automorphism of the ring of the frame when it keeps the sup norm, follows it on Taylor series and moves base substitutions to base substitutions by a factor less than 1.'
+    - name: Singularity.Arc.FrameSetting.IntertwinesByLifts
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, deck groups of a frame setting: an isometry acting through an induced pair intertwines a subgroup by contracting lifts.'
+    - name: Singularity.Arc.FrameSetting.DeckExhaustion
+      kind: structure
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F31, deck groups of a frame setting: an infinite frame deck group with an increasing chain of finite normal subgroups covering it, each intertwined by contracting lifts along an induced pair of every isometry fixing the image of K.'
