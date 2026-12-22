@@ -9,6 +9,7 @@ import Singularity.Flows.Proof.Large.Extension
 import Singularity.Flows.Proof.Large.Gauss
 import Singularity.Flows.Proof.Large.GaussFraction
 import Singularity.Flows.Proof.Large.GaussPoint
+import Singularity.Flows.Proof.Large.GaussReduction
 import Singularity.Flows.Proof.Large.Graded
 import Singularity.Flows.Proof.Large.Hahn
 import Singularity.Flows.Proof.Large.IntegralPoly
@@ -27,6 +28,7 @@ import Singularity.Flows.Proof.Large.RescaledMatrix
 import Singularity.Flows.Proof.Large.RescaledNorm
 import Singularity.Flows.Proof.Large.RescaledUltra
 import Singularity.Flows.Proof.Large.Residue
+import Singularity.Flows.Proof.Large.ResidueApprox
 import Singularity.Flows.Proof.Large.RootSeparation
 import Singularity.Flows.Proof.Large.Ultra
 
