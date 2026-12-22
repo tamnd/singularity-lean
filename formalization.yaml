@@ -133452,6 +133452,50 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, the projective norm is submultiplicative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.sum_tmul_ne_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), a sum of pure tensors along a linearly independent family with a nonzero coefficient is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.sum_tmul_mul_sum_tmul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the product of two sums of pure tensors, expanded along a family g in which each product of the left factors is written. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.linearIndependent_res
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the residues of a family of E orthonormal over P are linearly independent over the residue field of P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_valuation_eq_projectiveNorm
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), over a spherically complete P whose valuation takes every value, the projective norm of a nonzero sum along an orthonormal family is the absolute value of one of its coefficients. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.le_projectiveNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses with P algebraically closed, the projective norm of a product is at least the product of the projective norms, by reduction to the residue fields. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses, the projective norm of 1 is 1. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.projectiveNorm_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses with P algebraically closed, the projective norm is multiplicative. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.tensorValuation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses with P algebraically closed, the projective norm as a valuation on the tensor product of E and N over P. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.tensorValuation_apply
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), the tensor valuation of z is the projective norm of z. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.isDomain_tensorProduct_of_isSphericallyComplete
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses with P algebraically closed, the tensor product of E and N over P is a domain. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Spectrum.exists_field_valuation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F33, step ET, input (f) (clopen sets of the tensor spectrum contain a separable locus), under the same hypotheses with P algebraically closed, there are a valued field H and a ring map from the tensor product of E and N over P to H along which the valuation of H pulls back to the projective norm. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.Monomialization.gaussNormValuation
       kind: definition
       status: proved

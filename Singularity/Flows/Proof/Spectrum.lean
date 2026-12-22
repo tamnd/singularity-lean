@@ -22,6 +22,7 @@ import Singularity.Flows.Proof.Spectrum.Orthonormal
 import Singularity.Flows.Proof.Spectrum.OpenRestriction
 import Singularity.Flows.Proof.Spectrum.PointField
 import Singularity.Flows.Proof.Spectrum.ProjectiveNorm
+import Singularity.Flows.Proof.Spectrum.ProjectiveNormMul
 import Singularity.Flows.Proof.Spectrum.RootApproximation
 import Singularity.Flows.Proof.Spectrum.RootCoefficients
 import Singularity.Flows.Proof.Spectrum.Tower
@@ -80,6 +81,8 @@ of valued fields is ultrametric, submultiplicative and definite, with value `wE 
 pure tensor (`Spectrum/ProjectiveNorm.lean`).
 A ring map on an extension of `ρ(F)` that undoes `ρ` sends each element `l` to an element whose
 minimal polynomial over `F`, mapped by `ρ`, has `l` as a root (`Spectrum/LiftRoots.lean`).
+Over an algebraically closed base it is multiplicative, so the tensor product is a domain and the
+projective norm extends to a valued field (`Spectrum/ProjectiveNormMul.lean`).
 
 ## Source
 
