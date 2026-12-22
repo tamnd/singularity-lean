@@ -15,6 +15,7 @@ import Singularity.Flows.Proof.Spectrum.LeftMap
 import Singularity.Flows.Proof.Spectrum.Orthonormal
 import Singularity.Flows.Proof.Spectrum.PointField
 import Singularity.Flows.Proof.Spectrum.ProjectiveNorm
+import Singularity.Flows.Proof.Spectrum.ProjectiveNormMul
 import Singularity.Flows.Proof.Spectrum.RootApproximation
 import Singularity.Flows.Proof.Spectrum.Tower
 import Singularity.Flows.Proof.Spectrum.Transitivity
@@ -53,6 +54,8 @@ Over a spherically complete field, an orthonormal family extends to one whose sp
 given finite set (`Spectrum/Orthonormal.lean`). The projective norm on a tensor product
 of valued fields is ultrametric, submultiplicative and definite, with value `wE x * wN n` on a
 pure tensor (`Spectrum/ProjectiveNorm.lean`).
+Over an algebraically closed base it is multiplicative, so the tensor product is a domain and the
+projective norm extends to a valued field (`Spectrum/ProjectiveNormMul.lean`).
 
 ## Source
 
