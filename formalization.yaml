@@ -136000,6 +136000,42 @@ status:
       kind: theorem
       status: proved
       note: 'Issue #1434, item R-W of the plan for the proof of Statement F. Over a state frame, the matrix of the linear coefficients of the base map of level data has a nonzero determinant, since that determinant is the constant term of the Jacobian of the base map. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_coeff_β_sub_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 4: the coefficients of β_m - v_m, for the base member v_m = η(t_m), have absolute value at most |v_m|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.gapSeries
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 4: the gap series G_m = tay''(v_m) - v_m of the base member v_m, with coefficients in K'' through the Taylor map of the p-basis u.'
+    - name: Singularity.Model.LevelData.constantCoeff_gapSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 4: the gap series has constant term 0. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.map_gapSeries
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 4: over P the gap series is β_m - v_m. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.scaledGap
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 4: the gap series rescaled by π in K'', G_m(π X).'
+    - name: Singularity.Model.LevelData.map_scaledGap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 4: over P the rescaled gap series is (β_m - v_m)(π X). Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_coeff_map_scaledGap_le
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 4: the coefficient of G_m(π X) at u has absolute value at most |π|^|u| |v_m|. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_constantCoeff_jacobian_β_pos
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 4: over a state frame the constant term d of the Jacobian of β is nonzero. Axioms: propext, Classical.choice, Quot.sound.'
+    - name: Singularity.Model.LevelData.valuation_det_valueAt_pderiv_scaledGap
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434. Statement F, item F41, residue points, step 4: over a state frame, for π in K'' with |π| < 1, the determinant of the values at x of the partial derivatives of G_m(π X) has absolute value |π|^j |d| at every point x of the closed unit polydisc. Axioms: propext, Classical.choice, Quot.sound.'
     - name: Singularity.LinkFrame.CubeFrame.Restricts.normLE_restrictLink
       kind: theorem
       status: proved
