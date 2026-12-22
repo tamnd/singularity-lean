@@ -118531,6 +118531,110 @@ status:
       kind: theorem
       status: proved
       note: 'Milestone M4, issue #1434, item A3 of the plan for the proof of Statement F (node: none), kernel coordinates of a line flow. The p-th power of the derivation theta_(p^k) of the kernel subalgebra of level k is zero, since D^a = a! theta_(p^k a) on the kernel. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.FixesConstants
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. The Hasse-Schmidt map theta of the series in d variables fixes the constants: theta_0(a) = a and theta_m(a) = 0 for m > 0. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. The layer setting: theta fixes the constants, is iterative, and theta_m lowers the order of a series by at most m. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.FixesConstants.coeff_C_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. If theta fixes the constants, each theta_m is linear over the constants. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsKernel
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. The kernel of level k of theta: the series f with theta_m(f) = 0 for 0 < m < p^k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.kernelSubalgebra
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. The kernel of level k of a Hasse-Schmidt map that fixes the constants, as a subalgebra. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.mem_kernelSubalgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. A series is in the kernel subalgebra of level k if and only if it is in the kernel of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.layerOp
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. The operator E = g theta_(p^k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.layerProj
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. The projection of f given by the sum over i < p of (-y)^i E^i f / i! for E = g theta_(p^k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsKernel.of_mul_eq_one
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. The inverse of a series in the kernel of level k is in the kernel of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.constantCoeff_layerProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. If y has constant term 0, the projection of f has the constant term of f. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.mem_kernelSubalgebra
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting, a series is in the kernel subalgebra of level k built from the fixed constants if and only if it is in the kernel of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.coeff_pow_mul_eq_zero
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting in characteristic p, if theta_(p^e)(f) = 0 then theta_(p^e s)(f) = 0 for every s prime to p, by iterativity and Lucas''s theorem. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.coeff_eq_zero_of_isKernel
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting, on the kernel of level k, theta_m(f) = 0 for every m not divisible by p^k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.isKernel_succ_iff
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting, the kernel of level k + 1 is the part of the kernel of level k where theta_(p^k) vanishes. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.coeff_pow_mem
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting, theta_(p^k) sends the kernel of level k into itself. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.layerDerivation
+      kind: definition
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting, the derivation D = theta_(p^k) of the kernel subalgebra of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.coe_layerDerivation
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. The derivation of the kernel subalgebra of level k is theta_(p^k). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.layerDerivation_pow_char
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting in characteristic p, the p-th power of the derivation theta_(p^k) of the kernel of level k is zero. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.coeff_pow_mul
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting, the Leibniz rule for theta_(p^k) on the kernel of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.coeff_pow_subst
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting, the chain rule: for series c_l of the kernel of level k with constant terms 0, theta_(p^k)(G(c)) is the sum of (d_l G)(c) theta_(p^k)(c_l). The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.isKernel_layerOp_iterate
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting, the iterates of E = g theta_(p^k) keep the kernel of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.isKernel_layerProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting, the projection of a series of the kernel of level k is in the kernel of level k. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.coeff_layerProj
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting in characteristic p, if g theta_(p^k)(y) = 1 then theta_(p^k) kills the projection. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.HasseSchmidtMap.IsLayerSetting.exists_layer_succ
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. In the layer setting in characteristic p, one layer of the kernel coordinates: from coordinates c_0, ..., c_r of the kernel of level k with theta_(p^k)(c_0) = lambda e for an integral unit e, the series c_0^p and the projections F_1, ..., F_r of c_1, ..., c_r are coordinates of the kernel of level k + 1. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.flowMap_fixesConstants
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. The flow map of a line flow fixes the constants. The axioms are propext, Classical.choice and Quot.sound.'
+    - name: Singularity.Model.LineFlow.isLayerSetting
+      kind: theorem
+      status: proved
+      note: 'Milestone M4, issue #1434, item F36 of the plan for the proof of Statement F, rule R1a of the split of (Vis), the kernel layers of an iterative Hasse-Schmidt map. The flow map of a line flow is in the layer setting, so the kernel layers of item A3 are the generic ones. The axioms are propext, Classical.choice and Quot.sound.'
     - name: Singularity.Model.LineFlow.kernelField
       kind: definition
       status: proved
